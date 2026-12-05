@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tryout for Founders</title>
+<title>Tryout.app for Founders</title>
 <meta name="description" content="Launch open creator campaigns for your app. Creators join without applications, you approve videos, not people. Base pay per approved video plus bonuses on verified views. Pre-launch: founding member access €99 for six months.">
-<meta property="og:title" content="Tryout — Stop hiring creators. Start discovering winners.">
+<meta property="og:title" content="Tryout.app — Find the creator who sells your app.">
 <meta property="og:description" content="Open creator campaigns for mobile apps and SaaS. Discover, test and scale winning creators without reviewing a single application.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0b10">
+<meta name="theme-color" content="#dfe6ff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -75,6 +75,19 @@ nav .btn.pri:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
 .stage{position:relative;margin-top:clamp(48px,6vw,80px);padding-inline:max(5vw,16px);padding-bottom:clamp(40px,6vw,80px)}
 .frame{max-width:1120px;margin:0 auto;padding:10px;border-radius:22px;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.55);box-shadow:0 40px 80px -40px rgba(20,40,110,.45)}
 .clouds{position:absolute;left:-10%;right:-10%;bottom:0;height:min(46%,340px);pointer-events:none;background:radial-gradient(38% 60% at 12% 70%,var(--bg) 40%,transparent 72%),radial-gradient(30% 55% at 38% 85%,var(--bg) 42%,transparent 74%),radial-gradient(34% 60% at 66% 78%,var(--bg) 40%,transparent 72%),radial-gradient(30% 55% at 90% 66%,var(--bg) 42%,transparent 74%),linear-gradient(to bottom,transparent 0%,var(--bg) 70%);filter:blur(6px)}
+.sky{min-height:min(100svh,900px);display:grid}
+.hero{position:relative;display:grid;align-content:center;padding:120px max(5vw,16px) 160px}
+.hero h1{font-size:clamp(38px,5.6vw,64px)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.prompt{position:relative;z-index:2;max-width:720px;margin:36px auto 0;background:light-dark(#fff,#15151b);border-radius:24px;padding:10px 10px 10px 24px;display:flex;align-items:center;gap:12px;box-shadow:0 24px 60px -24px rgba(15,35,110,.45),0 0 0 1px rgba(255,255,255,.4);text-align:left}
+.prompt input{width:100%;border:0;background:transparent;font:17px/1.4 Inter,sans-serif;color:var(--ink);min-height:52px;padding:0}
+.prompt input:focus{outline:none}
+.prompt:focus-within{box-shadow:0 24px 60px -24px rgba(15,35,110,.45),0 0 0 3px rgba(255,255,255,.7)}
+.prompt button{height:52px;padding:0 22px;gap:8px;border-radius:16px;font:500 15px Inter,sans-serif;white-space:nowrap;border:0;background:light-dark(#000,#fff);color:light-dark(#fff,#000);display:inline-flex;align-items:center;cursor:pointer;flex:none}
+.prompt button:hover{transform:translateY(-1px)}
+@media(max-width:560px){.prompt{flex-direction:column;align-items:stretch;padding:10px 10px 10px 18px}.prompt button{justify-content:center}}
+.stage.plain{margin-top:0;padding-top:clamp(24px,4vw,48px);background:var(--bg)}
+.stage.plain .frame{background:var(--soft);border-color:var(--line)}
 /* light console in the hero */
 .con.light{--pb:light-dark(#ffffff,#101015);--pl:light-dark(#ececf0,#24242c);--pi:light-dark(#0b0b10,#ededf1);--pm:light-dark(#6b6b76,#8d8d99);--pc:light-dark(#f7f7f9,#16161c);box-shadow:none;border-radius:14px}
 .con.light .pill.ok{background:light-dark(#e6f6ee,rgba(31,196,128,.14));color:light-dark(#0a7a4a,#3fdc98)}
@@ -315,17 +328,46 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
 .banner{display:none;background:var(--accs);padding:12px max(5vw,16px);font-size:14px}
 .banner.show{display:block}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== Aurora theme (Tryout.app, Kevin 5.12. Farbe 18) ===== */
+:root{--acc:light-dark(#6d5dfc,#a59bff);--accs:light-dark(#f1efff,#1b1838);--soft:light-dark(#f8f7fc,#100f17);--ink:light-dark(#14121f,#f2f1f7);--mute:light-dark(#5a5670,#a19db8);--aur:linear-gradient(135deg,light-dark(#ffd9ea,#2b1630) 0%,light-dark(#dfe6ff,#161a36) 50%,light-dark(#d8fff0,#0f2a24) 100%)}
+nav{color:var(--ink)}
+.sky{background:var(--aur)}
+.sky::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none}
+.hero{color:var(--ink)}
+.hero h1{font-weight:800;letter-spacing:-.05em;line-height:.98;font-size:clamp(44px,7vw,92px);background:linear-gradient(180deg,var(--ink) 60%,var(--mute));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{color:var(--mute);font-size:clamp(17px,1.6vw,20px)}
+.prompt{box-shadow:0 20px 44px -24px rgba(60,40,120,.35),0 0 0 1px rgba(20,18,31,.06)}
+.prompt:focus-within{box-shadow:0 20px 44px -24px rgba(60,40,120,.35),0 0 0 3px rgba(109,93,252,.35)}
+.prompt input::placeholder{color:var(--ink);opacity:.9}
+.hmeta{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:18px;font-size:14px;color:var(--mute)}
+.hmeta b{color:var(--ink);font-weight:600}
+.logo span{opacity:.45;margin-left:-8px}
+.logo svg rect{fill:var(--ink)}
+.con.light .spark i.hi,.con.light .meter i,.fmt .bar i{background:#6d5dfc}
+.b-ok{background:#14121f!important}
+.cmp .new{background:var(--aur);color:var(--ink)}
+.cmp .new li::before{color:var(--ink)}
+.wl{background:var(--aur);color:var(--ink)}
+.wl .lede{color:var(--mute)}
+.wl input,.wl select{background:light-dark(#fff,#1a1924);color:var(--ink);border:1px solid light-dark(rgba(20,18,31,.1),rgba(255,255,255,.12))}
+.wl .btn.pri{background:light-dark(#000,#fff);color:light-dark(#fff,#000)}
+.wl .role label{border-color:light-dark(rgba(20,18,31,.18),rgba(255,255,255,.2));background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.05))}
+.wl small{color:var(--mute)}
+#wlForm .tag{color:var(--ink)!important}
+.pcard{box-shadow:0 30px 60px -36px rgba(109,93,252,.35)}
+.st.now{background:var(--accs);color:var(--acc)}
 </style>
 </head>
 <body>
 <nav aria-label="Main" id="nav">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Tryout home">
-      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="currentColor"/><path d="M7 9h12M13 9v10" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round"/><circle cx="19" cy="18" r="2.4" fill="#6f9cf3"/></svg>
-      Tryout
+    <a class="logo" href="#top" aria-label="Tryout.app home">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="currentColor"/><path d="M7 9h12M13 9v10" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round"/><circle cx="19" cy="18" r="2.4" fill="#ff8fc0"/></svg>
+      Tryout<span>.app</span>
     </a>
     <div class="links">
-      <a href="#how">How it works</a><a href="#simulator">Simulator</a><a href="#marketplace">Marketplace</a><a href="#dashboard">Dashboard</a><a href="#creators">Creators</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+      <a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
     </div>
     <a class="btn pri" href="#pricing" data-cta="nav_early_access">Secure Early Access</a>
   </div>
@@ -334,19 +376,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
 <main id="top">
 <div class="banner" id="banner" role="status" style="padding-top:88px"></div>
 <div class="sky">
-<section class="band hero" aria-labelledby="h1">
+<section class="hero" aria-labelledby="h1">
   <div class="wrap">
-    <h1 id="h1">Stop hiring creators. Start discovering winners.</h1>
-    <p class="lede">Launch open creator campaigns for your app. Reward great content, discover winning creators and scale what works — without reviewing a single creator application.</p>
-    <div class="ctas">
-      <a class="btn pri" href="#pricing" data-cta="hero_early_access">Secure Early Access</a>
-      <a class="btn ghost" href="#simulator" data-cta="hero_analyze">Analyze My App</a>
-    </div>
-    <p class="loop"><b>Discover</b> → <b>Test</b> with €500 → <b>Scale</b> what works</p>
+    <h1 id="h1">Find the creator who sells your app.</h1>
+    <p class="lede">Dozens of creators test your app in one campaign. Keep the winners, drop the rest, scale what converts.</p>
+    <form class="prompt" id="heroForm" autocomplete="off">
+      <label class="vh" for="heroUrl">Your app or SaaS link</label>
+      <input id="heroUrl" type="text" inputmode="url" placeholder="Paste your App Store link or website…">
+      <button type="submit">Build my campaign <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </form>
   </div>
+  <p class="hmeta"><span>Test from <b>€500</b></span><span><b>0</b> applications to read</span><span>Pay per <b>approved video</b></span></p>
 </section>
-
-<div class="stage" aria-label="Product preview">
+</div>
+<div class="stage plain" aria-label="Product preview">
   <div class="frame">
   <div class="con light" id="heroCon">
     <div class="con-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="urlpill">app.tryout.so/campaigns/stride-spring</span><span class="ill">Illustrative data</span></div>
@@ -379,9 +422,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
     </div>
   </div>
   </div>
-  <div class="clouds" aria-hidden="true"></div>
 </div>
-</div>
+
 
 <section class="band" id="how" aria-labelledby="howh">
   <div class="wrap">
@@ -532,7 +574,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
     <div class="sh"><h2 id="cmph">Recruiting is the bottleneck. Remove it.</h2></div>
     <div class="cmp">
       <div class="old"><h3>Traditional creator hiring</h3><ul><li>Review applications</li><li>Interview creators</li><li>Negotiate compensation</li><li>Commit before seeing results</li><li>Manage individual relationships</li></ul></div>
-      <div class="new"><h3>Open campaigns with Tryout</h3><ul><li>Launch open campaigns</li><li>Review actual content</li><li>Transparent compensation</li><li>Discover talent through performance</li><li>Scale proven creators</li></ul></div>
+      <div class="new"><h3>Open campaigns with Tryout.app</h3><ul><li>Launch open campaigns</li><li>Review actual content</li><li>Transparent compensation</li><li>Discover talent through performance</li><li>Scale proven creators</li></ul></div>
     </div>
   </div>
 </section>
@@ -604,7 +646,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
 
 <footer>
   <div class="wrap">
-    <span><b style="color:var(--ink)">Tryout</b> · open creator campaigns for apps and SaaS. Pre-launch.</span>
+    <span><b style="color:var(--ink)">Tryout.app</b> · open creator campaigns for apps and SaaS. Pre-launch.</span>
     <span>All dashboards, campaigns and creators on this page are illustrative examples.</span>
   </div>
 </footer>
@@ -736,6 +778,10 @@ function sim(){
   $('#rNote').textContent=`Simulator only, nothing here is guaranteed. ${eur(basePool)} pays ${num(videos)} approved videos at ${eur(v.sBase)}. ${eur(bonusPool)} pays bonuses on up to ${num(views)} verified views at ${eur(v.sCpm,2)} CPM; views beyond that earn no bonus. Installs and revenue use only your assumptions above.`;
 }
 $('#simForm').addEventListener('submit',e=>{e.preventDefault();const g=guess($('#sUrl').value.trim()||'yourapp.com');simName=g.name;sCat.value=g.cat;sim();track('simulator_interaction',{field:'url',category:g.cat});toast('Concept built from your URL. Simulator: your site was not fetched.')});
+$('#heroForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#heroUrl').value.trim();if(!v){$('#heroUrl').focus();return}
+  track('hero_url_submit');$('#sUrl').value=v;$('#simForm').requestSubmit();document.querySelector('#simulator').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+{const hi=$('#heroUrl'),L=['stride-fitness.app','apps.apple.com/app/ledgerly','notewise.io','lingoloop.com','play.google.com/store/apps/sleepwell'];
+ if(!reduce){let li=0,ci=0,del=false;const tick=()=>{if(document.activeElement!==hi&&!hi.value){const t=L[li];if(!del){ci++;if(ci>t.length){del=true;setTimeout(tick,1400);return}}else{ci--;if(ci===0){del=false;li=(li+1)%L.length}}hi.placeholder=t.slice(0,ci)+'|'}else hi.placeholder='Paste your App Store link or website…';setTimeout(tick,del?35:75)};tick()}}
 const touched=new Set();
 function touch(f){if(!touched.has(f)){touched.add(f);track('simulator_interaction',{field:f})}}
 ids.forEach(i=>$('#'+i).addEventListener('input',()=>{sim();touch(i)}));
