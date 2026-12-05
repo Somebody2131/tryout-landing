@@ -84,6 +84,7 @@ async function candidates(x) {
     try { const j = JSON.parse(r.body.toString('utf8')).results[0]; return [j.artworkUrl512 || j.artworkUrl100 || j.artworkUrl60].filter(Boolean); } catch (e) { return []; }
   }
   if (/\.mzstatic\.com$/.test(host)) return [x.href];
+  if (host === 'play-lh.googleusercontent.com') return [x.href];
   if (host === 'play.google.com') {
     const id = x.searchParams.get('id');
     if (!id || !/^[\w.]+$/.test(id)) return [];

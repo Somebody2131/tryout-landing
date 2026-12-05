@@ -638,10 +638,6 @@ footer .ft-big img{filter:none!important}
 #s5 .s5q-ch button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 #s5 .s5q-ch+.s5q-ch{margin-top:10px}
 #s5 .s5q-ch[data-k]>span{min-width:128px;text-align:right}
-#s5 .s5q-cu{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--acc);border-radius:99px;padding:2px 12px;font:500 14px Inter,sans-serif;background:#fff;color:#14121f}
-#s5 .s5q-cu[hidden]{display:none}
-#s5 .s5q-cu input{width:74px;border:0;outline:0;background:transparent;font:500 16px Inter,sans-serif;color:#14121f;padding:2px 0;-moz-appearance:textfield;appearance:textfield}
-#s5 .s5q-cu input::-webkit-outer-spin-button,#s5 .s5q-cu input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 @media(max-width:600px){#s5 .s5q-ch[data-k]>span{min-width:0;width:100%;text-align:center;margin:0 0 2px}#s5 .s5q-ch+.s5q-ch{margin-top:14px}}
 #s5 .s5m{max-width:460px;margin:clamp(40px,6vw,64px) auto 0;text-align:center}
 #s5 .s5m h3{font:600 clamp(22px,2.6vw,28px)/1.15 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0;color:var(--ink)}
@@ -784,9 +780,7 @@ footer .ft-big img{filter:none!important}
 #s6 .rtab tr.tot td{border-bottom:0;font-weight:700;border-top:2px solid var(--ink)}
 #s6 .rtab small{color:var(--mute)}
 #s6 .r4-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
-#s6 .inl{border:0;border-bottom:1.5px dashed #c9c0ff;background:transparent;font:inherit;color:inherit;padding:2px 0;border-radius:0;width:100%}
-#s6 .inl:focus{outline:none;border-bottom:2px solid var(--acc)}
-#s6 .inl.title{font:700 clamp(22px,2.6vw,30px)/1.2 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+#s6 .inl,#s6 .inl.title{box-sizing:border-box;width:100%;font:16px Inter,sans-serif;letter-spacing:0;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
 #s6 .pen{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--acc);font-weight:600}
 #s6 .pen::before{content:"";width:10px;height:10px;border:1.5px solid var(--acc);border-radius:2px 2px 2px 6px;transform:rotate(45deg) scale(.8)}
 #s6 .glass{background:rgba(255,255,255,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.95);border-radius:22px;box-shadow:0 24px 50px -36px rgba(60,40,120,.5)}
@@ -1019,8 +1013,6 @@ footer .ft-big img{filter:none!important}
     <button type="button" data-v="15" aria-pressed="false">€15</button>
     <button type="button" data-v="17" aria-pressed="false">€17</button>
     <button type="button" data-v="20" aria-pressed="false">€20</button>
-    <button type="button" data-custom aria-pressed="false">Custom</button>
-    <label class="s5q-cu" hidden>€<input type="number" min="1" max="500" step="1" inputmode="decimal" aria-label="Custom base per approved video"></label>
   </div>
   <div class="s5q-ch" role="group" aria-label="CPM per 1,000 views" data-k="cpm"><span>CPM per 1k views:</span>
     <button type="button" data-v="0.5" aria-pressed="false">€0.50</button>
@@ -1030,8 +1022,6 @@ footer .ft-big img{filter:none!important}
     <button type="button" data-v="2.5" aria-pressed="false">€2.50</button>
     <button type="button" data-v="3" aria-pressed="false">€3</button>
     <button type="button" data-v="3.5" aria-pressed="false">€3.50</button>
-    <button type="button" data-custom aria-pressed="false">Custom</button>
-    <label class="s5q-cu" hidden>€<input type="number" min="0.1" max="20" step="0.1" inputmode="decimal" aria-label="Custom cpm per 1,000 views"></label>
   </div>
   <div class="s5q-ch" role="group" aria-label="Verified views" data-k="views"><span>Verified views:</span>
     <button type="button" data-v="0" aria-pressed="false">0</button>
@@ -1039,8 +1029,8 @@ footer .ft-big img{filter:none!important}
     <button type="button" data-v="12000" aria-pressed="true">12k</button>
     <button type="button" data-v="50000" aria-pressed="false">50k</button>
     <button type="button" data-v="100000" aria-pressed="false">100k</button>
-    <button type="button" data-custom aria-pressed="false">Custom</button>
-    <label class="s5q-cu" hidden><input type="number" min="0" max="10000000" step="1000" inputmode="decimal" aria-label="Custom verified views"></label>
+    <button type="button" data-v="350000" aria-pressed="false">350k</button>
+    <button type="button" data-v="1500000" aria-pressed="false">1.5M</button>
   </div>
   <div class="s5m">
     <h3>Or pay per milestone.</h3>
@@ -1069,7 +1059,7 @@ footer .ft-big img{filter:none!important}
         <div>Category<b data-o="catLabel"></b></div>
         <div>Date<b data-o="date"></b></div>
       </div>
-      <section class="rsec" data-anchor><span class="n">01</span><div><h4>Your app</h4><div data-urlform data-btn="Update report"></div><div class="catrow">Category <select data-k="cat" aria-label="Category"></select></div></div></section>
+      <section class="rsec" data-anchor><span class="n">01</span><div><h4>Your app</h4><div data-urlform data-btn="Analyze"></div><div class="catrow">Category <select data-k="cat" aria-label="Category"></select></div></div></section>
       <section class="rsec"><span class="n">02</span><div><h4>Campaign name <span class="pen">edit</span></h4><input class="inl title" type="text" data-k="cname" maxlength="60" aria-label="Campaign name"></div></section>
       <section class="rsec"><span class="n">03</span><div><h4>Summary</h4><p class="rsum" data-sum></p></div></section>
       <section class="rsec"><span class="n">04</span><div><h4>Formats you want <span class="pen">tap to toggle</span></h4><div class="tog" data-ftog></div></div></section>
@@ -1903,21 +1893,17 @@ render();
 <!--NATIVE-s5--><script>
 (function(){
 var r=document.getElementById('s5');if(!r)return;
-var S={base:10,cpm:2,views:12000},LIM={base:[1,500],cpm:[0.1,20],views:[0,10000000]};
+var S={base:10,cpm:2,views:12000};
 var gs=r.querySelectorAll('.s5q-ch[data-k]');
 function eur(x){x=Math.round(x*100)/100;return '€'+(x%1===0?x.toLocaleString('en-US'):x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}))}
 function show(){var bonus=S.views/1000*S.cpm,T={base:eur(S.base),cpm:eur(S.cpm),bonus:eur(bonus),total:eur(S.base+bonus)};
  Array.prototype.forEach.call(r.querySelectorAll('.s5q-eq [data-o]'),function(e){e.textContent=T[e.getAttribute('data-o')]})}
 Array.prototype.forEach.call(gs,function(g){
- var k=g.getAttribute('data-k'),bs=g.querySelectorAll('button'),cu=g.querySelector('.s5q-cu'),inp=cu.querySelector('input');
- function press(b){Array.prototype.forEach.call(bs,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})}
+ var k=g.getAttribute('data-k'),bs=g.querySelectorAll('button');
  Array.prototype.forEach.call(bs,function(b){b.addEventListener('click',function(){
-  press(b);
-  if(b.hasAttribute('data-custom')){cu.hidden=false;inp.value=S[k];inp.focus();inp.select()}
-  else{cu.hidden=true;S[k]=+b.getAttribute('data-v');show()}
+  Array.prototype.forEach.call(bs,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  S[k]=+b.getAttribute('data-v');show()
  })});
- inp.addEventListener('input',function(){var v=parseFloat(inp.value);if(isNaN(v))return;S[k]=Math.min(LIM[k][1],Math.max(LIM[k][0],v));show()});
- inp.addEventListener('change',function(){inp.value=S[k]});
 });
 show();
 })();
@@ -2104,7 +2090,8 @@ function gen(url){
   return true;
 }
 
-/* app name search: suggestions from the App Store via our own /api/search */
+/* app name search: suggestions from the App Store and Google Play via our own /api/search */
+var STORE={a:'App Store',p:'Google Play',ap:'App Store · Google Play'},STOREH={a:'the App Store',p:'Google Play',ap:'the App Store and Google Play'};
 var GENRE={'Health & Fitness':'fitness','Food & Drink':'fitness','Medical':'fitness','Finance':'finance','Education':'edu','Reference':'edu'};
 var SUGC={},sugT=0,sugList=[];
 function isName(v){v=String(v||'').trim();return v.length>=2&&!/[.\/:]/.test(v)}
@@ -2113,10 +2100,10 @@ function searchApps(q,cb){q=q.trim().toLowerCase();if(SUGC[q])return cb(SUGC[q])
 function sugBox(){var f=$('[data-form]');if(!f)return null;var b=$('.sug',f);if(!b){b=document.createElement('div');b.className='sug';b.hidden=true;b.setAttribute('role','listbox');f.appendChild(b)}return b}
 function sugHide(){var b=sugBox();if(b)b.hidden=true}
 function sugShow(l){var b=sugBox();if(!b)return;sugList=l;if(!l.length){b.hidden=true;return}
-  b.innerHTML=l.map(function(a,i){return '<button type="button" role="option" data-sug="'+i+'"><img alt="" loading="lazy" src="/api/icon?u='+encodeURIComponent(a.i)+'" onerror="this.style.visibility=\'hidden\'"><span><b>'+esc(a.n)+'</b><small>'+esc(a.d)+' · App Store</small></span></button>'}).join('');b.hidden=false}
+  b.innerHTML=l.map(function(a,i){return '<button type="button" role="option" data-sug="'+i+'"><img alt="" loading="lazy" src="/api/icon?u='+encodeURIComponent(a.i)+'" onerror="this.style.visibility=\'hidden\'"><span><b>'+esc(a.n)+'</b><small>'+esc(a.d)+' · '+(STORE[a.s]||STORE.a)+'</small></span></button>'}).join('');b.hidden=false}
 function pick(a){
   var nm=a.n.split(/\s*[:|–—]\s*|\s+-\s+/)[0].trim()||a.n;
-  st.url=a.u;st.show=nm;st.icon=a.i;st.name=nm;st.host='the App Store';st.cat=GENRE[a.g]||guess(nm+'.app').cat;st.fsel=[0,1];st.cname='';
+  st.url=a.u;st.show=nm;st.icon=a.i;st.name=nm;st.host=STOREH[a.s]||STOREH.a;st.cat=GENRE[a.g]||guess(nm+'.app').cat;st.fsel=[0,1];st.cname='';
   sugHide();$$('[data-url]').forEach(function(i){i.value=nm});syncAll();update();
   var f=$('[data-form]');if(f){f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash')}
 }
