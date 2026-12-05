@@ -16,7 +16,7 @@ body.mob .fw{max-width:390px;box-shadow:0 0 0 1px #ecebf2}
 .note{font-size:12px;color:#5a5670;text-align:center;padding:24px 16px 60px}
 </style></head><body>
 <div class="bar"><b>Tryem: full page preview</b><span style="color:#5a5670">Your finalists in your order. Pick one per section. Live test: checkout, waitlist and counter are real.</span><span class="sp"></span>
-<span class="seg"><button data-v="d" class="on">Desktop</button><button data-v="m">Mobile</button></span></div>
+</div>
 <div id="page"></div>
 <p class="note">Section 8 (footer) stays as it is now. All numbers and examples are illustrative. Buying here is a real payment. Add ?stripe=test to the address to use the Stripe sandbox.</p>
 <script>
@@ -41,5 +41,5 @@ S.forEach(function(s,i){
 });
 var GO={'#top':'s1','#how-it-works':'s1','#how':'s1','#compare':'s3','#marketplace':'s4','#simulator':'s6','#economics':'s6','#s6':'s6','#pricing':'s7','#waitlist':'s7','#early-access':'s7','#faq':'s7','#founding':'s7'};
 window.addEventListener('message',function(e){var d=e.data;if(d&&d.go){var id=GO[d.go]||'s7';var el=document.getElementById(id);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-50,behavior:'smooth'});if(d.tryUrl&&window.s6send)window.s6send(d.tryUrl);return}if(d&&d.frameH&&frames[d.fid]!=null){frames[d.fid].style.height=Math.max(200,d.frameH)+'px'}});
-document.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.seg button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.body.classList.toggle('mob',b.dataset.v==='m')}});
+
 </script></body></html>
