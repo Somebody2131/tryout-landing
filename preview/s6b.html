@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex"><script>(function(){var q=new URLSearchParams(location.search);if(!q.get('only'))return;Element.prototype.scrollIntoView=function(){};})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tryem redesign: Section 6b, builder x report (3 mixes)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14121f;--mute:#5a5670;--line:#ecebf2;--soft:#f8f7fc;--acc:#6d5dfc;--accs:#f1efff;--aur:linear-gradient(135deg,#ffd9ea 0%,#dfe6ff 50%,#d8fff0 100%);--pink:#ffd3e6;--lil:#e2dbff;--mint:#cdf3e4;--ok:#13a06f;--bg:#fff;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:#f2f1f6;color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* ---------- page chrome ---------- */
+.pg-head{max-width:1180px;margin:0 auto;padding:44px 16px 20px}
+.pg-head h1{font:700 clamp(28px,4vw,42px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.035em}
+.pg-head p{color:var(--mute);margin-top:10px;max-width:760px}
+.mininav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.mininav .in{max-width:1180px;margin:0 auto;display:flex;gap:6px;align-items:center;padding:9px 16px;overflow-x:auto;scrollbar-width:none}
+.mininav .in::-webkit-scrollbar{display:none}
+.mininav b{flex:none;font:600 13px Inter,sans-serif;color:var(--mute);margin-right:6px;white-space:nowrap}
+.mininav a{flex:none;display:grid;place-items:center;min-width:34px;height:34px;padding:0 10px;border-radius:99px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:#fff;white-space:nowrap}
+.mininav a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mininav a.star{border-color:#cfc8ff;background:var(--accs)}
+.mininav a.star.on{background:var(--acc);border-color:var(--acc);color:#fff}
+
+/* hero mock */
+.heromock{max-width:1180px;margin:0 auto 8px;padding:0 12px}
+.hm{background:var(--aur);border-radius:28px;padding:clamp(28px,5vw,56px) clamp(16px,4vw,48px);text-align:center;position:relative}
+.hm .lab{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--acc);margin-bottom:10px}
+.hm h2{font:800 clamp(30px,4.6vw,52px)/1.02 "Space Grotesk",sans-serif;letter-spacing:-.045em}
+.prompt{max-width:720px;margin:24px auto 0;background:#fff;border-radius:24px;padding:10px 10px 10px 22px;display:flex;align-items:center;gap:12px;box-shadow:0 20px 44px -24px rgba(60,40,120,.35),0 0 0 1px rgba(20,18,31,.06);text-align:left}
+.prompt:focus-within{box-shadow:0 20px 44px -24px rgba(60,40,120,.35),0 0 0 3px rgba(109,93,252,.35)}
+.prompt input{width:100%;border:0;background:transparent;font:17px/1.4 Inter,sans-serif;min-height:52px;padding:0}
+.prompt input:focus{outline:none}
+.prompt button{height:52px;padding:0 22px;border-radius:16px;font:500 15px Inter,sans-serif;white-space:nowrap;border:0;background:#000;color:#fff;cursor:pointer;flex:none}
+.hm-opts{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--mute)}
+.hm-opts select{min-height:34px;border-radius:10px;border:1px solid rgba(20,18,31,.12);background:rgba(255,255,255,.75);padding:0 8px;font-size:13px;max-width:100%}
+@media(max-width:560px){.prompt{flex-direction:column;align-items:stretch;padding:10px 10px 10px 16px}}
+
+/* variant wrapper */
+.var{max-width:1260px;margin:40px auto;padding:0 12px}
+.var-meta{max-width:1180px;margin:0 auto 14px;display:flex;gap:14px;align-items:flex-start;padding:0 4px}
+.badge{flex:none;width:38px;height:38px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 16px "Space Grotesk",sans-serif}
+.badge.star{background:var(--acc)}
+.var-name{font:700 20px/1.2 "Space Grotesk",sans-serif}
+.var-desc{color:var(--mute);font-size:14.5px;margin-top:3px}
+.stage{background:#fff;border:1px solid var(--line);border-radius:28px;padding:clamp(40px,6vw,88px) clamp(14px,4vw,48px);overflow:clip;position:relative}
+.inner{max-width:1180px;margin:0 auto}
+.sec-h{text-align:center;max-width:780px;margin:0 auto clamp(28px,4vw,44px)}
+.sec-h h2{font:700 clamp(32px,4.4vw,54px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.035em}
+.sec-h p{color:var(--mute);font-size:clamp(16px,1.5vw,19px);margin-top:14px}
+.eye{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.note{font-size:12.5px;color:#8b88a0;margin-top:22px;text-align:center}
+.flash{animation:flash 1.2s ease}
+@keyframes flash{0%,100%{box-shadow:0 0 0 0 rgba(109,93,252,0)}30%{box-shadow:0 0 0 6px rgba(109,93,252,.35)}}
+
+/* ---------- shared components ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font:500 15px/1 Inter,sans-serif;border:1px solid transparent;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .15s,background .15s}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:#000;color:#fff}.btn.pri:hover{background:#26232f}
+.btn.sec{background:#fff;color:var(--ink);border-color:var(--line)}.btn.sec:hover{border-color:#bdb9cc}
+.btn.wht{background:#fff;color:#000}
+.btn.full{width:100%}
+.btn[disabled]{opacity:.45;cursor:default}
+.urlrow{display:flex;gap:8px;flex-wrap:wrap}
+.urlrow input{flex:1 1 200px;font:16px Inter,sans-serif;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.urlrow input:focus,select:focus,input[type=number]:focus,input[type=text]:focus{outline:2px solid var(--acc);outline-offset:0;border-color:transparent}
+.urlrow .btn{flex:none}
+@media(max-width:420px){.urlrow .btn{flex:1 1 100%}}
+select{font:15px Inter,sans-serif;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:#fff;max-width:100%}
+.ctl{display:grid;gap:4px;margin-top:14px}
+.ctl:first-child{margin-top:0}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:500;flex-wrap:wrap}
+.ctl label output{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.hint{font-size:12.5px;color:var(--mute)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:4px;background:linear-gradient(to right,var(--acc) var(--p,50%),#e4e2ec var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--ink);margin-top:-8px;box-shadow:0 2px 6px rgba(20,18,31,.15)}
+input[type=range]::-moz-range-track{height:6px;border-radius:4px;background:#e4e2ec}
+input[type=range]::-moz-range-progress{height:6px;border-radius:4px;background:var(--acc)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:5px 11px;border-radius:99px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.hooks{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.hooks li{font-size:14px;padding:9px 12px;border-left:2px solid var(--acc);background:var(--soft);border-radius:0 8px 8px 0}
+.icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font:700 22px "Space Grotesk",sans-serif;color:#fff;flex:none;box-shadow:0 8px 18px -10px rgba(20,18,31,.4)}
+.src{display:flex;gap:8px;font-size:12.5px;line-height:1.45;color:var(--mute);background:rgba(255,255,255,.65);border:1px dashed #d6d3e2;border-radius:12px;padding:9px 11px}
+.src::before{content:"i";flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--mute);display:grid;place-items:center;font:700 10px/1 Inter,sans-serif;margin-top:1px}
+.src b{color:var(--ink);font-weight:600}
+.split{display:flex;height:40px;border-radius:10px;overflow:hidden;font-size:12.5px;font-weight:600}
+.split>div{display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden;flex:0 0 var(--w,50%);transition:flex-basis .25s}
+.split .a{background:var(--ink);color:#fff}.split .b{background:var(--acc);color:#fff}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.presets button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.presets button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+details.adv{border-top:1px solid var(--line);padding-top:12px}
+details.adv summary{cursor:pointer;font-weight:600;font-size:14px;min-height:30px;list-style:none;display:flex;align-items:center;gap:8px}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg);transition:transform .2s;flex:none}
+details.adv[open] summary::before{transform:rotate(45deg)}
+details.adv .advbody{display:grid;gap:4px;margin-top:8px}
+.hyp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:12px}
+.hyp>div{background:#fff;padding:10px 12px}
+.hyp small{display:block;font-size:12px;color:var(--mute)}
+.hyp b{font:600 18px "Space Grotesk",sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
+.ph-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ph{aspect-ratio:9/15;max-height:300px;border-radius:16px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;color:#14121f;position:relative;overflow:hidden;box-shadow:0 12px 24px -16px rgba(60,40,120,.5)}
+.ph0{background:linear-gradient(160deg,#ffd3e6,#e2dbff)}.ph1{background:linear-gradient(160deg,#e2dbff,#cdf3e4)}.ph2{background:linear-gradient(160deg,#cdf3e4,#ffd3e6)}
+.ph-top{font-size:10.5px;font-weight:600;display:flex;align-items:center;gap:5px;opacity:.75}
+.ph-top i{width:14px;height:14px;border-radius:50%;background:#14121f;opacity:.8}
+.ph p{font:600 clamp(11px,1.15vw,14px)/1.3 Inter,sans-serif;background:rgba(255,255,255,.82);border-radius:10px;padding:7px 8px}
+.ph-bot{display:flex;gap:4px}.ph-bot i{height:4px;border-radius:2px;background:rgba(20,18,31,.25);flex:1}.ph-bot i:first-child{background:#14121f;flex:.6}
+@media(max-width:520px){.ph p{font-size:10.5px;padding:6px}.ph{border-radius:12px;padding:7px}.ph-row{gap:6px}}
+.qs{display:grid;gap:8px}
+.qs blockquote{margin:0;font-size:15px;padding:12px 14px;background:var(--soft);border-radius:12px;border:1px solid var(--line)}
+.numl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.numl li{display:flex;gap:12px;align-items:baseline;font-size:15px}
+.numl li b{font:600 12px "Space Grotesk",sans-serif;color:var(--acc)}
+
+/* ===== V3 Campaign builder ===== */
+.b3{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(18px,3vw,40px);align-items:start}
+.doc{border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.doc-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--soft);font-size:13px;color:var(--mute);flex-wrap:wrap}
+.doc-h b{color:var(--ink);font-weight:600}
+.fld{padding:16px 18px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.fld:last-child{border-bottom:0}
+.fld>span{font-size:12.5px;font-weight:600;color:var(--mute);display:flex;gap:8px;align-items:center}
+.fld>span em{font-style:normal;font:600 11px "Space Grotesk",sans-serif;color:var(--acc);background:var(--accs);border-radius:6px;padding:2px 6px}
+.fld input[type=text]{font:600 18px "Space Grotesk",sans-serif;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px;width:100%}
+.tog{display:flex;flex-wrap:wrap;gap:6px}
+.tog button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font-size:13.5px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.tog button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tog button[aria-pressed=true]::before{content:"";width:8px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translateY(-1px)}
+.reqs{display:grid;gap:6px}
+.reqs label{display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer}
+.reqs input{width:18px;height:18px;accent-color:var(--acc)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.two .ctl:nth-child(2){margin-top:0}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}.two .ctl:nth-child(2){margin-top:14px}}
+.phone-wrap{position:sticky;top:80px;display:grid;justify-items:center;gap:12px}
+.phone{width:min(100%,330px);border-radius:44px;background:#14121f;padding:11px;box-shadow:0 40px 70px -40px rgba(60,40,120,.6)}
+.screen{border-radius:34px;background:#fff;overflow:hidden;min-height:560px;display:flex;flex-direction:column}
+.notch{height:26px;display:grid;place-items:center}.notch i{width:90px;height:20px;border-radius:12px;background:#14121f;margin-top:8px}
+.scr-top{padding:12px 16px 8px;display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.scr{padding:4px 16px 16px;display:grid;gap:10px;align-content:start;flex:1}
+.scr .head{display:flex;gap:10px;align-items:center}
+.scr .icon{width:42px;height:42px;font-size:18px;border-radius:12px}
+.scr h4{font:700 17px/1.15 "Space Grotesk",sans-serif}
+.scr small{font-size:11.5px;color:var(--mute)}
+.pay{background:var(--aur);border-radius:16px;padding:12px}
+.pay b{font:700 22px/1.1 "Space Grotesk",sans-serif;display:block;letter-spacing:-.02em}
+.pay span{font-size:12px;color:var(--mute)}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mini div{background:var(--soft);border-radius:10px;padding:8px}
+.mini small{display:block}.mini b{font:600 16px "Space Grotesk",sans-serif}
+.scr ul{margin:0;padding-left:16px;font-size:12.5px;display:grid;gap:3px}
+.scr .chip{font-size:11.5px;padding:3px 8px}
+.scr .btn{min-height:40px;font-size:14px;border-radius:12px}
+@media(max-width:900px){.b3{grid-template-columns:minmax(0,1fr)}.phone-wrap{position:static}}
+
+/* ===== V4 Personalized report ===== */
+.r4-stage{background:var(--aur)}
+.r4{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(16px,3vw,32px);align-items:start}
+.paper{background:#fff;border-radius:22px;box-shadow:0 30px 70px -40px rgba(60,40,120,.55);padding:clamp(22px,4vw,52px);position:relative}
+.r4-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:22px}
+.r4-brand{font:700 12px "Space Grotesk",sans-serif;letter-spacing:.14em;color:var(--mute)}
+.r4-top h3{font:700 clamp(28px,3.6vw,42px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.035em;margin-top:10px}
+.stamp{border:1.5px solid var(--acc);color:var(--acc);font:700 11px/1.2 "Space Grotesk",sans-serif;letter-spacing:.1em;text-transform:uppercase;border-radius:8px;padding:6px 9px;transform:rotate(3deg);text-align:center}
+.r4-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.r4-meta div{font-size:13px;color:var(--mute)}.r4-meta b{display:block;color:var(--ink);font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.rsec{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px 14px;padding:24px 0;border-bottom:1px solid var(--line)}
+.rsec:last-of-type{border-bottom:0}
+.rsec>.n{font:700 14px "Space Grotesk",sans-serif;color:var(--acc);padding-top:3px}
+.rsec h4{font:700 20px "Space Grotesk",sans-serif;letter-spacing:-.02em;margin-bottom:10px}
+.rsec p{color:#3d3a4f}
+.rsum{font-size:clamp(16px,1.6vw,19px);line-height:1.6}
+.rsum b{background:linear-gradient(transparent 60%,#e2dbff 60%);font-weight:600;color:var(--ink)}
+.rtab{width:100%;border-collapse:collapse;font-size:15px}
+.rtab td{padding:10px 0;border-bottom:1px solid var(--line)}
+.rtab td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;padding-left:12px}
+.rtab tr.tot td{border-bottom:0;font-weight:700;border-top:2px solid var(--ink)}
+.rtab small{color:var(--mute)}
+.fcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fcards li{list-style:none;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:baseline;font-size:15px;font-weight:500}
+.fcards{margin:0;padding:0}.fcards li b{font:700 12px "Space Grotesk",sans-serif;color:var(--acc)}
+.r4-foot{margin-top:18px;font-size:12.5px;color:var(--mute);border-top:1px dashed #d6d3e2;padding-top:14px}
+.r4-panel{position:sticky;top:80px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:18px;display:grid;gap:12px}
+.r4-panel h4{font:700 16px "Space Grotesk",sans-serif}
+.r4-panel label.cat{display:grid;gap:4px;font-size:13px;font-weight:500}
+.r4-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+@media(max-width:960px){.r4{grid-template-columns:minmax(0,1fr)}.r4-panel{position:static;order:-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}.r4-panel>h4,.r4-panel>[data-urlform]{grid-column:1/-1}.r4-panel .ctl{margin-top:0}}
+@media(max-width:600px){.r4-panel{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.rsec{grid-template-columns:minmax(0,1fr)}.r4-meta{grid-template-columns:minmax(0,1fr)}.fcards{grid-template-columns:minmax(0,1fr)}}
+
+/* footer stub */
+.ea{max-width:1180px;margin:40px auto 80px;padding:0 12px}
+.ea>div{border:1px dashed #cfccda;border-radius:24px;padding:28px;text-align:center;color:var(--mute);background:#fff}
+.ea h3{color:var(--ink);font-size:20px;margin-bottom:6px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:14px;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* ===== s6b shared ===== */
+.tl{font-size:12.5px;font-weight:600;color:var(--mute);letter-spacing:.01em}
+.huge{font:700 clamp(44px,5vw,64px)/1 "Space Grotesk",sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.aur-stage{background:var(--aur);border:0}
+.inl{border:0;border-bottom:1.5px dashed #c9c0ff;background:transparent;font:inherit;color:inherit;padding:2px 0;border-radius:0;width:100%}
+.inl:focus{outline:none;border-bottom:2px solid var(--acc)}
+.inl.title{font:700 clamp(22px,2.6vw,30px)/1.2 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.pen{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--acc);font-weight:600}
+.pen::before{content:"";width:10px;height:10px;border:1.5px solid var(--acc);border-radius:2px 2px 2px 6px;transform:rotate(45deg) scale(.8)}
+.rsec .catrow{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);flex-wrap:wrap;margin-top:10px}
+.glass{background:rgba(255,255,255,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.95);border-radius:22px;box-shadow:0 24px 50px -36px rgba(60,40,120,.5)}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.keys div{background:rgba(255,255,255,.72);border-radius:14px;padding:10px 12px}
+.keys small{display:block;font-size:12px;color:var(--mute)}.keys b{font:700 22px/1.15 "Space Grotesk",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rsec .two{margin-top:4px}
+.mini-split{margin:14px 0 4px}
+.payout{background:var(--aur);border-radius:16px;padding:14px;display:grid;gap:6px}
+.payout .big{font:700 34px/1 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.payout .row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;flex-wrap:wrap}
+.payout .row:empty{display:none}
+
+/* ===== Mix A: report + live phone ===== */
+.ma{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(16px,3vw,32px);align-items:start}
+.ma-side{position:sticky;top:70px;padding:16px;display:grid;gap:14px;justify-items:center}
+.ma-side .keys{width:100%}
+.ma-side .phone{width:min(100%,300px)}
+.ma-side .screen{min-height:0}
+.ma-side .lab{justify-self:start;font-size:12.5px;font-weight:600;color:var(--mute)}
+@media(max-width:960px){.ma{grid-template-columns:minmax(0,1fr)}.ma-side{position:static}}
+
+/* ===== Mix B: tabbed report ===== */
+.mb-head{padding:clamp(20px,3.6vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:end}
+.mb-head .keys div{background:var(--soft)}
+.mb-head .r4-meta{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mb-tabs{display:flex;justify-content:center;margin:20px 0}
+.seg{display:inline-flex;gap:4px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95);padding:5px;border-radius:14px;flex-wrap:wrap;justify-content:center}
+.seg button{border:0;background:none;padding:10px 18px;border-radius:10px;font-weight:600;font-size:14.5px;cursor:pointer;color:var(--mute);display:inline-flex;gap:8px;align-items:center}
+.seg button i{font:700 11px "Space Grotesk",sans-serif;font-style:normal;color:var(--acc)}
+.seg button[aria-selected=true]{background:var(--ink);color:#fff}
+.seg button[aria-selected=true] i{color:#b9b0ff}
+.mb-panel{display:none;animation:fadein .25s ease}
+.mb-panel.on{display:block}
+@keyframes fadein{from{transform:translateY(6px)}}
+.mb-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px)}
+.mb-budget{display:grid;grid-template-columns:330px minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.mb-budget .glass{padding:18px;display:grid;gap:12px}
+.mb-creator{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center}
+.mb-creator .phone{width:min(100%,300px)}
+.mb-creator .screen{min-height:0}
+.mb-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding:14px 18px}
+.mb-foot p{font-size:14px;color:var(--mute)}
+.mb-foot div{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:900px){.mb-head,.mb-two,.mb-budget,.mb-creator{grid-template-columns:minmax(0,1fr)}.mb-creator{justify-items:center}}
+@media(max-width:560px){.mb-head .r4-meta{grid-template-columns:minmax(0,1fr)}.seg button{padding:9px 12px;font-size:13.5px}}
+
+/* ===== Mix C: editable document + sticky bar ===== */
+.cbar{position:sticky;top:60px;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 14px;margin:0 auto 18px;max-width:860px;flex-wrap:wrap}
+.cbar .icon{width:36px;height:36px;font-size:16px;border-radius:10px}
+.cbar .who{display:grid;line-height:1.2}.cbar .who b{font:700 16px "Space Grotesk",sans-serif}.cbar .who small{font-size:12px;color:var(--mute)}
+.cbar .nums{display:flex;gap:16px;margin-left:auto;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.cbar .nums b{display:block;font:700 18px/1.1 "Space Grotesk",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.cbar .btn{min-height:40px;font-size:14px}
+@media(max-width:700px){.cbar{top:56px;gap:8px 10px;padding:8px 10px}.cbar .who{display:none}.cbar .nums{margin-left:0;gap:14px;flex-wrap:nowrap}.cbar .nums b{font-size:16px}.cbar .btn{width:100%;min-height:36px;font-size:13.5px}}
+.cdoc{max-width:860px;margin:0 auto}
+.csec{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px 14px;padding:22px 0;border-bottom:1px solid var(--line)}
+.csec:last-of-type{border-bottom:0}
+.csec>.n{font:700 14px "Space Grotesk",sans-serif;color:var(--acc);padding-top:4px}
+.csec .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.csec h4{font:700 20px "Space Grotesk",sans-serif;letter-spacing:-.02em}
+.edb{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;gap:6px;align-items:center;flex:none}
+.edb::before{content:"";width:9px;height:9px;border:1.5px solid currentColor;border-radius:2px 2px 2px 5px;transform:rotate(45deg) scale(.85)}
+.edb[aria-expanded=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.edb[aria-expanded=true]::before{width:9px;height:5px;border-width:0 0 2px 2px;border-radius:0;transform:rotate(-45deg) translateY(-2px)}
+.ed-form{display:none;gap:10px;margin-top:12px;padding:14px;border-radius:14px;background:var(--accs);border:1px solid #e2ddff}
+.csec.open .ed-form{display:grid}
+.csec.open .ed-hide{display:none}
+.csec.open{background:linear-gradient(90deg,transparent,rgba(241,239,255,.35))}
+.cname{font:700 clamp(22px,2.8vw,30px)/1.2 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.cphone{display:flex;justify-content:center}
+.cphone .phone{width:min(100%,290px)}.cphone .screen{min-height:0}
+@media(max-width:560px){.csec{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="pg-head">
+  <h1>Section 6b: Campaign builder × personalized report</h1>
+  <p>Kevin's pick: the functions of variant 3 (editable brief, campaign name, format toggles, requirements, budget, creator-view phone) in the design of variant 4 (report "Prepared for {App}", numbered sections, glass adjust panel). Three different mixes. The hero mock below sends one URL to all three.</p>
+</header>
+
+<nav class="mininav" aria-label="Mixes"><div class="in">
+  <b>Mixes</b>
+  <a href="#mixA" data-nav="A">A · Report + phone</a><a href="#mixB" data-nav="B">B · Tabbed report</a><a href="#mixC" data-nav="C">C · Editable document</a>
+</div></nav>
+
+<div class="heromock">
+  <div class="hm">
+    <span class="lab">HERO MOCK (FOR TESTING)</span>
+    <h2>Get creator videos for your app.</h2>
+    <form class="prompt" id="heroForm" autocomplete="off" novalidate>
+      <input type="text" id="heroUrl" inputmode="url" placeholder="Paste your App Store link or website…" aria-label="App Store link or website">
+      <button type="submit">Try it now</button>
+    </form>
+    <div class="hm-opts">
+      <span>Fills the URL in all three mixes, builds the concept, and scrolls to</span>
+      <select id="heroTarget" aria-label="Scroll target"><option value="auto">the mix you last viewed</option></select>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MIX A ============ -->
+<section class="var" id="mixA">
+  <div class="var-meta"><span class="badge star">A</span><div><h2 class="var-name">Report with inline editing + live phone</h2><p class="var-desc">The report is the editor: every field sits inside a numbered report section and edits in place (dashed underline). A glass side panel shows key numbers and the creator-view phone updating live.</p></div></div>
+  <div class="stage aur-stage"><div class="inner sim" data-v="A">
+    <div class="sec-h"><span class="eye">Your campaign report</span><h2>See a campaign for your app.</h2><p>Paste your link. Edit the report like a brief and see what creators would see.</p></div>
+    <div class="ma">
+      <article class="paper">
+        <div class="r4-top">
+          <div><div class="r4-brand">TRYEM · CAMPAIGN CONCEPT</div><h3>Prepared for <span data-o="name"></span></h3></div>
+          <div class="stamp">Illustrative<br>concept</div>
+        </div>
+        <div class="r4-meta">
+          <div>Built from<b data-o="host"></b></div>
+          <div>Category guess<b data-o="catLabel"></b></div>
+          <div>Date<b data-o="date"></b></div>
+        </div>
+        <section class="rsec" data-anchor><span class="n">01</span><div><h4>Your app</h4><div data-urlform data-btn="Update report"></div><div class="catrow">Category guess <select data-k="cat" aria-label="Category"></select></div><p class="src" style="margin-top:10px" data-srcnote></p></div></section>
+        <section class="rsec"><span class="n">02</span><div><h4>Campaign name <span class="pen">edit</span></h4><input class="inl title" type="text" data-k="cname" maxlength="60" aria-label="Campaign name"></div></section>
+        <section class="rsec"><span class="n">03</span><div><h4>Summary</h4><p class="rsum" data-sum></p></div></section>
+        <section class="rsec"><span class="n">04</span><div><h4>Formats you want <span class="pen">tap to toggle</span></h4><div class="tog" data-ftog></div></div></section>
+        <section class="rsec"><span class="n">05</span><div><h4>Requirements for creators</h4><div class="reqs" data-reqs></div></div></section>
+        <section class="rsec"><span class="n">06</span><div><h4>Budget plan</h4>
+          <div data-ctl="budget"></div><div class="two"><div data-ctl="base"></div><div data-ctl="cpm"></div></div><div data-ctl="share"></div>
+          <div class="split mini-split"><div class="a" data-w="base"><span data-o="basePool"></span>&nbsp;base</div><div class="b" data-w="bonus"><span data-o="bonusPool"></span>&nbsp;bonus</div></div>
+          <table class="rtab"><tbody>
+            <tr><td>Funded videos<br><small><span data-o="videos"></span> approved × <span data-o="base"></span></small></td><td class="n" data-o="basePool"></td></tr>
+            <tr><td>Bonus pool<br><small><span data-o="cpm"></span> per 1,000 verified views</small></td><td class="n" data-o="bonusPool"></td></tr>
+            <tr><td>Bonus capacity<br><small>verified views the pool can pay for</small></td><td class="n" data-o="viewsFull"></td></tr>
+            <tr class="tot"><td>Campaign budget</td><td class="n" data-o="budget"></td></tr>
+          </tbody></table></div></section>
+        <section class="rsec"><span class="n">07</span><div><h4>Hooks and audience</h4><div class="qs" data-list="hooks" data-as="q" data-max="3"></div><p style="margin-top:14px" data-o="aud"></p><div class="catrow">Audience region <select data-k="geo" aria-label="Audience region"></select></div></div></section>
+        <section class="rsec"><span class="n">08</span><div><h4>Your own assumptions</h4><div data-adv></div></div></section>
+        <section class="rsec"><span class="n">09</span><div><h4>Next step</h4><p>Run this brief when Tryem launches. Creators submit, you approve the videos you like.</p><div class="r4-actions"><a class="btn pri" href="#early-access">Run this campaign at launch</a><button class="btn sec" type="button" data-copy>Copy summary</button></div></div></section>
+        <p class="r4-foot" data-srcnote></p>
+      </article>
+      <aside class="ma-side glass">
+        <span class="lab">Live preview</span>
+        <div class="keys"><div><small>Videos</small><b data-o="videos"></b></div><div><small>Bonus views</small><b data-o="views"></b></div><div><small>Budget</small><b data-o="budget"></b></div></div>
+        <div class="phone"><div class="screen">
+          <div class="notch"><i></i></div>
+          <div class="scr-top"><span>Open briefs</span><span>Creator view</span></div>
+          <div class="scr" data-phone></div>
+        </div></div>
+        <a class="btn pri full" href="#early-access">Run this campaign at launch</a>
+      </aside>
+    </div>
+    <p class="note">Illustrative data. A concept generated from your link and a category guess, not an analysis of your app. The creator view is a preview, not a live listing. Not a forecast.</p>
+  </div></div>
+</section>
+
+<!-- ============ MIX B ============ -->
+<section class="var" id="mixB">
+  <div class="var-meta"><span class="badge star">B</span><div><h2 class="var-name">Tabbed report: Brief / Budget / Creator view</h2><p class="var-desc">A report cover with the key numbers stays on top; three tabs split the work into the brief, the money, and what creators see. Less on screen at once.</p></div></div>
+  <div class="stage aur-stage"><div class="inner sim" data-v="B">
+    <div class="sec-h"><span class="eye">Your campaign report</span><h2>See a campaign for your app.</h2><p>Your link becomes a campaign report. Switch between the brief, the budget and the creator view.</p></div>
+    <div class="paper mb-head">
+      <div>
+        <div class="r4-brand">TRYEM · CAMPAIGN CONCEPT</div>
+        <h3 style="font:700 clamp(28px,3.6vw,42px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-.035em;margin-top:10px">Prepared for <span data-o="name"></span></h3>
+        <p style="color:var(--mute);margin-top:6px" data-o="campaign"></p>
+        <div class="r4-meta"><div>Built from<b data-o="host"></b></div><div>Category guess<b data-o="catLabel"></b></div><div>Date<b data-o="date"></b></div></div>
+      </div>
+      <div style="display:grid;gap:10px">
+        <div class="keys"><div><small>Funded videos</small><b data-o="videos"></b></div><div><small>Bonus capacity</small><b data-o="views"></b></div><div><small>Budget</small><b data-o="budget"></b></div></div>
+        <p class="src" data-srcnote></p>
+      </div>
+    </div>
+    <div class="mb-tabs"><div class="seg" role="tablist" aria-label="Report part">
+      <button type="button" role="tab" data-tab="brief" aria-selected="true"><i>01</i>Brief</button>
+      <button type="button" role="tab" data-tab="budget" aria-selected="false"><i>02</i>Budget</button>
+      <button type="button" role="tab" data-tab="creator" aria-selected="false"><i>03</i>Creator view</button>
+    </div></div>
+    <div class="paper">
+      <div class="mb-panel" data-panel="brief">
+        <div class="mb-two">
+          <div>
+            <section class="rsec" data-anchor><span class="n">01</span><div><h4>Your app</h4><div data-urlform data-btn="Update"></div><div class="catrow">Category guess <select data-k="cat" aria-label="Category"></select></div></div></section>
+            <section class="rsec"><span class="n">02</span><div><h4>Campaign name</h4><input class="inl title" type="text" data-k="cname" maxlength="60" aria-label="Campaign name"></div></section>
+            <section class="rsec"><span class="n">03</span><div><h4>Formats you want</h4><div class="tog" data-ftog></div></div></section>
+          </div>
+          <div>
+            <section class="rsec"><span class="n">04</span><div><h4>Requirements</h4><div class="reqs" data-reqs></div></div></section>
+            <section class="rsec"><span class="n">05</span><div><h4>Hooks to start with</h4><div class="qs" data-list="hooks" data-as="q" data-max="3"></div></div></section>
+            <section class="rsec"><span class="n">06</span><div><h4>Who to reach</h4><p data-o="aud"></p><div class="catrow">Audience region <select data-k="geo" aria-label="Audience region"></select></div></div></section>
+          </div>
+        </div>
+      </div>
+      <div class="mb-panel" data-panel="budget">
+        <div class="mb-budget">
+          <div class="glass" style="background:var(--soft)">
+            <h4 style="font:700 16px 'Space Grotesk',sans-serif">Adjust the money</h4>
+            <div data-ctl="budget"></div><div data-ctl="base"></div><div data-ctl="cpm"></div><div data-ctl="share"></div>
+          </div>
+          <div>
+            <section class="rsec" style="padding-top:0"><span class="n">07</span><div><h4>Summary</h4><p class="rsum" data-sum></p></div></section>
+            <section class="rsec"><span class="n">08</span><div><h4>Budget plan</h4>
+              <div class="split mini-split"><div class="a" data-w="base"><span data-o="sharePct"></span>&nbsp;base</div><div class="b" data-w="bonus"><span data-o="bonusPct"></span>&nbsp;bonus</div></div>
+              <table class="rtab"><tbody>
+                <tr><td>Base pay pool<br><small><span data-o="videos"></span> approved videos × <span data-o="base"></span></small></td><td class="n" data-o="basePool"></td></tr>
+                <tr><td>Bonus pool<br><small><span data-o="cpm"></span> per 1,000 verified views</small></td><td class="n" data-o="bonusPool"></td></tr>
+                <tr><td>Bonus capacity<br><small>verified views the pool can pay for</small></td><td class="n" data-o="viewsFull"></td></tr>
+                <tr><td>Budget per 1,000 bonus-funded views<br><small>only if all of those views happen</small></td><td class="n" data-o="per1k"></td></tr>
+                <tr class="tot"><td>Campaign budget</td><td class="n" data-o="budget"></td></tr>
+              </tbody></table></div></section>
+            <section class="rsec"><span class="n">09</span><div><h4>Your own assumptions</h4><div data-adv></div></div></section>
+          </div>
+        </div>
+      </div>
+      <div class="mb-panel" data-panel="creator">
+        <div class="mb-creator">
+          <div class="phone"><div class="screen">
+            <div class="notch"><i></i></div>
+            <div class="scr-top"><span>Open briefs</span><span>Creator view</span></div>
+            <div class="scr" data-phone></div>
+          </div></div>
+          <div>
+            <section class="rsec" style="padding-top:0"><span class="n">10</span><div><h4>What creators see</h4><p>One open brief. Any creator can film and submit, no application and no follower minimum. You approve videos, not people.</p></div></section>
+            <section class="rsec"><span class="n">11</span><div><h4>Example payout for one creator</h4>
+              <div data-ctl="cv"></div>
+              <div class="payout" style="margin-top:10px"><div class="big" data-ptotal></div><div class="row"><span>Base payment</span><span data-pbase></span></div><div class="row"><span data-plabel></span><span data-pbonus></span></div><div class="row"><span class="hint" data-pcap></span></div><div class="row"><span class="hint">Example calculation, not an earnings promise. The bonus pool is shared by all approved videos.</span></div></div>
+            </div></section>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="glass mb-foot"><p>Happy with it? Save the brief for launch day.</p><div><button class="btn sec" type="button" data-copy>Copy summary</button><a class="btn pri" href="#early-access">Run this campaign at launch</a></div></div>
+    <p class="note">Illustrative data. Concept from your link and a category guess, not a website analysis. Payout and views are budget math, not a forecast or guarantee.</p>
+  </div></div>
+</section>
+
+<!-- ============ MIX C ============ -->
+<section class="var" id="mixC">
+  <div class="var-meta"><span class="badge star">C</span><div><h2 class="var-name">Editable document + sticky summary bar</h2><p class="var-desc">A calm, single-column report that reads like a finished document. Each section has an Edit button that opens its controls in place. A glass summary bar with the key numbers and CTA sticks while you scroll.</p></div></div>
+  <div class="stage aur-stage"><div class="inner sim" data-v="C">
+    <div class="sec-h"><span class="eye">Your campaign report</span><h2>See a campaign for your app.</h2><p>Read it like a finished plan. Click Edit on any section to change it.</p></div>
+    <div class="cbar glass">
+      <span class="icon" data-catbg data-o="initial"></span>
+      <div class="who"><b data-o="name"></b><small>Illustrative concept</small></div>
+      <div class="nums"><span><b data-o="budget"></b>budget</span><span><b data-o="videos"></b>videos</span><span><b data-o="views"></b>bonus views</span></div>
+      <a class="btn pri" href="#early-access">Run this campaign at launch</a>
+    </div>
+    <article class="paper cdoc">
+      <div class="r4-top">
+        <div><div class="r4-brand">TRYEM · CAMPAIGN CONCEPT</div><h3>Prepared for <span data-o="name"></span></h3></div>
+        <div class="stamp">Illustrative<br>concept</div>
+      </div>
+      <div class="r4-meta"><div>Built from<b data-o="host"></b></div><div>Category guess<b data-o="catLabel"></b></div><div>Date<b data-o="date"></b></div></div>
+
+      <section class="csec" data-anchor><span class="n">01</span><div><div class="hd"><h4>Your app</h4></div><div data-urlform data-btn="Update report"></div><div class="catrow" style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);flex-wrap:wrap;margin-top:10px">Category guess <select data-k="cat" aria-label="Category"></select></div><p class="src" style="margin-top:10px" data-srcnote></p></div></section>
+
+      <section class="csec" data-sec="name"><span class="n">02</span><div><div class="hd"><h4>Campaign name</h4><button class="edb" type="button" data-edit="name" aria-expanded="false">Edit</button></div>
+        <p class="cname ed-hide" data-o="campaign"></p>
+        <div class="ed-form"><input class="inl title" type="text" data-k="cname" maxlength="60" aria-label="Campaign name"></div></div></section>
+
+      <section class="csec"><span class="n">03</span><div><div class="hd"><h4>Summary</h4></div><p class="rsum" data-sum></p></div></section>
+
+      <section class="csec" data-sec="budget"><span class="n">04</span><div><div class="hd"><h4>Budget plan</h4><button class="edb" type="button" data-edit="budget" aria-expanded="false">Edit</button></div>
+        <div class="ed-form"><div data-ctl="budget"></div><div class="two"><div data-ctl="base"></div><div data-ctl="cpm"></div></div><div data-ctl="share"></div></div>
+        <div class="split mini-split"><div class="a" data-w="base"><span data-o="basePool"></span>&nbsp;base</div><div class="b" data-w="bonus"><span data-o="bonusPool"></span>&nbsp;bonus</div></div>
+        <table class="rtab"><tbody>
+          <tr><td>Funded videos<br><small><span data-o="videos"></span> approved × <span data-o="base"></span></small></td><td class="n" data-o="basePool"></td></tr>
+          <tr><td>Bonus pool<br><small><span data-o="cpm"></span> per 1,000 verified views</small></td><td class="n" data-o="bonusPool"></td></tr>
+          <tr><td>Bonus capacity<br><small>verified views the pool can pay for</small></td><td class="n" data-o="viewsFull"></td></tr>
+          <tr class="tot"><td>Campaign budget</td><td class="n" data-o="budget"></td></tr>
+        </tbody></table></div></section>
+
+      <section class="csec" data-sec="fmt"><span class="n">05</span><div><div class="hd"><h4>Formats</h4><button class="edb" type="button" data-edit="fmt" aria-expanded="false">Edit</button></div>
+        <div class="chips ed-hide" data-fsel></div>
+        <div class="ed-form"><span class="hint">Tap to choose the formats you want.</span><div class="tog" data-ftog></div></div></div></section>
+
+      <section class="csec" data-sec="req"><span class="n">06</span><div><div class="hd"><h4>Requirements for creators</h4><button class="edb" type="button" data-edit="req" aria-expanded="false">Edit</button></div>
+        <ul class="hooks ed-hide" data-rsel></ul>
+        <div class="ed-form"><div class="reqs" data-reqs></div></div></div></section>
+
+      <section class="csec" data-sec="aud"><span class="n">07</span><div><div class="hd"><h4>Hooks and audience</h4><button class="edb" type="button" data-edit="aud" aria-expanded="false">Edit</button></div>
+        <div class="qs" data-list="hooks" data-as="q" data-max="3"></div>
+        <p style="margin-top:14px"><span data-o="aud"></span> <span class="hint">Region: <span data-o="geo"></span></span></p>
+        <div class="ed-form"><label style="display:grid;gap:4px;font-size:13px;font-weight:500">Audience region <select data-k="geo"></select></label><label style="display:grid;gap:4px;font-size:13px;font-weight:500">Category (changes hooks, formats and audience) <select data-k="cat"></select></label></div></div></section>
+
+      <section class="csec"><span class="n">08</span><div><div class="hd"><h4>What creators see</h4></div>
+        <div class="cphone"><div class="phone"><div class="screen"><div class="notch"><i></i></div><div class="scr-top"><span>Open briefs</span><span>Creator view</span></div><div class="scr" data-phone></div></div></div></div></div></section>
+
+      <section class="csec"><span class="n">09</span><div><div class="hd"><h4>Your own assumptions</h4></div><div data-adv></div></div></section>
+
+      <section class="csec"><span class="n">10</span><div><div class="hd"><h4>Next step</h4></div><p>Run this brief when Tryem launches. Creators submit, you approve the videos you like.</p><div class="r4-actions"><a class="btn pri" href="#early-access">Run this campaign at launch</a><button class="btn sec" type="button" data-copy>Copy summary</button></div></div></section>
+      <p class="r4-foot" data-srcnote></p>
+    </article>
+    <p class="note">Illustrative data. Concept from your link and a category guess, not a website analysis. Numbers are budget math, not a forecast or guarantee.</p>
+  </div></div>
+</section>
+
+<div class="ea" id="early-access"><div><h3>#early-access (signup section placeholder)</h3><p>On the live site the CTA "Run this campaign at launch" scrolls here: Founding Member and free launch list.</p></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var eur=function(n,d){d=d||0;return '€'+Number(n).toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d})};
+var num=function(n){return Math.round(n).toLocaleString('en-GB')};
+var short=function(n){return n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e3?Math.round(n/1e3)+'k':String(Math.round(n))};
+var TODAY=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+
+/* ===== Simulator data (from live site) ===== */
+var CATS={
+  fitness:{label:'Health & fitness app',kw:['fit','gym','workout','health','yoga','run','stride','diet','calor','sleep','step'],color:'#ff6b4a',formats:['Day-in-my-life','30-day progress','"I tried it for a week"','Honest review'],aud:'18–34, gym-curious and self-improvement viewers who follow routine content.',hooks:['I stopped paying for a trainer. This is what I use now.','POV: day 21 of actually sticking to a plan','Rating fitness apps as someone who hates the gym']},
+  finance:{label:'Personal finance app',kw:['money','budget','pay','bank','invest','finance','coin','save','cash','tax','ledger'],color:'#1f9d6b',formats:['Money diary','Before / after budget','"How I saved €X"','Screen walkthrough'],aud:'22–38, early-career earners interested in saving, side income and money habits.',hooks:['I tracked every euro for 30 days. Here is what I found.','The app that showed me where €400 a month went','Budgeting for people who hate spreadsheets']},
+  dating:{label:'Dating & relationships app',kw:['love','date','dating','couple','match','heart','flirt','relationship'],color:'#e2477a',formats:['Couple skit','Storytime','Reaction video','"Things we do every night"'],aud:'20–35, couples and singles who watch relationship and storytime content.',hooks:['My partner and I tried this for a week…','POV: you finally stop forgetting the anniversary','Storytime: how one app saved our long distance']},
+  edu:{label:'Learning & language app',kw:['learn','lingo','study','school','edu','language','quiz','lesson','speak','course','tutor'],color:'#5b6cff',formats:['Progress challenge','Street test','Study-with-me','Mistakes explained'],aud:'16–30, students and expats who want quick, visible progress.',hooks:['I learned 300 words in 30 days with 10 minutes a day','Testing my Spanish on strangers after one month','Why your language app isn\'t working (and what did)']},
+  saas:{label:'SaaS / productivity tool',kw:[],color:'#14121f',formats:['Workflow walkthrough','Before / after setup','"Tools I can\'t work without"','Founder POV'],aud:'24–40, freelancers, operators and small teams who watch work-from-anywhere and productivity content.',hooks:['This replaced 3 tools in my workflow','How I save 5 hours a week as a freelancer','The tool my team actually kept using']}
+};
+var GEO={t1:{cpm:2.5,label:'US, UK, CA, AU'},dach:{cpm:2.0,label:'DACH (DE, AT, CH)'},eu:{cpm:1.5,label:'EU-wide'},glob:{cpm:0.8,label:'Global English'}};
+var RANGES={
+  budget:{min:100,max:10000,step:50,label:'Campaign budget'},
+  base:{min:5,max:100,step:5,label:'Base pay per approved video'},
+  cpm:{min:0.5,max:6,step:0.1,label:'CPM bonus',hint:'Per 1,000 verified views'},
+  share:{min:20,max:90,step:5,label:'Budget allocation'},
+  ir:{min:0.2,max:10,step:0.1,label:'Installs per 1,000 views'},
+  cr:{min:0.5,max:20,step:0.5,label:'Install → paying'},
+  arpu:{min:5,max:300,step:5,label:'Revenue per paying user'},
+  cv:{min:1000,max:200000,step:1000,label:'If one approved video gets'}
+};
+var DEF={budget:500,base:10,cpm:2,share:60,ir:1.5,cr:5,arpu:40,cv:25000,geo:'dach'};
+var DEF_URL='https://stride-fitness.app';
+var PRESETS=[250,500,1000,2500,5000];
+
+function guess(url){
+  var host='';
+  try{host=new URL(/^\w+:\/\//.test(url)?url:'https://'+url).hostname}catch(e){host=url}
+  host=(host||'yourapp.com').replace(/^www\./,'');
+  var name='';
+  var m=url.match(/apps\.apple\.com\/.+?\/app\/([^/?#]+)/)||url.match(/play\.google\.com\/store\/apps\/details\?id=([\w.]+)/);
+  if(m){name=decodeURIComponent(m[1]);if(/play\.google/.test(url)){var p=name.split('.');name=p.length>2?p.slice(1).join(' '):p[p.length-1]}name=name.replace(/[-_]/g,' ')}
+  else name=(host.split('.')[0]||'Your app').replace(/[-_]/g,' ');
+  name=name.split(' ').filter(Boolean).slice(0,3).map(function(w){return w[0].toUpperCase()+w.slice(1)}).join(' ')||'Your app';
+  var low=(host+' '+name).toLowerCase(),cat='saas';
+  for(var k in CATS){if(CATS[k].kw.some(function(w){return low.indexOf(w)>-1})){cat=k;break}}
+  if(host==='apps.apple.com')host='your App Store link';else if(host==='play.google.com')host='your Play Store link';
+  return{name:name,cat:cat,host:host};
+}
+/* Brief formulas: videos=floor(budget*share/base); basePool=videos*base; bonusPool=budget-basePool; views=bonusPool/cpm*1000 */
+function calc(s){
+  var videos=s.base>0?Math.floor(s.budget*s.share/100/s.base+1e-9):0;
+  var basePool=videos*s.base,bonusPool=s.budget-basePool;
+  var views=s.cpm>0?bonusPool/s.cpm*1000:0;
+  var inst=views*s.ir/1000,pay=inst*s.cr/100,rev=pay*s.arpu;
+  return{videos:videos,basePool:basePool,bonusPool:bonusPool,views:views,inst:inst,pay:pay,rev:rev};
+}
+function hooksFor(st){return ['I tried '+st.name+' for 7 days. Honest thoughts.'].concat(CATS[st.cat].hooks)}
+function outs(st,m){
+  var c=CATS[st.cat];
+  return{name:st.name,initial:(st.name[0]||'A').toUpperCase(),host:st.host,catLabel:c.label,aud:c.aud,geo:GEO[st.geo].label,
+    budget:eur(st.budget),base:eur(st.base),cpm:eur(st.cpm,2),share:st.share+'% base / '+(100-st.share)+'% bonus',sharePct:st.share+'%',bonusPct:(100-st.share)+'%',
+    ir:st.ir.toFixed(1),cr:st.cr+'%',arpu:eur(st.arpu),cv:num(st.cv)+' verified views',
+    videos:num(m.videos),views:short(m.views),viewsFull:num(m.views),basePool:eur(m.basePool),bonusPool:eur(m.bonusPool),
+    per1k:m.views>0?eur(st.budget/m.views*1000,2):'–',
+    inst:num(m.inst),pay:num(m.pay),rev:eur(m.rev),cpi:m.inst>=1?eur(st.budget/m.inst,2):'–',
+    date:TODAY,campaign:(st.cname&&st.cname.trim())||st.name+' launch campaign'};
+}
+function summaryHTML(st,m){
+  return 'With a <b>'+eur(st.budget)+'</b> budget, '+esc(st.name)+' could fund up to <b>'+num(m.videos)+' approved videos</b> at '+eur(st.base)+' base pay each ('+eur(m.basePool)+'). The remaining <b>'+eur(m.bonusPool)+'</b> becomes a bonus pool: at '+eur(st.cpm,2)+' per 1,000 verified views it can pay bonuses on up to <b>'+num(m.views)+' views</b>. Views beyond that earn no bonus. You only pay base pay for videos you approve.';
+}
+function summaryText(st,m){
+  var c=CATS[st.cat];
+  return st.name+': example Tryem campaign concept (illustrative, not a forecast)\n'+
+  'Budget: '+eur(st.budget)+'\n'+
+  'Funded videos: '+num(m.videos)+' x '+eur(st.base)+' base = '+eur(m.basePool)+'\n'+
+  'Bonus pool: '+eur(m.bonusPool)+' at '+eur(st.cpm,2)+' per 1,000 verified views = bonus capacity of up to '+num(m.views)+' views\n'+
+  'Formats: '+c.formats.join(', ')+'\n'+
+  'Hooks: '+hooksFor(st).slice(0,3).join(' | ')+'\n'+
+  'Audience: '+c.aud+' Region: '+GEO[st.geo].label+'\n'+
+  'Generated from the address '+st.host+' and a category guess ('+c.label+'). The website was not fetched or analysed.';
+}
+function srcNote(st){
+  return '<span><b>Not a website analysis.</b> We don\'t fetch or analyse '+esc(st.host)+'. This concept is generated in your browser from the address and a category guess: <b>'+esc(CATS[st.cat].label)+'</b>. Wrong guess? Change the category.</span>';
+}
+var LIST={
+  chips:function(x){return '<span class="chip">'+esc(x)+'</span>'},
+  li:function(x){return '<li>'+esc(x)+'</li>'},
+  num:function(x,i){return '<li><b>'+(i<9?'0':'')+(i+1)+'</b><span>'+esc(x)+'</span></li>'},
+  q:function(x){return '<blockquote>“'+esc(x)+'”</blockquote>'},
+  ph:function(x,i){return '<div class="ph ph'+(i%3)+'"><span class="ph-top"><i></i>Hook '+(i+1)+'</span><p>'+esc(x)+'</p><span class="ph-bot"><i></i><i></i></span></div>'}
+};
+function fmtOut(k,st){
+  if(k==='budget'||k==='base'||k==='arpu')return eur(st[k]);
+  if(k==='cpm')return eur(st[k],2);
+  if(k==='share')return st.share+'% base / '+(100-st.share)+'% bonus';
+  if(k==='ir')return st.ir.toFixed(1);
+  if(k==='cr')return st.cr+'%';
+  if(k==='cv')return num(st.cv)+' views';
+  return String(st[k]);
+}
+function fill(el){var p=(el.value-el.min)/(el.max-el.min)*100;el.style.setProperty('--p',p+'%')}
+
+var toastT;
+function toast(msg){var t=$('#toast');if(!t)return;t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},2600)}
+function copy(text){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast('Summary copied.')},function(){fallbackCopy(text)})}else fallbackCopy(text);
+}
+function fallbackCopy(text){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();toast(ok?'Summary copied.':'Copy not available in this browser.')}
+
+/* ===== Generic controller ===== */
+function makeSim(root,opts){
+  opts=opts||{};
+  var vid='v'+root.getAttribute('data-v');
+  var st={};for(var k in DEF)st[k]=DEF[k];
+  st.cpm=DEF.cpm;st.url=DEF_URL;st.cname='';
+  var g=guess(st.url);st.name=g.name;st.cat=g.cat;st.host=g.host;
+  if(opts.init)opts.init(st);
+
+  $$('[data-ctl]',root).forEach(function(el){
+    var k=el.getAttribute('data-ctl'),r=RANGES[k];if(!r)return;
+    el.classList.add('ctl');
+    el.innerHTML='<label for="'+vid+'-'+k+'">'+r.label+' <output data-o-ctl="'+k+'"></output></label><input type="range" id="'+vid+'-'+k+'" data-k="'+k+'" min="'+r.min+'" max="'+r.max+'" step="'+r.step+'">'+(r.hint?'<span class="hint">'+r.hint+'</span>':'');
+  });
+  $$('[data-adv]',root).forEach(function(el,i){
+    var p=vid+'a'+i;
+    el.innerHTML='<details class="adv"><summary>Advanced: conversion assumptions</summary><div class="advbody"><p class="hint">Your own funnel numbers. Defaults are placeholders, not benchmarks.</p>'+
+      ['ir','cr','arpu'].map(function(k){var r=RANGES[k];return '<div class="ctl"><label for="'+p+k+'">'+r.label+' <output data-o-ctl="'+k+'"></output></label><input type="range" id="'+p+k+'" data-k="'+k+'" min="'+r.min+'" max="'+r.max+'" step="'+r.step+'"></div>'}).join('')+
+      '<div class="hyp"><div><small>Installs</small><b data-o="inst"></b></div><div><small>Paying users</small><b data-o="pay"></b></div><div><small>Revenue</small><b data-o="rev"></b></div><div><small>Cost per install</small><b data-o="cpi"></b></div></div>'+
+      '<p class="hint" style="margin-top:8px">Hypothetical: what your own assumptions give if every bonus-funded view happens. Not a forecast, nothing here is guaranteed.</p></div></details>';
+  });
+  $$('[data-urlform]',root).forEach(function(el){
+    var btn=el.getAttribute('data-btn')||'Build concept';
+    var isPrompt=el.getAttribute('data-style')==='prompt';
+    el.innerHTML='<form class="'+(isPrompt?'prompt':'urlrow')+'" data-form autocomplete="off" novalidate><input type="text" inputmode="url" data-url placeholder="https://yourapp.com" aria-label="App Store link or website"><button class="'+(isPrompt?'':'btn pri')+'" type="submit">'+esc(btn)+'</button></form>';
+  });
+  $$('[data-presets]',root).forEach(function(el){el.innerHTML=PRESETS.map(function(p){return '<button type="button" data-preset="'+p+'">'+eur(p)+'</button>'}).join('')});
+  $$('select[data-k="cat"]',root).forEach(function(s){s.innerHTML=Object.keys(CATS).map(function(k){return '<option value="'+k+'">'+CATS[k].label+'</option>'}).join('')});
+  $$('select[data-k="geo"]',root).forEach(function(s){s.innerHTML=Object.keys(GEO).map(function(k){return '<option value="'+k+'">'+GEO[k].label+'</option>'}).join('')});
+
+  function syncAll(){
+    $$('[data-k]',root).forEach(function(i){var k=i.getAttribute('data-k');if(i===document.activeElement&&i.type!=='range')return;if(st[k]!==undefined)i.value=st[k]});
+    $$('[data-url]',root).forEach(function(i){if(i!==document.activeElement)i.value=st.url});
+  }
+  function onIn(e){
+    var t=e.target,k=t.getAttribute&&t.getAttribute('data-k');if(!k)return;
+    if(k==='cat'){if(!CATS[t.value])return;st.cat=t.value}
+    else if(k==='geo'){if(!GEO[t.value])return;st.geo=t.value;st.cpm=GEO[t.value].cpm}
+    else if(k==='cname'){st.cname=t.value}
+    else{var v=parseFloat(t.value);if(isNaN(v))return;var r=RANGES[k];if(r)v=Math.min(r.max,Math.max(r.min,v));st[k]=v;
+      if(e.type==='change'&&t.type==='number')t.value=st[k]}
+    $$('[data-k="'+k+'"]',root).forEach(function(i){if(i!==t)i.value=st[k]});
+    if(k==='geo')$$('[data-k="cpm"]',root).forEach(function(i){i.value=st.cpm});
+    update();
+  }
+  root.addEventListener('input',onIn);root.addEventListener('change',onIn);
+  root.addEventListener('submit',function(e){
+    var f=e.target.closest&&e.target.closest('[data-form]');if(!f)return;e.preventDefault();
+    var i=$('[data-url]',f);gen(i?i.value:'');
+  });
+  root.addEventListener('click',function(e){
+    var p=e.target.closest('[data-preset]');
+    if(p){set('budget',+p.getAttribute('data-preset'));return}
+    if(e.target.closest('[data-copy]')){copy(summaryText(st,calc(st)));return}
+    if(e.target.closest('[data-demo]')){toast('Preview only: at launch creators submit from here.');return}
+    if(opts.click)opts.click(e,ctrl);
+  });
+  function set(k,v){var r=RANGES[k];if(r)v=Math.min(r.max,Math.max(r.min,v));st[k]=v;$$('[data-k="'+k+'"]',root).forEach(function(i){i.value=v});update()}
+  function gen(url,silent){
+    url=String(url||'').trim();
+    if(!url){var fi=$('[data-url]',root);if(fi&&!silent)fi.focus();return}
+    st.url=url;var g=guess(url);st.name=g.name;st.cat=g.cat;st.host=g.host;
+    syncAll();update();
+    if(opts.onGen)opts.onGen(ctrl);
+    var f=$('[data-form]',root);if(f){f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash')}
+  }
+  function update(){
+    var m=calc(st),o=outs(st,m),c=CATS[st.cat];
+    $$('[data-o]',root).forEach(function(el){var v=o[el.getAttribute('data-o')];if(v!==undefined)el.textContent=v});
+    $$('[data-o-ctl]',root).forEach(function(el){el.textContent=fmtOut(el.getAttribute('data-o-ctl'),st)});
+    $$('[data-catbg]',root).forEach(function(el){el.style.background=c.color});
+    $$('[data-w]',root).forEach(function(el){var p=st.budget>0?(el.getAttribute('data-w')==='base'?m.basePool:m.bonusPool)/st.budget*100:0;el.style.setProperty('--w',p+'%')});
+    $$('[data-list]',root).forEach(function(el){
+      var src=el.getAttribute('data-list'),as=el.getAttribute('data-as')||'chips',max=+el.getAttribute('data-max')||99;
+      var items=src==='formats'?c.formats:src==='hooks'?hooksFor(st):null;if(!items)return;
+      el.innerHTML=items.slice(0,max).map(function(x,i){return LIST[as](x,i)}).join('');
+    });
+    $$('[data-srcnote]',root).forEach(function(el){el.innerHTML=srcNote(st)});
+    $$('[data-sum]',root).forEach(function(el){el.innerHTML=summaryHTML(st,m)});
+    $$('[data-preset]',root).forEach(function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-preset')===st.budget))});
+    $$('input[type=range]',root).forEach(fill);
+    if(opts.render)opts.render(st,m,o,ctrl);
+  }
+  var ctrl={root:root,st:st,gen:gen,set:set,update:update,sync:syncAll};
+  syncAll();update();
+  return ctrl;
+}
+
+var CUSTOM={};
+var REQS=['Show the app in the first 5 seconds','Vertical video, 15–45 s','Captions on','Mention the free plan or trial','Disclose #ad where required'];
+function phoneHTML(st,m,o){
+  var f=CATS[st.cat].formats;
+  return '<div class="head"><div class="icon" style="background:'+CATS[st.cat].color+'">'+esc(o.initial)+'</div><div><h4>'+esc(o.campaign)+'</h4><small>'+esc(o.catLabel)+'</small></div></div>'+
+    '<div class="pay"><b>'+o.base+' + '+o.cpm+'</b><span>per approved video + per 1,000 verified views</span></div>'+
+    '<div class="mini"><div><small>Funded videos</small><b>'+o.videos+'</b></div><div><small>Bonus pool</small><b>'+o.bonusPool+'</b></div></div>'+
+    '<div><small>Formats</small><div class="chips" style="margin-top:4px">'+st.fsel.map(function(i){return '<span class="chip">'+esc(f[i])+'</span>'}).join('')+'</div></div>'+
+    '<div><small>Requirements</small><ul style="margin-top:4px">'+(st.rsel.length?st.rsel.map(function(i){return '<li>'+esc(REQS[i])+'</li>'}).join(''):'<li>No extra requirements</li>')+'</ul></div>'+
+    '<div><small>Hook idea</small><ul style="margin-top:4px"><li>'+esc(hooksFor(st)[0])+'</li></ul></div>'+
+    '<button class="btn pri full" type="button" data-demo>Submit a video</button><small style="text-align:center">No application. No follower minimum.</small>';
+}
+function builder(extra){
+  extra=extra||{};
+  return{
+    init:function(st){st.fsel=[0,1];st.rsel=[0,1,4];if(extra.init)extra.init(st)},
+    onGen:function(c){c.st.fsel=[0,1];c.st.cname='';if(extra.onGen)extra.onGen(c);c.update()},
+    click:function(e,c){
+      var b=e.target.closest('[data-fi]');
+      if(b){var i=+b.getAttribute('data-fi'),a=c.st.fsel,ix=a.indexOf(i);if(ix>-1){if(a.length>1)a.splice(ix,1);else toast('Keep at least one format.')}else a.push(i);a.sort();c.update();return}
+      if(extra.click)extra.click(e,c);
+    },
+    render:function(st,m,o,c){
+      var r=c.root,f=CATS[st.cat].formats;
+      st.fsel=st.fsel.filter(function(i){return i<f.length});if(!st.fsel.length)st.fsel=[0];
+      $$('[data-ftog]',r).forEach(function(t){t.innerHTML=f.map(function(x,i){return '<button type="button" data-fi="'+i+'" aria-pressed="'+(st.fsel.indexOf(i)>-1)+'">'+esc(x)+'</button>'}).join('')});
+      $$('[data-fsel]',r).forEach(function(el){el.innerHTML=st.fsel.map(function(i){return '<span class="chip">'+esc(f[i])+'</span>'}).join('')});
+      $$('[data-reqs]',r).forEach(function(rq){
+        if(!rq.childElementCount)rq.innerHTML=REQS.map(function(x,i){return '<label><input type="checkbox" data-ri="'+i+'">'+esc(x)+'</label>'}).join('');
+        $$('[data-ri]',rq).forEach(function(cb){cb.checked=st.rsel.indexOf(+cb.getAttribute('data-ri'))>-1});
+      });
+      if(!r.getAttribute('data-rq')){r.setAttribute('data-rq','1');r.addEventListener('change',function(e){var cb=e.target.closest&&e.target.closest('[data-ri]');if(!cb)return;var i=+cb.getAttribute('data-ri'),a=st.rsel,ix=a.indexOf(i);if(cb.checked&&ix<0)a.push(i);if(!cb.checked&&ix>-1)a.splice(ix,1);a.sort();c.update()})}
+      $$('[data-rsel]',r).forEach(function(el){el.innerHTML=st.rsel.length?st.rsel.map(function(i){return '<li>'+esc(REQS[i])+'</li>'}).join(''):'<li>No extra requirements</li>'});
+      $$('[data-k="cname"]',r).forEach(function(cn){if(cn!==document.activeElement)cn.value=o.campaign});
+      $$('[data-phone]',r).forEach(function(p){p.innerHTML=phoneHTML(st,m,o)});
+      if(extra.render)extra.render(st,m,o,c);
+    }
+  };
+}
+/* Mix B: tabs + creator payout */
+CUSTOM.B=builder({
+  init:function(st){st.tab='brief'},
+  click:function(e,c){var t=e.target.closest('[data-tab]');if(t){c.st.tab=t.getAttribute('data-tab');c.update()}},
+  render:function(st,m,o,c){
+    var r=c.root;
+    $$('[data-tab]',r).forEach(function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-tab')===st.tab))});
+    $$('[data-panel]',r).forEach(function(p){p.classList.toggle('on',p.getAttribute('data-panel')===st.tab)});
+    var raw=st.cv/1000*st.cpm,bonus=Math.min(raw,m.bonusPool);
+    var set=function(s,v){var e=$(s,r);if(e)e.textContent=v};
+    set('[data-ptotal]',eur(st.base+bonus,2));set('[data-pbase]',eur(st.base,2));set('[data-plabel]',num(st.cv)+' × '+eur(st.cpm,2)+' per 1,000');set('[data-pbonus]',eur(bonus,2));
+    set('[data-pcap]',raw>m.bonusPool?'Capped: the bonus pool only holds '+eur(m.bonusPool)+'.':'');
+  }
+});
+/* Mix C: edit-in-place sections */
+CUSTOM.C=builder({
+  init:function(st){st.open={}},
+  click:function(e,c){var b=e.target.closest('[data-edit]');if(b){var k=b.getAttribute('data-edit');c.st.open[k]=!c.st.open[k];c.update();if(c.st.open[k]){var f=$('[data-sec="'+k+'"] .ed-form input, [data-sec="'+k+'"] .ed-form select, [data-sec="'+k+'"] .ed-form button',c.root);if(f)f.focus({preventScroll:true})}}},
+  render:function(st,m,o,c){
+    $$('[data-sec]',c.root).forEach(function(s){var k=s.getAttribute('data-sec'),on=!!st.open[k];s.classList.toggle('open',on);var b=$('[data-edit]',s);if(b){b.setAttribute('aria-expanded',String(on));b.textContent=on?'Done':'Edit'}});
+  }
+});
+CUSTOM.A=builder();
+
+/* ===== Boot ===== */
+var ctrls={};
+$$('.sim[data-v]').forEach(function(root){
+  var n=root.getAttribute('data-v');
+  try{ctrls[n]=makeSim(root,CUSTOM[n]||{})}catch(err){if(window.console)console.warn('Mix '+n+' failed',err)}
+});
+var NAMES={A:'Report + live phone',B:'Tabbed report',C:'Editable document + sticky bar'};
+var current='A',sel=$('#heroTarget');
+if(sel)Object.keys(NAMES).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent='Mix '+k+': '+NAMES[k];sel.appendChild(o)});
+function setCurrent(n){current=String(n);$$('[data-nav]').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-nav')===current)});if(sel&&sel.options[0])sel.options[0].textContent='the mix you last viewed ('+current+')'}
+setCurrent('A');
+$$('[data-nav]').forEach(function(a){a.addEventListener('click',function(){setCurrent(a.getAttribute('data-nav'))})});
+var ticking=false;
+window.addEventListener('scroll',function(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;
+  var line=window.innerHeight*0.4,best=null;
+  $$('.var').forEach(function(v){if(v.getBoundingClientRect().top<=line)best=v.id.replace('mix','')});
+  if(best&&best!==current)setCurrent(best);
+})},{passive:true});
+function tryUrl(v,target,scroll){
+  v=String(v||'').trim();if(!v)return;
+  Object.keys(ctrls).forEach(function(k){ctrls[k].gen(v,true)});
+  var c=ctrls[target];if(!c)return;
+  if(target==='B'){c.st.tab='brief';c.update()}
+  setCurrent(target);
+  if(scroll){var a=$('[data-anchor]',c.root)||c.root;a.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}
+}
+window.addEventListener('message',function(e){
+  var d=e.data;if(!d||typeof d!=='object'||!d.tryUrl)return;
+  var mix=(d.mix==='A'||d.mix==='B'||d.mix==='C')?d.mix:current;
+  if(sel)sel.value=d.mix?mix:'auto';
+  tryUrl(d.tryUrl,mix,true);
+});
+var hf=$('#heroForm');
+if(hf)hf.addEventListener('submit',function(e){
+  e.preventDefault();var inp=$('#heroUrl'),v=inp?inp.value.trim():'';
+  if(!v){if(inp)inp.focus();toast('Paste an App Store link or website first.');return}
+  Object.keys(ctrls).forEach(function(k){ctrls[k].gen(v,true)});
+  var target=sel&&sel.value!=='auto'?sel.value:current,c=ctrls[target];if(!c)return;
+  if(target==='B'){c.st.tab='brief';c.update()}
+  var a=$('[data-anchor]',c.root)||c.root;
+  a.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+  setCurrent(target);
+  toast('Concept built from your link in all three mixes. Your site was not fetched.');
+});
+})();
+</script>
+<script>(function(){var q=new URLSearchParams(location.search),only=q.get('only');if(!only)return;
+var ids=only.split(','),keep=new Set();ids.forEach(function(id){var e=document.getElementById(id);while(e&&e!==document.documentElement){keep.add(e);e=e.parentElement}});
+keep.forEach(function(e){var p=e.parentElement;if(!p)return;Array.prototype.forEach.call(p.children,function(c){if(!keep.has(c)&&c.tagName!=='SCRIPT'&&c.tagName!=='STYLE'&&c.tagName!=='LINK')c.classList.add('x-hid')})});
+var st=document.createElement('style');st.textContent='.var-head,.vh,.pv-meta,.vb-meta,.var-meta,.mininav,.pg-head,.ck,.x-hid{display:none!important}html,body{margin:0!important;padding:0!important;overflow-x:hidden}'+(q.get('css')||'');document.head.appendChild(st);
+ids.forEach(function(id){var e=document.getElementById(id);var a=e;while(a&&a!==document.body){a.style.margin='0';if(a!==e){a.style.padding='0';a.style.border='0';a.style.boxShadow='none';a.style.background='transparent'}a=a.parentElement}});
+function post(){var hh=0;ids.forEach(function(id){var e=document.getElementById(id);if(e){var b=e.getBoundingClientRect().bottom+scrollY;if(b>hh)hh=b}});parent.postMessage({frameH:Math.ceil(hh)||document.documentElement.scrollHeight,fid:q.get('fid')},'*')}
+new ResizeObserver(post).observe(document.body);window.addEventListener('load',post);setInterval(post,1500);})();</script>
+<script>(function(){var q=new URLSearchParams(location.search);if(!q.get('only'))return;
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href');var t=h.length>1&&document.getElementById(h.slice(1));if(t&&t.offsetParent)return;e.preventDefault();parent.postMessage({go:h},'*')},true);
+var hf=document.getElementById('heroForm');if(hf)hf.addEventListener('submit',function(e){var v=(document.getElementById('heroUrl')||{}).value;if(v&&v.trim()){parent.postMessage({go:'#s6',tryUrl:v.trim()},'*')}},true);
+})();</script></body>
+</html>

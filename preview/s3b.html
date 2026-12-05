@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex"><script>(function(){var q=new URLSearchParams(location.search);if(!q.get('only'))return;Element.prototype.scrollIntoView=function(){};})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tryem · Section 3 · "Recruiting is the bottleneck" · 3 finalists</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{--ink:#14121f;--mute:#5a5670;--line:#ecebf2;--soft:#f8f7fc;--acc:#6d5dfc;--accs:#f1efff;--aur:linear-gradient(135deg,#ffd9ea 0%,#dfe6ff 50%,#d8fff0 100%);--pink:#ffd3e6;--lil:#e2dbff;--mint:#cdf3e4;--ok:#13a06f;--grey:#f6f6f7;--greyink:#6b6b76;--greyline:#e1e1e6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+.pg-head{padding:40px max(5vw,16px) 20px;max-width:1240px;margin:0 auto}
+.pg-head h1{font:700 clamp(26px,3.4vw,40px)/1.1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.03em;margin:0}
+.pg-head p{color:var(--mute);margin:8px 0 0;max-width:760px}
+.pg-nav{position:sticky;top:0;z-index:50;background:rgba(248,247,252,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.pg-nav div{max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.pg-nav a{flex:none;display:grid;place-items:center;min-width:38px;height:34px;padding:0 10px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.pg-nav a:hover{border-color:var(--acc);color:var(--acc)}
+.vb{max-width:1240px;margin:28px auto;padding:0 max(3vw,10px)}
+.vb-meta{display:flex;gap:12px;align-items:flex-start;padding:0 6px 12px}
+.vb-num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 15px "Space Grotesk",sans-serif}
+.vb-meta h2{margin:0;font:600 19px/1.25 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+.vb-meta p{margin:2px 0 0;color:var(--mute);font-size:14.5px}
+.vb-stage{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.note{color:#8a8698;font-size:12.5px;text-align:center;margin:18px 0 0}
+
+/* shared section head */
+.sh{text-align:center;max-width:820px;margin:0 auto clamp(30px,5vw,52px)}
+.sh h2{font:700 clamp(32px,4.4vw,54px)/1.05 "Space Grotesk",Inter,sans-serif;letter-spacing:-.035em;margin:0;color:var(--ink);text-wrap:balance}
+.sh p{margin:14px 0 0;color:var(--mute);font-size:clamp(16px,1.5vw,19px)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;line-height:1.2}
+.tag.o{background:#e9e9ec;color:#55555f}
+.tag.n{background:var(--ink);color:#fff}
+.ix,.ic{flex:none;display:inline-block;width:16px;height:16px;background-size:16px 16px;background-repeat:no-repeat}
+.ix{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7.5' fill='%23ececef'/%3E%3Cpath d='M5.5 5.5l5 5M10.5 5.5l-5 5' stroke='%238a8a94' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+.ic{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7.5' fill='%2313a06f'/%3E%3Cpath d='M4.8 8.2l2.2 2.2 4.2-4.6' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.svg{display:block;width:100%;height:auto;font-family:Inter,system-ui,sans-serif}
+.close{text-align:center;font:700 clamp(22px,2.8vw,34px)/1.2 "Space Grotesk",Inter,sans-serif;letter-spacing:-.03em;margin:clamp(32px,5vw,56px) auto 0;max-width:760px;text-wrap:balance}
+
+/* ===== V4 timeline ===== */
+.v4box{border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,34px);background:#fff}
+.v4ctl{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.v4play{border:0;background:var(--ink);color:#fff;border-radius:99px;padding:10px 18px;font-weight:600;font-size:14px;display:inline-flex;gap:8px;align-items:center}
+.v4ctl input{flex:1;min-width:160px;accent-color:#6d5dfc}
+.v4day{font:600 15px "Space Grotesk",sans-serif;min-width:70px;text-align:right}
+.v4scale{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;margin-bottom:6px}
+.v4ticks{position:relative;height:18px;font-size:11.5px;color:#9a9aa4}
+.v4ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.v4ticks span:last-child{transform:translateX(-80%)}
+.v4lane{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;align-items:center;margin-top:10px}
+.v4lane>.lb{font-weight:600;font-size:14px}
+.v4track{position:relative;height:64px;border-radius:14px;background:#f4f4f6;overflow:hidden}
+.v4lane.n .v4track{background:#f6f4ff}
+.v4seg{position:absolute;top:8px;bottom:8px;border-radius:9px;display:flex;align-items:center;padding:0 8px;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:filter .2s,opacity .2s}
+.v4lane.o .v4seg{background:#e2e2e7;color:#55555f;border:1px solid #d6d6dc}
+.v4lane.o .v4seg.wait{background:repeating-linear-gradient(135deg,#ececef 0 6px,#f6f6f8 6px 12px);color:#8a8a94}
+.v4lane.n .v4seg{background:var(--aur);color:var(--ink);border:1px solid rgba(20,18,31,.06)}
+.v4seg.cur{box-shadow:0 0 0 2px var(--ink)}
+.v4cursor{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);pointer-events:none;transition:left .12s linear}
+.v4tl{position:relative}
+.v4status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.v4status>div{border-radius:16px;padding:16px 18px}
+.v4status .o{background:var(--grey);color:var(--greyink)}
+.v4status .n{background:var(--aur)}
+.v4status small{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;opacity:.7;margin-bottom:4px}
+.v4status b{font:600 18px/1.3 "Space Grotesk",sans-serif;color:var(--ink)}
+.v4status .o b{color:#55555f}
+.v4status span{display:block;font-size:13.5px;margin-top:4px}
+.v4vid{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap;min-height:20px}
+.v4vid i{width:14px;height:20px;border-radius:4px;background:var(--lil)}
+.v4vid i:nth-child(3n){background:var(--pink)}.v4vid i:nth-child(3n+1){background:var(--mint)}
+@media(max-width:700px){.v4scale,.v4lane{grid-template-columns:1fr}.v4scale>div:first-child{display:none}.v4lane{gap:6px}.v4status{grid-template-columns:1fr}.v4seg{font-size:10.5px;padding:0 5px}}
+
+/* ===== V5 funnel vs inbox ===== */
+.v5g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.v5c{border-radius:24px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column}
+.v5c.o{background:var(--grey);border:1px solid var(--line)}
+.v5c.n{background:var(--aur)}
+.v5c h3{font:600 20px/1.2 "Space Grotesk",sans-serif;margin:14px 0 4px;letter-spacing:-.02em}
+.v5c>p{margin:0 0 18px;color:var(--mute);font-size:14.5px}
+.v5fun{display:grid;gap:10px;margin-bottom:22px}
+.v5fun div{margin:0 auto;height:54px;border-radius:12px;background:#fff;border:1px solid var(--greyline);display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:14px;color:#55555f;min-width:0;transition:width .7s cubic-bezier(.4,0,.2,1)}
+.v5fun div b{font:600 15px "Space Grotesk",sans-serif;color:#55555f}
+.v5fun div:last-child{background:#ececef;border-style:dashed}
+.v5in{background:rgba(255,255,255,.6);border-radius:18px;padding:12px;margin-bottom:18px}
+.v5bar{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);padding:2px 4px 10px;gap:8px;flex-wrap:wrap}
+.v5bar b{color:var(--ink)}
+.v5tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.v5t{position:relative;border-radius:12px;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:space-between;padding:8px;transition:transform .25s,opacity .25s,box-shadow .25s}
+.v5t .pl{align-self:center;margin-top:14%;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.8);display:grid;place-items:center}
+.v5t .bt{display:flex;gap:4px}
+.v5t button{flex:1;border:0;border-radius:99px;height:28px;display:grid;place-items:center;padding:0;background:rgba(255,255,255,.85)}
+.v5t button.ap{background:var(--ink);color:#fff}
+.v5t.ok{box-shadow:0 0 0 2.5px var(--ok)}
+.v5t.ok .bt{display:none}
+.v5t .st{display:none;align-self:center;background:var(--ok);color:#fff;border-radius:99px;font-size:11px;font-weight:600;padding:4px 10px}
+.v5t.ok .st{display:block}
+.v5t.no{opacity:.35}
+.v5t.no .bt{display:none}
+.v5t.no .st{display:block;background:#8a8a94}
+.v5t .hd{font-size:10.5px;font-weight:600;color:#14121f;opacity:.75}
+.v5list{list-style:none;margin:auto 0 0;padding:0;display:grid;gap:10px}
+.v5list li{display:flex;gap:10px;align-items:center;font-size:15.5px}
+.o .v5list li{color:var(--greyink)}.n .v5list li{font-weight:500}
+.v5re{border:0;background:none;text-decoration:underline;font-size:12.5px;color:var(--mute);padding:0}
+@media(max-width:860px){.v5g{grid-template-columns:1fr}}
+
+/* finalists extras */
+.v5foot{margin:16px 0 0;font-size:13.5px;font-weight:600;display:flex;gap:8px;align-items:center}
+.o .v5foot{color:#6b6b76}.n .v5foot{color:var(--ink)}
+.v4seg.pt::after{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+/* C: slider mix */
+.cw{position:relative;display:grid;border-radius:28px;overflow:hidden;border:1px solid var(--line)}
+.cl{grid-area:1/1;padding:clamp(20px,3.4vw,40px)}
+.cl.o{background:var(--grey)}
+.cl.n{background:var(--aur);clip-path:inset(0 0 0 var(--x,50%))}
+.cin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,3vw,40px);align-items:center;height:100%}
+.ctx{display:flex;flex-direction:column}
+.ctx .tag{align-self:flex-start}
+.ctx h3{font:600 clamp(22px,2.4vw,28px)/1.15 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:14px 0 4px}
+.ctx .cs{margin:0 0 18px;color:var(--mute);font-size:14.5px}
+.cl .v5list{margin:0}
+.cl .v5in,.cl .v5fun{margin-bottom:0}
+.cl .v5fun{width:86%}
+.ch{position:absolute;top:0;bottom:0;left:var(--x,50%);width:28px;margin-left:-14px;z-index:3;cursor:ew-resize;touch-action:none}
+.ch::before{content:"";position:absolute;top:0;bottom:0;left:13px;width:2px;background:var(--ink)}
+.ck{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(20,18,31,.6);cursor:ew-resize;touch-action:none}
+.ck:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.crg{display:block;width:min(100%,420px);margin:18px auto 0;accent-color:#14121f}
+.clab{display:flex;justify-content:space-between;width:min(100%,420px);margin:6px auto 0;font-size:12.5px;color:var(--mute)}
+.chint{text-align:center;font-size:13.5px;color:var(--mute);margin:10px 0 0}
+@media(max-width:760px){.cin{grid-template-columns:1fr;align-items:start}.cl .v5fun div{height:46px}}
+
+</style>
+</head>
+<body>
+
+<header class="pg-head">
+  <h1>Section 3 finalists · "Recruiting is the bottleneck. Remove it."</h1>
+  <p>Three finalists picked by Kevin: A = funnel vs open inbox, B = phase timeline (no day numbers), C = before/after slider that wipes from the funnel to the inbox. Everything is clickable.</p>
+</header>
+<nav class="pg-nav" aria-label="Finalists"><div><a href="#fa">A</a><a href="#fb">B</a><a href="#fc">C</a></div></nav>
+
+<!-- ================= A ================= -->
+<div class="vb" id="fa">
+  <div class="vb-meta"><div class="vb-num">A</div><div><h2>Funnel vs open inbox</h2><p>Left: a hiring funnel that narrows to one guess. Right: a working inbox. Approve or pass on example videos and watch base pay add up.</p></div></div>
+  <div class="vb-stage"><section class="band" aria-labelledby="fah"><div class="wrap">
+    <div class="sh"><h2 id="fah">Recruiting is the bottleneck. Remove it.</h2><p>A funnel filters people. An inbox shows you videos. Judge results, not profiles.</p></div>
+    <div class="v5g">
+      <article class="v5c o">
+        <span class="tag o" style="align-self:flex-start">Traditional creator hiring</span>
+        <h3>The funnel</h3><p>Lots of work to end up with one bet.</p>
+        <div class="v5fun" aria-label="Example hiring funnel">
+          <div data-w="100"><span>Applications</span><b>60</b></div>
+          <div data-w="82"><span>Interviews</span><b>12</b></div>
+          <div data-w="66"><span>Price talks</span><b>4</b></div>
+          <div data-w="50"><span>Hired</span><b>1</b></div>
+          <div data-w="38"><span>Results</span><b>?</b></div>
+        </div>
+        <ul class="v5list"><li><span class="ix"></span>Review applications</li><li><span class="ix"></span>Interview creators</li><li><span class="ix"></span>Negotiate pricing</li><li><span class="ix"></span>Guess who will perform</li><li><span class="ix"></span>Commit before seeing results</li></ul>
+        <p class="v5foot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>You pay before you see a single video.</p>
+      </article>
+      <article class="v5c n">
+        <span class="tag n" style="align-self:flex-start">The Tryem way</span>
+        <h3>The inbox</h3><p>Videos arrive. You decide. Tap ✓ or ✕ to try it.</p>
+        <div class="v5in">
+          <div class="v5bar"><span>Example campaign inbox</span><span>Approved <b class="v5a">0</b> · base pay <b class="v5p">€0</b></span></div>
+          <div class="v5tiles"></div>
+          <div style="text-align:right;margin-top:8px"><button type="button" class="v5re">Reset inbox</button></div>
+        </div>
+        <ul class="v5list"><li><span class="ic"></span>Set up one open campaign</li><li><span class="ic"></span>Creators submit videos directly</li><li><span class="ic"></span>Approve content, not creators</li><li><span class="ic"></span>Reward approved videos and verified views</li><li><span class="ic"></span>Scale proven winners</li></ul>
+        <p class="v5foot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16.2 9.5"/></svg>You pay base only for videos you approve.</p>
+      </article>
+    </div>
+    <p class="note">Illustrative numbers. Example campaign: €10 base per approved video; verified views earn an extra €2 per 1,000. Not real results.</p>
+  </div></section></div>
+</div>
+
+<!-- ================= B ================= -->
+<div class="vb" id="fb">
+  <div class="vb-meta"><div class="vb-num">B</div><div><h2>Phase timeline</h2><p>Two lanes on the same calendar, shown in weeks, not days. Press play or drag: the grey lane is still hiring while the Aurora lane already has videos to review.</p></div></div>
+  <div class="vb-stage"><section class="band" aria-labelledby="fbh"><div class="wrap">
+    <div class="sh"><h2 id="fbh">Recruiting is the bottleneck. Remove it.</h2><p>Same calendar. Very different weeks.</p></div>
+    <div class="v4box">
+      <div class="v4ctl"><button type="button" class="v4play" aria-label="Play timeline"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path class="pp" d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg><span>Play</span></button><input type="range" class="v4rng" min="1" max="21" value="1" step="1" aria-label="Position on the example timeline"><span class="v4day">Week 1</span></div>
+      <div class="v4tl">
+        <div class="v4scale"><div></div><div class="v4ticks"></div></div>
+        <div class="v4lane o"><div class="lb">Traditional hiring</div><div class="v4track"></div></div>
+        <div class="v4lane n"><div class="lb">The Tryem way</div><div class="v4track"></div></div>
+      </div>
+      <div class="v4status">
+        <div class="o"><small>Traditional · <span class="d1" style="display:inline;margin:0">Week 1</span></small><b class="t1">Review applications</b><span class="m1">Videos to review: none yet</span></div>
+        <div class="n"><small>Tryem · <span class="d2" style="display:inline;margin:0">Week 1</span></small><b class="t2">Set up one open campaign</b><span class="m2">Campaign live. Videos start arriving.</span><div class="v4vid" aria-hidden="true"></div></div>
+      </div>
+    </div>
+    <p class="note">Illustrative timeline, not a promise. Phases are examples; real timing depends on your campaign and the creators who join.</p>
+  </div></section></div>
+</div>
+
+<!-- ================= C ================= -->
+<div class="vb" id="fc">
+  <div class="vb-meta"><div class="vb-num">C</div><div><h2>Slider: funnel to inbox</h2><p>The before/after slider from variant 7, with the funnel on the grey layer and the working inbox on the Aurora layer. Drag the handle (or use the slider / arrow keys); approve and pass still work on the Aurora side.</p></div></div>
+  <div class="vb-stage"><section class="band" aria-labelledby="fch"><div class="wrap">
+    <div class="sh"><h2 id="fch">Recruiting is the bottleneck. Remove it.</h2><p>Drag the handle left to swap the funnel for an inbox. Judge results, not profiles.</p></div>
+    <div class="cw" style="--x:93%">
+      <div class="cl o"><div class="cin">
+        <div class="ctx"><span class="tag o">Traditional creator hiring</span><h3>The funnel</h3><p class="cs">Lots of work to end up with one bet.</p>
+          <ul class="v5list"><li><span class="ix"></span>Review applications</li><li><span class="ix"></span>Interview creators</li><li><span class="ix"></span>Negotiate pricing</li><li><span class="ix"></span>Guess who will perform</li><li><span class="ix"></span>Commit before seeing results</li></ul></div>
+        <div class="v5fun" aria-label="Example hiring funnel">
+          <div data-w="100"><span>Applications</span><b>60</b></div>
+          <div data-w="82"><span>Interviews</span><b>12</b></div>
+          <div data-w="66"><span>Price talks</span><b>4</b></div>
+          <div data-w="50"><span>Hired</span><b>1</b></div>
+          <div data-w="38"><span>Results</span><b>?</b></div>
+        </div>
+      </div></div>
+      <div class="cl n"><div class="cin">
+        <div class="ctx"><span class="tag n">The Tryem way</span><h3>The inbox</h3><p class="cs">Videos arrive. You decide. Tap ✓ or ✕.</p>
+          <ul class="v5list"><li><span class="ic"></span>Set up one open campaign</li><li><span class="ic"></span>Creators submit videos directly</li><li><span class="ic"></span>Approve content, not creators</li><li><span class="ic"></span>Reward approved videos and verified views</li><li><span class="ic"></span>Scale proven winners</li></ul></div>
+        <div class="v5in">
+          <div class="v5bar"><span>Example campaign inbox</span><span>Approved <b class="v5a">0</b> · base pay <b class="v5p">€0</b></span></div>
+          <div class="v5tiles"></div>
+          <div style="text-align:right;margin-top:8px"><button type="button" class="v5re">Reset inbox</button></div>
+        </div>
+      </div></div>
+      <div class="ch"><button type="button" class="ck" aria-label="Drag to compare traditional hiring and the Tryem way"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5l-4 5 4 5M13 5l4 5-4 5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    </div>
+    <input class="crg" type="range" min="0" max="100" value="93" aria-label="Compare traditional hiring and the Tryem way">
+    <div class="clab"><span>Traditional</span><span>Tryem</span></div>
+    <p class="note">Illustrative numbers. Example campaign: €10 base per approved video; verified views earn an extra €2 per 1,000. Not real results.</p>
+  </div></section></div>
+</div>
+<div style="height:40px"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(r,s){return r?r.querySelector(s):null};
+var $$=function(r,s){return r?Array.prototype.slice.call(r.querySelectorAll(s)):[]};
+var OLD=["Review applications","Interview creators","Negotiate pricing","Guess who will perform","Commit before seeing results"];
+var NEW=["Set up one open campaign","Creators submit videos directly","Approve content, not creators","Reward approved videos and verified views","Scale proven winners"];
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function onView(el,fn){if(!el)return;if(!("IntersectionObserver" in window)){fn();return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();fn()}})},{threshold:.45});io.observe(el)}
+
+/* Funnel + inbox, used by A and C */
+function funnel(r){var fun=$$(r,".v5fun div");fun.forEach(function(d){d.style.width="100%"});onView($(r,".v5fun"),function(){fun.forEach(function(d,i){setTimeout(function(){d.style.width=d.getAttribute("data-w")+"%"},reduce?0:i*120)})})}
+function inbox(r){var BASE=10;var wrap=$(r,".v5tiles"),ca=$(r,".v5a"),cp=$(r,".v5p");var COL=["#ffd3e6","#e2dbff","#cdf3e4","#e2dbff","#cdf3e4","#ffd3e6"];var HD=["Hook test","Unboxing","Day in my life","Before / after","Quick tip","Reaction"];
+ function count(){var n=$$(r,".v5t.ok").length;if(ca)ca.textContent=n;if(cp)cp.textContent="€"+(n*BASE)}
+ function build(){if(!wrap)return;wrap.innerHTML="";COL.forEach(function(c,i){var t=document.createElement("div");t.className="v5t";t.style.background=c;
+  t.innerHTML='<span class="hd"></span><span class="pl"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2v8l6.5-4z" fill="#14121f"/></svg></span><span class="st"></span><span class="bt"><button type="button" class="ps" aria-label="Pass" title="Pass"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="#14121f" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" class="ap" aria-label="Approve" title="Approve"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span>';
+  $(t,".hd").textContent=HD[i];var st=$(t,".st");
+  $(t,".ap").addEventListener("click",function(){t.classList.add("ok");st.textContent="+€"+BASE+" base";count()});
+  $(t,".ps").addEventListener("click",function(){t.classList.add("no");st.textContent="Passed · €0";count()});
+  wrap.appendChild(t)});count()}
+ build();var re=$(r,".v5re");if(re)re.addEventListener("click",build)}
+
+/* A */
+(function(){var r=document.getElementById("fa");if(!r)return;funnel(r);inbox(r)})();
+
+/* B: phase timeline (illustrative, weeks only) */
+(function(){var r=document.getElementById("fb");if(!r)return;var MAX=21;
+var OSEG=[{a:1,b:4,t:OLD[0],s:"Review"},{a:5,b:9,t:OLD[1],s:"Interview"},{a:10,b:13,t:OLD[2],s:"Negotiate"},{a:14,b:15,t:OLD[3],s:"Guess"},{a:16,b:16,t:OLD[4],s:""},{a:17,b:21,t:"Waiting for the first video",s:"Waiting…",w:1}];
+var NSEG=[{a:1,b:1,t:NEW[0],s:""},{a:2,b:21,t:NEW[1]+" · "+NEW[2],s:"Videos arrive · you approve"},{a:9,b:21,t:NEW[4],s:"Scale winners"}];
+var otr=$(r,".v4lane.o .v4track"),ntr=$(r,".v4lane.n .v4track"),ticks=$(r,".v4ticks"),rng=$(r,".v4rng"),dl=$(r,".v4day"),play=$(r,".v4play"),vid=$(r,".v4vid");
+function pos(d){return (d-1)/MAX*100}
+function wid(a,b){return (b-a+1)/MAX*100}
+function wk(d){return "Week "+Math.ceil(d/7)}
+function build(tr,segs,lane){if(!tr)return[];return segs.map(function(sg,i){var e=document.createElement("div");e.className="v4seg"+(sg.w?" wait":"")+(sg.s===""?" pt":"");e.title=sg.t;e.textContent=sg.s;if(sg.s===""){e.setAttribute("aria-label",sg.t)}if(sg.b===sg.a){e.style.justifyContent="center";e.style.padding="0"}e.style.left="calc("+pos(sg.a)+"% + 2px)";e.style.width="calc("+wid(sg.a,sg.b)+"% - 4px)";
+ if(lane==="n"&&i===2){e.style.top="36px";e.style.bottom="6px";e.style.fontSize="10.5px"}if(lane==="n"&&i===1){e.style.bottom="32px"}
+ tr.appendChild(e);return e})}
+var oEls=build(otr,OSEG,"o"),nEls=build(ntr,NSEG,"n");
+[otr,ntr].forEach(function(tr){if(!tr)return;var c=document.createElement("div");c.className="v4cursor";tr.appendChild(c)});
+if(ticks)[1,2,3].forEach(function(w){var s=document.createElement("span");s.textContent="Week "+w;s.style.left=(((w-1)*7)/MAX*100+wid(1,7)/2)+"%";ticks.appendChild(s)});
+function vidsAt(d){return d<2?0:Math.min(30,Math.round((d-1)*1.5))}
+function set(d){d=Math.max(1,Math.min(MAX,d|0));if(rng){rng.value=d;rng.setAttribute("aria-valuetext",wk(d))}if(dl)dl.textContent=wk(d);
+ $$(r,".v4cursor").forEach(function(c){c.style.left="calc("+(pos(d)+wid(d,d)/2)+"% - 1px)"});
+ var oi=OSEG.findIndex(function(s){return d>=s.a&&d<=s.b});oEls.forEach(function(e,i){e.classList.toggle("cur",i===oi)});
+ var ni=d===1?0:(d>=9?2:1);nEls.forEach(function(e,i){e.classList.toggle("cur",i===ni||(d>=9&&i===1))});
+ var t1=$(r,".t1"),t2=$(r,".t2"),m1=$(r,".m1"),m2=$(r,".m2"),d1=$(r,".d1"),d2=$(r,".d2");if(d1)d1.textContent=wk(d);if(d2)d2.textContent=wk(d);
+ if(t1)t1.textContent=oi>=0?OSEG[oi].t:"";if(m1)m1.textContent=d<17?"Videos to review: none yet":"Videos to review: the first one is still on its way";
+ if(t2)t2.textContent=d===1?NEW[0]:(d>=9?NEW[2]+" · "+NEW[4]:NEW[1]+" · "+NEW[2]);if(m2)m2.textContent=d===1?"Campaign live. Videos start arriving.":"Videos to review: more keep coming in";
+ if(vid){var n=vidsAt(d);vid.innerHTML="";for(var k=0;k<n;k++)vid.appendChild(document.createElement("i"))}}
+var timer=null;function stop(){if(timer){clearInterval(timer);timer=null}if(play){var sp=$(play,"span"),pp=$(play,".pp");if(sp)sp.textContent="Play";if(pp)pp.setAttribute("d","M3 1.5v9l7.5-4.5z")}}
+function start(){var d=rng?+rng.value:1;if(d>=MAX)d=0;if(play){var sp=$(play,"span"),pp=$(play,".pp");if(sp)sp.textContent="Pause";if(pp)pp.setAttribute("d","M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z")}timer=setInterval(function(){d++;set(d);if(d>=MAX)stop()},reduce?60:380)}
+if(play)play.addEventListener("click",function(){timer?stop():start()});
+if(rng)rng.addEventListener("input",function(){stop();set(+rng.value)});
+set(1);onView($(r,".v4box"),function(){if(!timer&&rng&&+rng.value===1)start()})})();
+
+/* C: slider funnel -> inbox */
+(function(){var r=document.getElementById("fc");if(!r)return;funnel(r);inbox(r);
+var w=$(r,".cw"),h=$(r,".ch"),k=$(r,".ck"),rg=$(r,".crg");if(!w||!h)return;var touched=false;
+function set(p){p=Math.max(0,Math.min(100,p));w.style.setProperty("--x",p+"%");if(rg&&+rg.value!==Math.round(p))rg.value=Math.round(p);if(k)k.setAttribute("aria-valuenow",String(Math.round(p)))}
+var drag=false;function fromEv(e){var b=w.getBoundingClientRect();set((e.clientX-b.left)/b.width*100)}
+h.addEventListener("pointerdown",function(e){drag=true;touched=true;e.preventDefault();try{h.setPointerCapture(e.pointerId)}catch(_){}fromEv(e)});
+h.addEventListener("pointermove",function(e){if(drag)fromEv(e)});
+["pointerup","pointercancel","lostpointercapture"].forEach(function(t){h.addEventListener(t,function(){drag=false})});
+if(k){k.setAttribute("role","slider");k.setAttribute("aria-valuemin","0");k.setAttribute("aria-valuemax","100");k.addEventListener("keydown",function(e){var cur=rg?+rg.value:93;if(e.key==="ArrowLeft"){touched=true;set(cur-5);e.preventDefault()}else if(e.key==="ArrowRight"){touched=true;set(cur+5);e.preventDefault()}else if(e.key==="Home"){touched=true;set(0);e.preventDefault()}else if(e.key==="End"){touched=true;set(100);e.preventDefault()}})}
+if(rg)rg.addEventListener("input",function(){touched=true;set(+rg.value)});
+w.addEventListener("click",function(){touched=true});
+set(93);onView(w,function(){if(reduce)return;var p=93,dir=-1,steps=0;var iv=setInterval(function(){if(touched||drag){clearInterval(iv);return}p+=dir*1.5;if(p<=66)dir=1;steps++;set(p);if(dir===1&&p>=93){clearInterval(iv);set(93)}},24)})})();
+
+})();
+</script>
+<script>(function(){var q=new URLSearchParams(location.search),only=q.get('only');if(!only)return;
+var ids=only.split(','),keep=new Set();ids.forEach(function(id){var e=document.getElementById(id);while(e&&e!==document.documentElement){keep.add(e);e=e.parentElement}});
+keep.forEach(function(e){var p=e.parentElement;if(!p)return;Array.prototype.forEach.call(p.children,function(c){if(!keep.has(c)&&c.tagName!=='SCRIPT'&&c.tagName!=='STYLE'&&c.tagName!=='LINK')c.classList.add('x-hid')})});
+var st=document.createElement('style');st.textContent='.var-head,.vh,.pv-meta,.vb-meta,.var-meta,.mininav,.pg-head,.ck,.x-hid{display:none!important}html,body{margin:0!important;padding:0!important;overflow-x:hidden}'+(q.get('css')||'');document.head.appendChild(st);
+ids.forEach(function(id){var e=document.getElementById(id);var a=e;while(a&&a!==document.body){a.style.margin='0';if(a!==e){a.style.padding='0';a.style.border='0';a.style.boxShadow='none';a.style.background='transparent'}a=a.parentElement}});
+function post(){var hh=0;ids.forEach(function(id){var e=document.getElementById(id);if(e){var b=e.getBoundingClientRect().bottom+scrollY;if(b>hh)hh=b}});parent.postMessage({frameH:Math.ceil(hh)||document.documentElement.scrollHeight,fid:q.get('fid')},'*')}
+new ResizeObserver(post).observe(document.body);window.addEventListener('load',post);setInterval(post,1500);})();</script>
+<script>(function(){var q=new URLSearchParams(location.search);if(!q.get('only'))return;
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href');var t=h.length>1&&document.getElementById(h.slice(1));if(t&&t.offsetParent)return;e.preventDefault();parent.postMessage({go:h},'*')},true);
+var hf=document.getElementById('heroForm');if(hf)hf.addEventListener('submit',function(e){var v=(document.getElementById('heroUrl')||{}).value;if(v&&v.trim()){parent.postMessage({go:'#s6',tryUrl:v.trim()},'*')}},true);
+})();</script></body>
+</html>
