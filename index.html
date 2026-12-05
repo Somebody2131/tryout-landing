@@ -1185,17 +1185,18 @@ footer .ft-big img{filter:none!important}
             <h3>Founding member</h3>
             <p class="s7-fine" style="margin-top:4px">6 months of the Starter plan</p>
           </div>
-          <div class="s7-price"><span class="was">€594</span><span class="now">€99</span><small>one-time</small></div>
+          <div class="s7-price"><span class="was">€594</span><span class="now">€99</span><small>today</small></div>
         </div>
         <ul class="s7-checks">
           <li>6 months from launch day</li>
-          <li>No automatic renewal</li><li>Full refund before launch</li>
+          <li>Then €99/month, cancel anytime</li><li>Full refund before launch</li>
           <li>Auto refund if not live by January 31, 2027</li><li>Max 30 founding spots</li>
         </ul>
         <div class="s7-spots" hidden>
           <span class="s7-pill"><i></i><span class="s7-spots-t"></span></span>
           <div class="s7-bar" aria-hidden="true"><i></i></div>
         </div>
+        <p style="margin:0 0 10px;text-align:center;font-weight:600;font-size:15px;color:var(--ink)">€99 today for 6 months, then €99/month. Cancel anytime.</p>
         <button class="s7-btn pri" type="button" id="s7-buy">Become a founding member · €99</button>
         <p class="s7-fine">Planned launch mid to late December 2026.</p>
         <p class="s7-plans">Plans after launch: Starter €99/month, Scale €199/month, Unlimited €399/month.</p>
@@ -1229,10 +1230,10 @@ footer .ft-big img{filter:none!important}
         <div style="text-align:center;margin-bottom:6px"><span class="s7-eye">Frequently asked questions</span></div>
         <h3>Questions, answered</h3>
         <div class="s7-faq">
-          <details name="s7faq" open><summary>What if Tryem does not launch?</summary><p>You get the full €99 back. Ask any time before launch, and if we have not launched by January 31, 2027, every founding member is refunded automatically.</p></details>
+          <details name="s7faq" open><summary>What if Tryem does not launch?</summary><p>You get the full €99 back. Ask any time before launch, and if we have not launched by January 31, 2027, every founding member is refunded automatically. Your plan is cancelled at the same time, so nothing else is ever charged.</p></details>
           <details name="s7faq"><summary>When do my six months start?</summary><p>On launch day, not on the day you pay. Founding members get the exact date by email before launch.</p></details>
           <details name="s7faq"><summary>What do I get for €99?</summary><p>Six months of the Starter plan. After launch Starter is planned at €99 per month, so six months would be €594. Starter: 1 active campaign, up to 100 approved videos per month, 1 seat, 1 app. Scale (€199/month): 3 active campaigns, up to 500 approved videos per month, 3 seats, 3 apps, priority support. Unlimited (€399/month): unlimited campaigns, videos and apps, 10 seats, priority support.</p></details>
-          <details name="s7faq"><summary>What happens after six months?</summary><p>Nothing renews automatically. Renewal terms are confirmed by email before launch, and you only continue if you opt in.</p></details>
+          <details name="s7faq"><summary>What happens after six months?</summary><p>Your plan continues as Starter at €99 per month, charged monthly from the day your 6 months end. You can cancel anytime with one click, before or after that, and nothing is charged after the period you already paid for.</p></details>
           <details name="s7faq"><summary>Are creator budgets included?</summary><p>No. Creator campaign budgets are separate and paid in as credit for the campaigns you run. The €99 covers platform access.</p></details>
           <details name="s7faq"><summary>How do I fund a campaign?</summary><p>You pay in the campaign budget before the campaign starts, plus a 3% deposit fee. The budget becomes credit in your account. Tryem takes no fee on what creators earn. Budget left after a campaign stays as credit for your next one. Want it paid out instead? Write to support and we pay it out minus a 10% fee. The 3% deposit fee is not refunded.</p></details>
           <details name="s7faq"><summary>How is this different from UGC marketplaces?</summary><p>Most marketplaces start with creator profiles and negotiation. Here you post one open brief with fixed pay rules and only review finished videos.</p></details>
@@ -1541,7 +1542,7 @@ window.openCookies=()=>box.classList.add('on');
 const CONFIG={
   api:'https://cposhwktbpptcxenxygd.supabase.co/functions/v1/tryem', // Supabase Edge Function "tryem"
   waitlistEndpoint:'https://cposhwktbpptcxenxygd.supabase.co/functions/v1/tryem/waitlist', // POST {email, role, utm} -> {status:'joined'|'already'}
-  checkoutUrl:'https://buy.stripe.com/00w8wP9HUd8AdmI7Vm4AU01', // LIVE Stripe Payment Link (Kevin 5.12.: live, VAT model confirmed, no Stripe Tax)
+  checkoutUrl:'https://buy.stripe.com/bJe00j1bo6Kc82o6Ri4AU02', // LIVE Stripe Payment Link (Kevin 5.12.: subscription, €99 today + Starter €99/month after 210-day trial, terms consent)
   testCheckoutUrl:'https://buy.stripe.com/test_eVq9ATbMxglj7isfUP2wU00', // Stripe sandbox, used on localhost or with ?stripe=test
   spotsEndpoint:'https://cposhwktbpptcxenxygd.supabase.co/functions/v1/tryem/spots', // GET {sold}; test mode adds ?test=1
   foundingLimit:30,
@@ -2289,7 +2290,7 @@ var qs=new URLSearchParams(location.search);
 var C=(typeof CONFIG!=='undefined')?CONFIG:{
   api:'https://cposhwktbpptcxenxygd.supabase.co/functions/v1/tryem',
   waitlistEndpoint:'https://cposhwktbpptcxenxygd.supabase.co/functions/v1/tryem/waitlist',
-  checkoutUrl:'https://buy.stripe.com/00w8wP9HUd8AdmI7Vm4AU01',
+  checkoutUrl:'https://buy.stripe.com/bJe00j1bo6Kc82o6Ri4AU02',
   testCheckoutUrl:'https://buy.stripe.com/test_eVq9ATbMxglj7isfUP2wU00',
   spotsEndpoint:'https://cposhwktbpptcxenxygd.supabase.co/functions/v1/tryem/spots',
   foundingLimit:30,
