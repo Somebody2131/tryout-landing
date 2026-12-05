@@ -398,6 +398,25 @@ footer{border-top:none;padding:0;overflow:hidden}
 .ck .yes{background:#000;color:#fff}
 @media(max-width:520px){.ck{left:10px;right:10px;bottom:10px;max-width:none}}
 .ft-ck{background:none;border:0;padding:0;color:var(--mute);font:inherit;cursor:pointer}.ft-ck:hover{color:var(--ink)}
+/* Section 2: economics (Kevin 5.12., design 8) */
+.econ{padding-top:clamp(24px,4vw,48px)}
+.ec-card{background:var(--aur);border-radius:20px;padding:clamp(28px,5vw,56px) clamp(18px,4vw,44px);text-align:center}
+.ec-eye{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--acc)}
+.ec-card h2{font:700 clamp(30px,4vw,48px)/1.05 "Space Grotesk",Inter,sans-serif;letter-spacing:-.035em;margin:8px 0 6px;color:var(--ink)}
+.ec-pre{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px;background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.08));padding:5px;border-radius:14px;margin:14px 0 20px}
+.ec-pre button{font:600 15px Inter,sans-serif;border:0;background:none;padding:10px 16px;border-radius:10px;cursor:pointer;color:var(--ink)}
+.ec-pre button.on{background:light-dark(#14121f,#f2f1f7);color:light-dark(#fff,#14121f)}
+.ec-huge b{font:700 clamp(80px,12vw,140px)/1 "Space Grotesk",sans-serif;letter-spacing:-.05em;display:block;color:var(--ink);font-variant-numeric:tabular-nums}
+.ec-huge span{color:var(--mute);font-size:18px}
+.ec-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;margin:26px auto 0}
+.ec-stats>div{background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.06));border-radius:16px;padding:16px}
+.ec-stats small{display:block;color:var(--mute);font-size:13px}
+.ec-stats b{font:700 28px/1.2 "Space Grotesk",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.ec-note{font-size:13px;color:var(--mute);margin:18px 0 0}
+.ec-qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px;margin-top:32px}
+.ec-qa h3{font-size:16px;margin:0 0 6px}.ec-qa p{margin:0;color:var(--mute);font-size:15px}.ec-qa b{color:var(--ink)}
+@media(max-width:900px){.ec-qa{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.ec-qa,.ec-stats{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -426,40 +445,24 @@ footer{border-top:none;padding:0;overflow:hidden}
   </div>
 </section>
 </div>
-<div class="stage plain" aria-label="Product preview">
-  <div class="frame">
-  <div class="con light" id="heroCon">
-    <div class="con-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="urlpill">app.tryem.app/campaigns/stride-spring</span><span class="ill">Illustrative data</span></div>
-    <div class="con-body">
-      <div class="side">
-        <div class="h">Campaigns</div>
-        <div class="c on"><span>Stride — Spring</span><small>Live</small></div>
-        <div class="c"><span>Stride — €500 test</span><small>Done</small></div>
-        <div class="c"><span>Hooks A/B</span><small>Draft</small></div>
-        <div class="h" style="margin-top:10px">Rules</div>
-        <div class="c"><span>Base / video</span><small>€10</small></div>
-        <div class="c"><span>CPM bonus</span><small>€2.00</small></div>
-        <div class="c"><span>Audience</span><small>US · UK</small></div>
-      </div>
-      <div class="main">
-        <div class="kpis">
-          <div class="kpi"><small>Budget left</small><b id="hBudget">€1,240</b><div class="meter"><i id="hMeter" style="width:62%"></i></div></div>
-          <div class="kpi"><small>Submissions</small><b id="hSubs">38</b></div>
-          <div class="kpi"><small>Verified views</small><b id="hViews">412k</b></div>
-          <div class="kpi"><small>Effective CPM</small><b id="hCpm">€1.84</b></div>
-        </div>
-        <div class="feed-h"><span>Incoming videos</span><span>No applications, no interviews</span></div>
-        <div class="feed" id="hFeed" aria-live="off"></div>
-      </div>
-      <div class="rail">
-        <div><h4>Creator earnings this campaign</h4></div>
-        <div class="earn" id="hEarn"></div>
-        <div><h4>Views per day</h4><div class="spark" id="hSpark" aria-hidden="true"></div></div>
-      </div>
+<section class="band econ" id="economics" aria-labelledby="ech">
+  <div class="wrap">
+    <div class="ec-card">
+      <div class="ec-eye">YOUR FIRST CAMPAIGN</div>
+      <h2 id="ech">What can your budget do?</h2>
+      <div class="ec-pre" role="group" aria-label="Campaign budget"><button type="button" data-v="250">€250</button><button type="button" data-v="500" class="on" aria-pressed="true">€500</button><button type="button" data-v="1000">€1,000</button><button type="button" data-v="2500">€2,500</button></div>
+      <div class="ec-huge"><b id="ecVideos">30</b><span>approved videos</span></div>
+      <div class="ec-stats"><div><small>Performance budget</small><b id="ecPerf">€200</b></div><div><small>Potential rewarded views</small><b id="ecViews">100k</b></div></div>
+      <p class="ec-note">Illustrative scenario: €10 per approved video + €2.00 CPM. Results are not guaranteed.</p>
+    </div>
+    <div class="ec-qa">
+      <div><h3>How much does it cost?</h3><p>You set the budget: <b id="ecBudget">€500</b> here. Founding membership is €99 once; the campaign budget goes to creators.</p></div>
+      <div><h3>How many videos could I get?</h3><p>Up to <b id="ecVideos2">30</b> approved videos from <b id="ecBase">€300</b> of base pay.</p></div>
+      <div><h3>What if the videos are terrible?</h3><p>You only pay base for videos you approve. Rejected videos cost nothing.</p></div>
+      <div><h3>Can I scale winning creators?</h3><p>Yes. Raise the budget or invite your best creators to the next campaign.</p></div>
     </div>
   </div>
-  </div>
-</div>
+</section>
 
 
 <section class="band" id="how" aria-labelledby="howh">
@@ -783,6 +786,7 @@ function heroRender(){
   $('#hCpm').textContent=eur(state.spent/state.views*1000,2);
   $('#hEarn').innerHTML=Object.entries(earn).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>`<span>${esc(k)}</span><span>${eur(v,2)}</span>`).join('');
 }
+if($('#hFeed')){
 {let f='';for(let i=0;i<4;i++)f+=subRow(i);$('#hFeed').innerHTML=f;state.i=4;
  const sp=[12,18,15,22,30,26,34,41,38,52,47,60,58,71];$('#hSpark').innerHTML=sp.map((v,i)=>`<i style="height:${v/71*100}%" class="${i>10?'hi':''}"></i>`).join('');}
 heroRender();
@@ -795,6 +799,14 @@ if(!reduce){setInterval(()=>{
   if(state.budget<=300){state.budget=1240;state.spent=760}
   state.i++;heroRender();
 },2600)}
+}
+
+/* ===== Section 2: economics (60% base pay, 40% CPM pool) ===== */
+{const ec=$('#economics');if(ec){const BASE=10,CPM=2;
+ const run=b=>{const v=Math.floor(b*0.6/BASE),bt=v*BASE,perf=b-bt;
+  $('#ecVideos').textContent=v;$('#ecVideos2').textContent=v;$('#ecBase').textContent=eur(bt);$('#ecPerf').textContent=eur(perf);$('#ecViews').textContent=short(perf/CPM*1000);$('#ecBudget').textContent=eur(b)};
+ ec.querySelectorAll('.ec-pre button').forEach(btn=>btn.onclick=()=>{ec.querySelectorAll('.ec-pre button').forEach(x=>{x.classList.toggle('on',x===btn);x.setAttribute('aria-pressed',x===btn)});run(+btn.dataset.v)});
+ run(500);}}
 
 /* ===== Simulator ===== */
 const CATS={
