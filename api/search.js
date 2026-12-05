@@ -1,7 +1,7 @@
 // GET /api/search?q=<app name>
 // Looks the name up server-side in Apple's public App Store search (iTunes Search API)
-// and on the public Google Play search page, merges both and returns up to 5 matches.
-// s: 'a' = App Store, 'p' = Google Play, 'ap' = both. Nothing is stored.
+// and on the public Google Play search page, and returns up to 6 rows, one row per store version.
+// s: 'a' = App Store, 'p' = Google Play. Nothing is stored.
 function txt(s) {
   return String(s || '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
 }
@@ -58,15 +58,22 @@ module.exports = async function (req, res) {
     if (q.length < 2) return send(400, []);
     const both = await Promise.all([apple(q), play(q)]);
     const A = both[0], P = both[1];
+    // One row per store: the App Store version, then the Google Play version of the same app right below it.
+    const out = [];
     A.forEach(function (a) {
+      if (out.length >= 6) return;
+      out.push(a);
       const h = head(a.n);
       for (let k = 0; k < P.length; k++) {
-        if (!P[k].used && h && head(P[k].n) === h) { P[k].used = 1; a.s = 'ap'; a.p = P[k].u; break; }
+        if (!P[k].used && h && head(P[k].n) === h) {
+          P[k].used = 1; P[k].g = a.g;
+          if (out.length < 6) out.push(P[k]);
+          break;
+        }
       }
     });
-    const only = P.filter(function (p) { return !p.used; });
-    const out = A.slice(0, only.length ? 4 : 5);
-    only.forEach(function (p) { if (out.length < 5) out.push(p); });
+    P.forEach(function (p) { if (!p.used && out.length < 6) out.push(p); });
+    out.forEach(function (o) { delete o.used; });
     if (!A.length && !P.length) return send(502, []);
     return send(200, out);
   } catch (e) { return send(502, []); }
