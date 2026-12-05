@@ -1229,7 +1229,7 @@ footer .ft-big img{filter:none!important}
         <div class="s7-faq">
           <details name="s7faq"><summary>What if Tryem does not launch?</summary><p>You get the full €99 back. Ask any time before launch, and if we have not launched by January 31, 2027, every founding member is refunded automatically.</p></details>
           <details name="s7faq"><summary>When do my six months start?</summary><p>On launch day, not on the day you pay. Founding members get the exact date by email before launch.</p></details>
-          <details name="s7faq"><summary>What do I get for €99?</summary><p>Six months of the Starter plan. After launch Starter is planned at €99 per month, so six months would be €594. Scale (€199/month) and Unlimited (€399/month) are separate plans.</p></details>
+          <details name="s7faq"><summary>What do I get for €99?</summary><p>Six months of the Starter plan. After launch Starter is planned at €99 per month, so six months would be €594. Starter: 1 active campaign, up to 100 approved videos per month, 1 seat, 1 app. Scale (€199/month): 3 active campaigns, up to 500 approved videos per month, 3 seats, 3 apps, priority support. Unlimited (€399/month): unlimited campaigns, videos and apps, 10 seats, priority support.</p></details>
           <details name="s7faq"><summary>What happens after six months?</summary><p>Nothing renews automatically. Renewal terms are confirmed by email before launch, and you only continue if you opt in.</p></details>
           <details name="s7faq"><summary>Are creator budgets included?</summary><p>No. Creator campaign budgets are separate and paid in as credit for the campaigns you run. The €99 covers platform access.</p></details>
           <details name="s7faq"><summary>How do I fund a campaign?</summary><p>You pay in the campaign budget before the campaign starts, plus a 3% deposit fee. The budget becomes credit in your account. Tryem takes no fee on what creators earn. Budget left after a campaign stays as credit for your next one. Want it paid out instead? Write to support and we pay it out minus a 10% fee. The 3% deposit fee is not refunded.</p></details>
@@ -1239,8 +1239,9 @@ footer .ft-big img{filter:none!important}
           <details name="s7faq"><summary>Who posts the videos?</summary><p>The creator, on their own TikTok, Instagram or YouTube account. Anyone can join, from any country. What counts are the verified views from the regions you set in your campaign.</p></details>
           <details name="s7faq"><summary>How fast do I have to review videos?</summary><p>Within 5 days. Our AI checks every video against your criteria first and shows you the result, so most reviews take seconds. If you do not decide within 5 days, the video is approved automatically.</p></details>
           <details name="s7faq"><summary>What if a creator disagrees with a rejection?</summary><p>Every rejection names the criteria the video missed. The creator can object and you talk it through. If you do not agree, either side can bring in Tryem support with one tap, and we decide.</p></details>
+          <details name="s7faq"><summary>Can I use the videos as ads?</summary><p>Yes. Every approved video can be reposted on your own channels and boosted as a Spark Ad or Partnership Ad from the creator's post, at no extra cost. Want the file to run as your own ad? Buy the ad license for a one-time €50 per video. It never expires, and the €50 goes fully to the creator.</p></details>
           <details name="s7faq"><summary>What about fake views?</summary><p>Only real, organic views on the public post count. We check views and flag suspicious activity. If we suspect bought or bot views, we can hold the payout for up to 180 days, and fake views earn no bonus.</p></details>
-          <details name="s7faq"><summary>What happens when the campaign budget is used up?</summary><p>You never pay more than your budget. Base pay and bonuses are paid from it until it is used up. 20% of what is left is always held back for videos that take off: it cannot be used for new approvals and is released step by step as views come in. Views keep counting until the campaign ends, and bonuses are paid as long as budget is left. When nothing is left, no more bonuses are paid. Creators see the budget left before they submit, so submitting late is their own choice. Campaigns are set up to use the whole budget before they end. If anything is left at the end, it stays in your account as credit for your next campaign. After the campaign, creators and founders rate each other.</p></details>
+          <details name="s7faq"><summary>What happens when the campaign budget is used up?</summary><p>You never pay more than your budget. Base pay and bonuses are paid from it until it is used up. With every approved video, its bonus for 5,000 views (with milestones: the first milestone) is set aside, so every approved video has its bonus covered. If a video earns more, the rest comes from the free budget; what a video does not use goes back into the budget. Views keep counting until the campaign ends, and bonuses are paid as long as budget is left. When nothing is left, no more bonuses are paid. Creators see the budget left before they submit, so submitting late is their own choice. Campaigns are set up to use the whole budget before they end. If anything is left at the end, it stays in your account as credit for your next campaign. After the campaign, creators and founders rate each other.</p></details>
         </div>
         <p class="s7-mail">Something else? <a href="mailto:hello@tryem.app">hello@tryem.app</a></p>
       </div>
@@ -2052,6 +2053,7 @@ function bonusPer(s){
   if(s.btype==='ladder'){var p=0;(s.lad||[]).forEach(function(r){if(s.avgv>=r[0])p=r[1]});return Math.min(p,capB(s))}
   return Math.min(s.avgv/1000*s.cpm,maxBonus(s));
 }
+function resv(s){if(s.btype==='ladder'){var p=Infinity;(s.lad||[]).forEach(function(r){p=Math.min(p,r[1])});return Math.min(p===Infinity?0:p,maxBonus(s))}return Math.min(5*s.cpm,maxBonus(s))}
 function maxBonus(s){if(s.btype==='ladder'){var p=0;(s.lad||[]).forEach(function(r){p=Math.max(p,r[1])});return Math.min(p,capB(s))}return Math.min(s.maxb,capB(s))}
 function calc(s){
   /* One budget, no fixed split: every approved video costs base pay plus its views bonus.
@@ -2067,7 +2069,7 @@ function ec(x){x=Math.round(x*100)/100;return eur(x,x%1?2:0)}
 function calcHTML(st,m){
   return 'With a <b>'+eur(st.budget)+'</b> budget, <b>'+eur(st.base)+'</b> base pay per approved video and '+(st.btype==='ladder'?'your <b>views milestones</b>':'<b>'+eur(st.cpm,2)+'</b> per 1,000 verified views')+
     ', at <b>'+num(st.avgv)+' views</b> per video, you get about <b>'+num(m.videos)+' approved videos</b> and <b>'+num(m.views)+' views</b> on average. '+
-    'One video then costs about '+ec(m.per)+' ('+ec(st.base)+' base + '+ec(m.bonus)+' bonus). No video earns more than <b>'+eur(maxBonus(st))+'</b> bonus, and you never pay more than your budget. <b>20%</b> of what is left (at the start <b>'+eur(st.budget*0.2)+'</b>) is held back for videos that take off and released step by step as views come in. The campaign runs <b>'+st.len+(st.len===1?' month':' months')+'</b>: '+(st.bmode==='weekly'?'views keep counting until then, and bonuses are paid as long as budget is left.':'creators can submit until then, and each video\'s views are counted once, 7 days after posting.');
+    'One video then costs about '+ec(m.per)+' ('+ec(st.base)+' base + '+ec(m.bonus)+' bonus). No video earns more than <b>'+eur(maxBonus(st))+'</b> bonus, and you never pay more than your budget. With every approved video, its bonus '+(st.btype==='ladder'?'for the first milestone':'for 5,000 views')+' (<b>'+ec(resv(st))+'</b>) is set aside, so every approved video has its bonus covered. If a video earns more, the rest comes from the free budget; what a video does not use goes back into the budget. The campaign runs <b>'+st.len+(st.len===1?' month':' months')+'</b>: '+(st.bmode==='weekly'?'views keep counting until then, and bonuses are paid as long as budget is left.':'creators can submit until then, and each video\'s views are counted once, 7 days after posting.');
 }
 function hooksFor(st){return ['I tried '+st.name+' for 7 days. Honest thoughts.'].concat(CATS[st.cat].hooks)}
 function outs(st,m){
@@ -2088,7 +2090,7 @@ function summaryText(st,m){
   'Formats: '+st.fsel.map(function(i){return c.formats[i]}).join(', ')+'\n'+
   'Max bonus per video: '+eur(maxBonus(st))+'\n'+
   'Campaign length: '+st.len+(st.len===1?' month':' months')+(st.bmode==='weekly'?', views count until the campaign ends':', submissions open until the campaign ends')+'\n'+
-  'Bonus reserve: 20% of the remaining budget held back for videos that take off, released step by step\n'+
+  'Bonus reserve: '+ec(resv(st))+' set aside per approved video ('+(st.btype==='ladder'?'first milestone':'bonus for 5,000 views')+')\n'+
   'Regions: '+regList().join(', ');
 }
 function fmtOut(k,st){
