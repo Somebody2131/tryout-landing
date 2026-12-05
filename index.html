@@ -716,6 +716,8 @@ footer .ft-big img{filter:none!important}
 #s6 .scr{padding:4px 16px 16px;display:grid;gap:10px;align-content:start;flex:1}
 #s6 .scr .head{display:flex;gap:10px;align-items:center}
 #s6 .scr .icon{width:42px;height:42px;font-size:18px;border-radius:12px}
+#s6 .icon{position:relative;overflow:hidden}
+#s6 .icon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
 #s6 .scr h4{font:700 17px/1.15 "Space Grotesk",sans-serif}
 #s6 .scr small{font-size:11.5px;color:var(--mute)}
 #s6 .pay{background:var(--aur);border-radius:16px;padding:12px}
@@ -773,7 +775,7 @@ footer .ft-big img{filter:none!important}
 @media(max-width:560px){#s6 .rsec{grid-template-columns:minmax(0,1fr)}#s6 .r4-meta{grid-template-columns:minmax(0,1fr)}}
 </style><!--/NATIVE-s6-->
 <!--NATIVE-s7--><style>
-#s7{--s7card:light-dark(#fff,#1a1924);--s7in:light-dark(#fff,#1a1924);--s7inl:light-dark(#dcdae6,#3a3848);--s7on:light-dark(#fff,#14121f);background:transparent}
+#s7{--s7card:light-dark(#fff,#1a1924);--s7in:light-dark(#fff,#1a1924);--s7inl:light-dark(#dcdae6,#3a3848);--s7on:light-dark(#fff,#14121f);background:var(--aur)}
 #s7 .s7-col{max-width:720px;margin:0 auto}
 #s7 .s7-head{text-align:center}
 #s7 .s7-eye{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
@@ -790,7 +792,7 @@ footer .ft-big img{filter:none!important}
 #s7 .s7-btn.sec:hover{border-color:var(--mute)}
 #s7 .s7-btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
 /* founding offer */
-#s7 .s7-offer{background:var(--aur);border-radius:24px;padding:clamp(20px,3.4vw,34px);margin-top:clamp(28px,4vw,44px);box-shadow:0 30px 60px -36px rgba(60,40,120,.45)}
+#s7 .s7-offer{background:linear-gradient(rgba(255,255,255,.38),rgba(255,255,255,.38)),var(--aur);border:1px solid rgba(255,255,255,.9);border-radius:24px;padding:clamp(20px,3.4vw,34px);margin-top:clamp(28px,4vw,44px);box-shadow:inset 0 1.5px 0 #fff,inset 0 -2px 0 rgba(60,40,120,.08),0 2px 0 rgba(60,40,120,.14),0 30px 60px -32px rgba(60,40,120,.5)}
 #s7 .s7-ohead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 20px;flex-wrap:wrap}
 #s7 .s7-ohead h3{font-size:clamp(22px,2.4vw,26px);font-weight:600}
 #s7 .s7-price{text-align:right}
@@ -1034,7 +1036,7 @@ footer .ft-big img{filter:none!important}
   </div>
   <div class="s4-toast" role="status" aria-live="polite"></div>
 </section><!--/NATIVE-s4-->
-<!--NATIVE-s7--><section id="s7" class="band s7x" aria-labelledby="s7h">
+<!--NATIVE-s7--><section id="s7" class="band aband s7x" aria-labelledby="s7h">
   <div class="wrap">
     <div class="s7-col">
       <div class="s7-head">
@@ -1667,8 +1669,8 @@ S.forEach(function(s,i){
  var fw=document.createElement('div');fw.className='rd-fw';var fr=document.createElement('iframe');fr.title=s.t;fw.appendChild(fr);frames[i]=fr;
  function load(o){fr.src='/preview/'+s.f+'?fid='+i+'&only='+o[1]+(test?'&stripe=test':'')+'&css='+encodeURIComponent(FCSS);fr.dataset.mix=o[0].replace('Mix ','')}
  if(s.o.length>1)s.o.forEach(function(o,j){var b=document.createElement('button');b.type='button';b.textContent=o[0];if(!j)b.className='on';b.onclick=function(){sw.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');load(o)};sw.appendChild(b)});
- if(s.url){var inp=document.createElement('input');inp.placeholder='Your app link';inp.value='duolingo.com';var go=document.createElement('button');go.type='button';go.textContent='Build';
-  var send=function(){fr.contentWindow&&fr.contentWindow.postMessage({tryUrl:inp.value||'duolingo.com',mix:fr.dataset.mix},'*')};
+ if(s.url){var inp=document.createElement('input');inp.placeholder='Your app link';inp.value='calai.app';var go=document.createElement('button');go.type='button';go.textContent='Build';
+  var send=function(){fr.contentWindow&&fr.contentWindow.postMessage({tryUrl:inp.value||'calai.app',mix:fr.dataset.mix},'*')};
   go.onclick=send;inp.onkeydown=function(e){if(e.key==='Enter')send()};fr.addEventListener('load',function(){setTimeout(send,300)});sw.appendChild(inp);sw.appendChild(go);
   window.rdS6=function(v){inp.value=v;send()}}
  if(sw.children.length)box.appendChild(sw);box.appendChild(fw);rd.appendChild(box);load(s.o[0]);
@@ -1864,7 +1866,11 @@ var RANGES={
   arpu:{min:5,max:300,step:5,label:'Revenue per paying user'}
 };
 var DEF={budget:500,base:10,cpm:2,share:60,ir:1.5,cr:5,arpu:40,geo:'dach'};
-var DEF_URL='duolingo.com';
+var DEF_URL='calai.app';
+var KNOWN={'calai.app':{name:'Cal AI',cat:'fitness',logo:'/ex-calai.jpg'}};
+var LOGO_BAD={};
+window.__tryLogo=function(img,ok){if(!ok||img.naturalWidth<32){LOGO_BAD[img.getAttribute('data-h')]=1;img.remove()}};
+function logoImg(host){if(!host||host.indexOf(' ')>-1||host.indexOf('.')<0||LOGO_BAD[host])return '';var src=KNOWN[host]&&KNOWN[host].logo||'https://www.google.com/s2/favicons?sz=128&domain='+encodeURIComponent(host);return '<img alt="" data-h="'+esc(host)+'" src="'+esc(src)+'" onload="__tryLogo(this,1)" onerror="__tryLogo(this,0)">'}
 var REQS=['Show the app in the first 5 seconds','Vertical video, 15–45 s','Captions on','Mention the free plan or trial','Disclose #ad where required'];
 
 function guess(url){
@@ -1879,6 +1885,7 @@ function guess(url){
   var low=(host+' '+name).toLowerCase(),cat='saas';
   for(var k in CATS){if(CATS[k].kw.some(function(w){return low.indexOf(w)>-1})){cat=k;break}}
   if(host==='apps.apple.com')host='your App Store link';else if(host==='play.google.com')host='your Play Store link';
+  if(KNOWN[host]){name=KNOWN[host].name;cat=KNOWN[host].cat}
   return{name:name,cat:cat,host:host};
 }
 /* videos=floor(budget*share/base); basePool=videos*base; bonusPool=budget-basePool; views=bonusPool/cpm*1000 */
@@ -1926,7 +1933,7 @@ function copy(text){
 function fallbackCopy(text){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();say(ok?'Summary copied.':'Copy not available in this browser.')}
 function phoneHTML(st,m,o){
   var f=CATS[st.cat].formats;
-  return '<div class="head"><div class="icon" style="background:'+CATS[st.cat].color+'">'+esc(o.initial)+'</div><div><h4>'+esc(o.campaign)+'</h4><small>'+esc(o.catLabel)+'</small></div></div>'+
+  return '<div class="head"><div class="icon" style="background:'+CATS[st.cat].color+'">'+esc(o.initial)+logoImg(st.host)+'</div><div><h4>'+esc(o.campaign)+'</h4><small>'+esc(o.catLabel)+'</small></div></div>'+
     '<div class="pay"><b>'+o.base+' + '+o.cpm+'</b><span>per approved video + per 1,000 verified views</span></div>'+
     '<div class="mini"><div><small>Funded videos</small><b>'+o.videos+'</b></div><div><small>Bonus pool</small><b>'+o.bonusPool+'</b></div></div>'+
     '<div><small>Formats</small><div class="chips" style="margin-top:4px">'+st.fsel.map(function(i){return '<span class="chip">'+esc(f[i])+'</span>'}).join('')+'</div></div>'+
