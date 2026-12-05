@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tryem: test 20 creators for the price of one</title>
+<meta name="description" content="Tryem is a marketplace where app and SaaS founders post one open campaign and creators submit short videos directly. Design demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500&family=Onest:wght@400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* Hallmark · shape: Narrative Workflow (the owner's section order) · genre: modern-minimal · theme: Ultraviolet (deal: manual 1/3, Ultraviolet over Coral and Dusk) · job: buy (founding spot) with a launch list · draw: none (no tooling run)
+ * hero: Stage · nav: edge-aligned, sticky, wordmark and one quiet action · footer: mast · imagery: the product built (no product to capture yet), no photographs · signature: the review queue, videos arriving and approved, built live in the hero · ultraviolet: lavender, one record band
+ * brand: Tryem (spec read from sites/tryout/index.html, 2026-12-05) · accent anchored to #6d5dfc, hue 281 · faces: the theme's (Outfit, Onest) replace Space Grotesk and Inter
+ * axes: light 96 / geometric-sans / cool 281 · posture: committed · contrast: pass (by hand) · fold: pass (by hand) · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, the hero could be any creator tool; led with the review queue showing follower counts beside approvals, the product's one argument */
+/* Hallmark · answered F4 · the hero's violet pill and the band's white pill are one recipe in two colourways, as the theme's record field prescribes */
+
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --text-price: clamp(6rem, 16vw, 12rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  --color-paper: oklch(96% 0.018 290); --color-paper-2: oklch(92.5% 0.03 288); --color-paper-3: oklch(89% 0.04 287);
+  --color-ink: oklch(18% 0.025 285); --color-ink-2: oklch(30% 0.035 285); --color-muted: oklch(45% 0.06 285);
+  --color-rule: oklch(84% 0.045 287); --color-rule-2: oklch(68% 0.09 283);
+  --color-accent: oklch(50% 0.23 281); --color-accent-deep: oklch(43% 0.21 281); --color-accent-soft: oklch(84% 0.08 284);
+  --color-accent-ink: oklch(98% 0.008 290); --color-focus: oklch(50% 0.23 281);
+  --color-band: oklch(50% 0.23 281); --color-band-ink: oklch(98% 0.008 290); --color-band-rule: oklch(70% 0.14 283);
+  --color-band-pill: oklch(99% 0.005 290); --color-band-pill-ink: oklch(40% 0.21 281); --color-band-focus: oklch(99% 0.005 290);
+  --color-clip-1: oklch(26% 0.06 283); --color-clip-2: oklch(43% 0.21 281); --color-clip-3: oklch(34% 0.09 300); --color-clip-4: oklch(30% 0.05 260);
+  --color-clip-ink: oklch(97% 0.01 290); --color-scrim: oklch(15% 0.03 285 / 0.55);
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif; --font-body: "Onest", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 16px; --radius-inner: 10px; --radius-pill: 999px; --rule-hair: 1px;
+  --shadow-card: 0 1px 2px oklch(18% 0.02 290 / 0.06);
+  --tracking-display: -0.03em; --display-weight: 500;
+  --nav-h: 68px;
+}
+
+/* base (the scaffold's base.css, inlined) */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); font-synthesis: none; }
+::selection { background: color-mix(in oklab, var(--color-accent) 25%, transparent); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1; overflow-wrap: break-word; min-width: 0; text-wrap: balance; text-transform: lowercase; }
+h1 { max-width: 20ch; font-size: var(--text-display); } h2 { max-width: 30ch; font-size: var(--text-section); } h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.15; }
+.lead { font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; color: var(--color-ink-2); }
+p { margin: 0; text-wrap: pretty; }
+p:not([class]) { max-width: 65ch; }
+ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.num, .figure { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-slot] { position: relative; overflow: hidden; background: linear-gradient(160deg, var(--color-paper-2), var(--color-paper-3)); }
+
+/* the label voice: Outfit 500, a step smaller, lowercase, untracked */
+.label { font: 500 var(--text-sm)/1.3 var(--font-display); text-transform: lowercase; color: var(--color-muted); }
+.caption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-ink-2); max-width: 65ch; }
+.icon { width: 16px; height: 16px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon--fill { fill: currentColor; stroke: none; }
+
+/* controls, eight states */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-pill); font: 500 var(--text-md)/1 var(--font-display); text-transform: lowercase; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: var(--color-accent-deep); }
+.btn--secondary { background: transparent; color: var(--color-ink); box-shadow: inset 0 0 0 1.5px var(--color-ink); }
+.btn--secondary:hover { background: var(--color-paper-2); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn[aria-busy="true"] { cursor: progress; }
+.pill { display: inline-flex; align-items: center; gap: var(--space-2xs); min-height: 28px; padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1.5px var(--color-rule-2); font: 500 var(--text-xs)/1 var(--font-display); text-transform: lowercase; white-space: nowrap; color: var(--color-ink-2); }
+.pill--on { background: var(--color-accent); color: var(--color-accent-ink); box-shadow: none; }
+a.textlink { text-decoration: none; background-image: linear-gradient(var(--color-accent), var(--color-accent)); background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size var(--dur-short) var(--ease-out); }
+a.textlink:hover { background-size: 100% 1px; }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: color-mix(in oklab, var(--color-paper) 92%, transparent); backdrop-filter: saturate(1.2); }
+.nav .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: var(--nav-h); }
+.wordmark { font: 500 var(--text-xl)/1 var(--font-display); letter-spacing: var(--tracking-display); text-transform: lowercase; text-decoration: none; color: var(--color-ink); }
+.nav__links { display: flex; align-items: center; gap: var(--space-lg); }
+.nav__links a:not(.btn) { font: 500 var(--text-md)/1 var(--font-display); text-transform: lowercase; text-decoration: none; color: var(--color-ink-2); padding: var(--space-xs) 0; }
+.nav__links a:not(.btn):hover { color: var(--color-accent); }
+.nav .btn { min-height: 44px; }
+.skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
+.skip:focus-visible { top: var(--space-md); }
+
+/* hero: Stage */
+.hero { min-height: calc(100dvh - var(--nav-h)); display: grid; align-items: center; padding-block: var(--space-xl) var(--space-2xl); }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; }
+.hero h1 { font-size: clamp(2.75rem, 4.4vw + 0.75rem, 5.25rem); max-width: 12ch; }
+.hero .lead { margin-top: var(--space-lg); max-width: 30ch; }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); margin-top: var(--space-xl); }
+.hero__actions a.textlink { font: 500 var(--text-md)/1 var(--font-display); text-transform: lowercase; padding: var(--space-xs) 0; }
+
+/* the review queue, built (signature) */
+.queue { border-radius: var(--radius-card); padding: var(--space-lg); background: var(--color-paper-2); animation: settle var(--dur-long) var(--ease-out) both; }
+@keyframes settle { from { opacity: 0; transform: translateY(8px); } }
+.queue__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap; }
+.queue__title { font: 500 var(--text-lg)/1.1 var(--font-display); text-transform: lowercase; }
+.queue__stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--space-md); padding-block: var(--space-sm); border-block: var(--rule-hair) solid var(--color-rule); }
+.queue__stats > div { padding-inline: var(--space-md); border-left: var(--rule-hair) solid var(--color-rule); }
+.queue__stats > div:first-child { padding-left: 0; border-left: 0; }
+.queue__stats dd { font: 300 var(--text-2xl)/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.clips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); margin-top: var(--space-lg); }
+.clip__frame { position: relative; aspect-ratio: 9 / 15; border-radius: var(--radius-inner); padding: var(--space-sm); display: flex; flex-direction: column; justify-content: space-between; color: var(--color-clip-ink); overflow: hidden; }
+.clip:nth-child(1) .clip__frame { background: var(--color-clip-1); }
+.clip:nth-child(2) .clip__frame { background: var(--color-clip-2); }
+.clip:nth-child(3) .clip__frame { background: var(--color-clip-3); }
+.clip:nth-child(4) .clip__frame { background: var(--color-clip-4); }
+.clip__len { align-self: flex-end; font: 500 var(--text-xs)/1 var(--font-display); padding: var(--space-2xs) var(--space-xs); border-radius: var(--radius-pill); background: var(--color-scrim); }
+.clip__play { align-self: center; width: 40px; height: 40px; border-radius: var(--radius-pill); display: grid; place-items: center; background: var(--color-scrim); }
+.clip__hook { font: 500 var(--text-sm)/1.2 var(--font-display); text-transform: lowercase; }
+.clip__who { margin-top: var(--space-sm); display: flex; justify-content: space-between; gap: var(--space-xs); align-items: baseline; }
+.clip__handle { font: 500 var(--text-sm)/1.2 var(--font-display); text-transform: lowercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.clip__act { margin-top: var(--space-xs); display: flex; gap: var(--space-2xs); min-height: 32px; align-items: center; flex-wrap: wrap; }
+.mini { display: inline-flex; align-items: center; gap: var(--space-2xs); min-height: 32px; padding: 0 var(--space-xs); border: 0; border-radius: var(--radius-pill); background: transparent; box-shadow: inset 0 0 0 1.5px var(--color-rule-2); font: 500 var(--text-xs)/1 var(--font-display); text-transform: lowercase; color: var(--color-ink); cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.mini:hover { background: var(--color-paper-3); }
+.mini--yes { background: var(--color-ink); color: var(--color-paper); box-shadow: none; }
+.mini--yes:hover { background: var(--color-ink-2); }
+.mini:active { transform: translateY(1px); }
+.mini:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.mini:disabled { opacity: 0.55; cursor: not-allowed; }
+.status { display: inline-flex; align-items: center; gap: var(--space-2xs); font: 500 var(--text-xs)/1 var(--font-display); text-transform: lowercase; color: var(--color-accent-deep); }
+.status--no { color: var(--color-muted); }
+
+/* sections */
+.section { padding-block: var(--section-gap); }
+.section--s { padding-block: var(--section-gap-s); }
+.section--l { padding-block: var(--section-gap-l) var(--section-gap); }
+.head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-md) var(--gap-columns); align-items: end; margin-bottom: var(--space-2xl); }
+.head h2 { grid-column: 1 / span 6; }
+.head .lead { grid-column: 8 / span 5; }
+.head--stack h2, .head--stack .lead { grid-column: 1 / span 7; }
+
+/* 2. steps */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); counter-reset: step; }
+.step { counter-increment: step; display: flex; flex-direction: column; }
+.step h3::before { content: counter(step) ". "; color: var(--color-accent); }
+.step > p { margin-top: var(--space-sm); color: var(--color-ink-2); max-width: 38ch; }
+.step__object { margin-top: var(--space-lg); flex: 1; min-height: 280px; border-radius: var(--radius-card); background: var(--color-paper-2); padding: var(--space-lg); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-md); }
+.rows > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
+.rows > div:first-child { border-top: 0; padding-top: 0; }
+.rows dt { font: 500 var(--text-sm)/1.3 var(--font-display); text-transform: lowercase; color: var(--color-muted); }
+.rows dd { font: 500 var(--text-lg)/1.2 var(--font-display); font-variant-numeric: tabular-nums; }
+.rows .total dd { font: 300 var(--text-3xl)/1 var(--font-display); color: var(--color-accent-deep); }
+.zeros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.zeros > div + div { padding-left: var(--space-lg); border-left: var(--rule-hair) solid var(--color-rule); }
+.zeros dd { font: 300 clamp(4rem, 6vw, 6rem)/0.9 var(--font-display); font-variant-numeric: tabular-nums; }
+.zeros dt { margin-top: var(--space-xs); }
+.arrivals li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding-block: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule); font: 500 var(--text-sm)/1.3 var(--font-display); text-transform: lowercase; }
+.arrivals li:first-child { border-top: 0; }
+.arrivals span:last-child { color: var(--color-muted); }
+
+/* 3. funnel against open inbox */
+.versus { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
+.versus__col { grid-column: span 6; }
+.versus__col h3 { margin-bottom: var(--space-lg); }
+.funnel { display: grid; gap: var(--space-xs); }
+.funnel li { width: var(--w); min-height: 56px; display: flex; align-items: center; padding: 0 var(--space-lg); border-radius: var(--radius-pill); background: var(--color-paper-3); font: 500 var(--text-md)/1.2 var(--font-display); text-transform: lowercase; color: var(--color-ink-2); }
+.funnel li:last-child { color: var(--color-muted); background: var(--color-paper-2); }
+.inbox { display: grid; gap: var(--space-xs); }
+.inbox li { min-height: 56px; display: flex; align-items: center; gap: var(--space-sm); padding: 0 var(--space-lg); border-radius: var(--radius-pill); background: var(--color-accent-soft); font: 500 var(--text-md)/1.2 var(--font-display); text-transform: lowercase; color: var(--color-ink); }
+.inbox .icon { color: var(--color-accent-deep); }
+
+/* 4. switcher */
+.switch__bar { display: inline-flex; gap: var(--space-2xs); padding: var(--space-2xs); border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1.5px var(--color-rule-2); margin-bottom: var(--space-xl); }
+.switch__bar button { min-height: 44px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-ink-2); font: 500 var(--text-md)/1 var(--font-display); text-transform: lowercase; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.switch__bar button:hover { color: var(--color-ink); background: var(--color-paper-2); }
+.switch__bar button[aria-selected="true"] { background: var(--color-ink); color: var(--color-paper); }
+.switch__bar button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.switch__bar button:active { transform: translateY(1px); }
+html:not(.js) .switch__bar { display: none; }
+.panel { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); border-radius: var(--radius-card); background: var(--color-paper-2); padding: var(--space-xl); min-height: 440px; }
+html:not(.js) .panel + .panel { margin-top: var(--space-lg); }
+.panel__main h3 { font-size: var(--text-2xl); }
+.panel__sub { margin-top: var(--space-xs); color: var(--color-ink-2); }
+.brief { margin-top: var(--space-lg); }
+.rules { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-sm); }
+.panel__side { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-lg); padding-left: var(--space-xl); border-left: var(--rule-hair) solid var(--color-rule); }
+.meter { margin-top: var(--space-sm); height: 10px; border-radius: var(--radius-pill); background: var(--color-paper-3); overflow: hidden; }
+.meter > span { display: block; height: 100%; width: 100%; border-radius: inherit; background: var(--color-accent); transform-origin: left center; transform: scaleX(var(--f)); }
+.bigfig { font: 300 var(--text-display-s)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.opps li { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: var(--space-md); align-items: baseline; padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+.opps li:first-child { border-top: 0; padding-top: 0; }
+.opps b { font: 500 var(--text-lg)/1.2 var(--font-display); text-transform: lowercase; display: block; }
+.opps .num { font: 500 var(--text-md)/1.2 var(--font-display); }
+.opps .label { display: block; }
+
+/* 5. bento */
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); }
+.tile { border-radius: var(--radius-card); background: var(--color-paper-2); padding: var(--space-xl); min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-lg); }
+.tile p { margin-top: var(--space-xs); color: var(--color-ink-2); max-width: 40ch; }
+.tile--7 { grid-column: span 7; } .tile--5 { grid-column: span 5; } .tile--4 { grid-column: span 4; }
+.tile--lead { background: var(--color-ink); color: var(--color-paper); }
+.tile--lead p { color: var(--color-paper-3); }
+.tile--lead .label { color: var(--color-paper-3); }
+.tile--lead .status { color: var(--color-accent-soft); }
+.tile--lead .status--no { color: var(--color-paper-3); }
+.judge li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--space-lg); align-items: baseline; padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-ink-2); }
+.judge li:first-child { border-top: 0; }
+.judge b { font: 500 var(--text-lg)/1.2 var(--font-display); text-transform: lowercase; }
+.judge .num { font: 300 var(--text-2xl)/1 var(--font-display); }
+.split { display: flex; height: 56px; border-radius: var(--radius-pill); overflow: hidden; }
+.split > span { display: flex; align-items: center; padding: 0 var(--space-md); font: 500 var(--text-sm)/1 var(--font-display); text-transform: lowercase; white-space: nowrap; }
+.split__base { background: var(--color-ink); color: var(--color-paper); }
+.split__bonus { background: var(--color-accent); color: var(--color-accent-ink); }
+.bars li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--space-sm); align-items: center; padding-block: var(--space-2xs); }
+.bars .label { color: var(--color-ink-2); }
+.bars i { display: block; height: 12px; border-radius: var(--radius-pill); background: var(--color-accent-soft); transform-origin: left center; transform: scaleX(var(--f)); }
+.bars li:first-child i { background: var(--color-accent); }
+
+/* 6. simulator */
+.sim { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); align-items: stretch; }
+.sim__controls { grid-column: 1 / span 5; display: grid; gap: var(--space-lg); align-content: start; }
+.sim__out { grid-column: 7 / span 6; border-radius: var(--radius-card); background: var(--color-ink); color: var(--color-paper); padding: var(--space-xl); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-xl); min-height: 480px; }
+.field label, .field legend { display: block; margin-bottom: var(--space-xs); font: 500 var(--text-sm)/1.3 var(--font-display); text-transform: lowercase; color: var(--color-ink-2); padding: 0; }
+.field { border: 0; margin: 0; padding: 0; min-width: 0; }
+.input { width: 100%; min-height: 48px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); box-shadow: inset 0 0 0 1.5px var(--color-rule-2); outline: 2px solid transparent; outline-offset: 2px; font-size: var(--text-md); }
+.input:hover { box-shadow: inset 0 0 0 1.5px var(--color-muted); }
+.input:focus-visible { box-shadow: inset 0 0 0 1.5px var(--color-ink); outline-color: var(--color-focus); }
+.input:disabled { opacity: 0.55; cursor: not-allowed; }
+.input[aria-invalid] { box-shadow: inset 0 0 0 1.5px var(--color-error); }
+.range-row { display: flex; align-items: center; gap: var(--space-md); }
+.range-row output { font: 300 var(--text-2xl)/1 var(--font-display); font-variant-numeric: tabular-nums; min-width: 5ch; text-align: right; }
+input[type="range"] { flex: 1; min-width: 0; accent-color: var(--color-accent); height: 44px; cursor: pointer; }
+input[type="range"]:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.seg { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.seg label { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0 var(--space-md); border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1.5px var(--color-rule-2); font: 500 var(--text-md)/1 var(--font-display); text-transform: lowercase; color: var(--color-ink); cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.seg label:hover { background: var(--color-paper-2); }
+.seg input:checked + label { background: var(--color-accent); color: var(--color-accent-ink); box-shadow: none; }
+.seg input:focus-visible + label { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.sim__name { font: 500 var(--text-title)/1.1 var(--font-display); text-transform: lowercase; letter-spacing: var(--tracking-display); }
+.sim__out .label { color: var(--color-paper-3); }
+.sim__figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sim__figs > div { padding-inline: var(--space-lg); border-left: var(--rule-hair) solid var(--color-ink-2); }
+.sim__figs > div:first-child { padding-left: 0; border-left: 0; }
+.sim__figs dd { font: 300 clamp(2.5rem, 4vw, 4rem)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.sim__figs dt { margin-top: var(--space-xs); }
+.sim__out .split__base { background: var(--color-paper-3); color: var(--color-ink); }
+.sim__out .split > span { transition: flex-grow var(--dur-short) var(--ease-out); min-width: 0; overflow: hidden; }
+.sim__note { font-size: var(--text-sm); color: var(--color-paper-3); max-width: 52ch; }
+.sim__run { justify-self: start; }
+
+/* 7. early access: the record band */
+.band { background: var(--color-band); color: var(--color-band-ink); }
+.band ::selection { background: var(--color-band-pill); color: var(--color-band-pill-ink); }
+.band :focus-visible { outline-color: var(--color-band-focus); }
+.offer { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); align-items: start; }
+.offer__main { grid-column: 1 / span 6; }
+.offer__side { grid-column: 8 / span 5; display: grid; gap: var(--space-2xl); }
+.offer h2 { max-width: 14ch; }
+.price { display: flex; align-items: flex-end; gap: var(--space-md); margin-top: var(--space-xl); }
+.price b { font: 300 var(--text-price)/0.8 var(--font-display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.price span { font: 500 var(--text-lg)/1.25 var(--font-display); text-transform: lowercase; padding-bottom: var(--space-xs); }
+.terms { margin-top: var(--space-xl); display: grid; gap: 0; max-width: 46ch; }
+.terms li { display: flex; gap: var(--space-sm); align-items: baseline; padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-band-rule); }
+.terms li:first-child { border-top: 0; }
+.terms .icon { transform: translateY(3px); }
+.offer__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); margin-top: var(--space-xl); }
+.btn--white { background: var(--color-band-pill); color: var(--color-band-pill-ink); }
+.btn--white:hover { background: var(--color-accent-soft); }
+.btn--white:focus-visible { outline-color: var(--color-band-focus); }
+.btn--outline-white { background: transparent; color: var(--color-band-ink); box-shadow: inset 0 0 0 1.5px var(--color-band-ink); }
+.btn--outline-white:hover { background: var(--color-accent-deep); }
+.btn--outline-white:focus-visible { outline-color: var(--color-band-focus); }
+.band .label { color: var(--color-band-ink); }
+.plans h3 { font-size: var(--text-title); margin-bottom: var(--space-md); }
+.plans table { width: 100%; border-collapse: collapse; }
+.plans th, .plans td { text-align: left; padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-band-rule); font-weight: 400; }
+.plans tr:first-child th, .plans tr:first-child td { border-top: 0; }
+.plans th { font: 500 var(--text-lg)/1.2 var(--font-display); text-transform: lowercase; }
+.plans td { text-align: right; font: 500 var(--text-lg)/1.2 var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.plans td small { font: 500 var(--text-sm)/1 var(--font-display); }
+.plans caption { caption-side: bottom; text-align: left; padding-top: var(--space-sm); font-size: var(--text-sm); }
+.wait h3 { font-size: var(--text-title); }
+.wait p { margin-top: var(--space-xs); }
+.wait__row { display: flex; gap: var(--space-xs); margin-top: var(--space-md); }
+.wait .input { flex: 1; background: var(--color-band-pill); box-shadow: none; }
+.wait .input:focus-visible { outline-color: var(--color-band-focus); }
+.wait__help { min-height: 1lh; margin-top: var(--space-xs); font-size: var(--text-sm); }
+
+/* faq */
+.faq { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
+.faq__head { grid-column: 1 / span 4; }
+.faq__head p { margin-top: var(--space-md); color: var(--color-ink-2); max-width: 32ch; }
+.faq__list { grid-column: 6 / span 7; }
+.faq details { border-top: var(--rule-hair) solid var(--color-rule); }
+.faq details:last-child { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.faq summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); min-height: 72px; padding-block: var(--space-md); cursor: pointer; font: 500 var(--text-lg)/1.25 var(--font-display); text-transform: lowercase; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary:hover { color: var(--color-accent-deep); }
+.faq summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.faq summary .icon { width: 20px; height: 20px; transition: transform var(--dur-short) var(--ease-in-out); }
+.faq details[open] summary .icon { transform: rotate(45deg); }
+.faq details p { padding-bottom: var(--space-lg); color: var(--color-ink-2); }
+
+/* footer: mast */
+.footer { padding-block: var(--space-3xl) var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); }
+.footer__mark { font: 500 clamp(4rem, 14vw, 13rem)/0.85 var(--font-display); letter-spacing: -0.05em; text-transform: lowercase; color: var(--color-ink); }
+.footer__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); margin-top: var(--space-2xl); align-items: start; }
+.footer__nav { grid-column: 1 / span 6; display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); }
+.footer__nav a { font: 500 var(--text-md)/1.3 var(--font-display); text-transform: lowercase; text-decoration: none; color: var(--color-ink-2); white-space: nowrap; }
+.footer__nav a:hover { color: var(--color-accent); }
+.footer__fine { grid-column: 8 / span 5; font-size: var(--text-sm); color: var(--color-muted); display: grid; gap: var(--space-xs); }
+
+/* toast */
+.toast { position: fixed; left: 50%; bottom: var(--space-lg); z-index: var(--z-toast); transform: translate(-50%, var(--space-md)); opacity: 0; pointer-events: none; padding: var(--space-sm) var(--space-lg); border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-paper); font: 500 var(--text-sm)/1.3 var(--font-display); text-transform: lowercase; transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); max-width: calc(100% - 2 * var(--space-md)); text-align: center; }
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+.illus { margin-top: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .queue { animation: none; }
+  .btn, .mini, .seg label, .switch__bar button, .toast, .faq summary .icon, a.textlink, .sim__out .split > span { transition: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@media (max-width: 75rem) {
+  .clips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .clip:nth-child(n+3) { display: none; }
+}
+@media (max-width: 60rem) {
+  :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; }
+  .nav__links a:not(.btn) { display: none; }
+  .hero { min-height: 0; padding-block: var(--space-xl) var(--space-2xl); }
+  .hero__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .clip:nth-child(n+3) { display: block; }
+  .clips { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .head h2, .head .lead, .head--stack h2, .head--stack .lead { grid-column: 1 / -1; }
+  .head { margin-bottom: var(--space-xl); }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
+  .versus__col { grid-column: 1 / -1; }
+  .panel { grid-template-columns: minmax(0, 1fr); padding: var(--space-lg); min-height: 0; }
+  .panel__side { padding-left: 0; border-left: 0; padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+  .tile--7, .tile--5, .tile--4 { grid-column: 1 / -1; }
+  .tile { min-height: 0; padding: var(--space-lg); }
+  .sim__controls, .sim__out { grid-column: 1 / -1; }
+  .sim__out { min-height: 0; padding: var(--space-lg); }
+  .offer__main, .offer__side { grid-column: 1 / -1; }
+  .faq__head, .faq__list { grid-column: 1 / -1; }
+  .footer__nav, .footer__fine { grid-column: 1 / -1; }
+}
+@media (max-width: 40rem) {
+  :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; }
+  .clips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
+  .queue { padding: var(--space-md); }
+  .queue__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-sm); }
+  .queue__stats > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .funnel li { --w: 100% !important; }
+  .funnel li { min-height: 48px; }
+  .inbox li { min-height: 48px; }
+  .opps li { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .opps li > :first-child { grid-column: 1 / -1; }
+  .sim__figs { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+  .sim__figs > div { padding-left: 0; border-left: 0; }
+  .judge li { grid-template-columns: minmax(0, 1fr) auto; }
+  .judge li .status { grid-column: 1 / -1; }
+  .bars li { grid-template-columns: 7.5rem minmax(0, 1fr); }
+  .wait__row { flex-direction: column; }
+  .offer__cta .btn, .wait .btn { width: 100%; }
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container">
+    <a class="wordmark" href="#top" aria-label="Tryem, back to top">tryem</a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#how">how it works</a>
+      <a href="#simulator">simulator</a>
+      <a href="#early">pricing</a>
+      <a class="btn btn--secondary" href="#early">reserve a spot</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. hero -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div>
+      <h1 id="hero-title">Test 20 creators for the price of one.</h1>
+      <p class="lead">Small base fees per video, bonuses only when views happen.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#early">become a founding member</a>
+        <a class="textlink" href="#how">see how it works</a>
+      </div>
+    </div>
+    <div>
+      <figure class="queue" data-slot="hero-product" data-kind="product" aria-label="Example campaign review queue, illustrative">
+        <div class="queue__head">
+          <span class="queue__title">stride: open campaign</span>
+          <span class="label">example campaign</span>
+        </div>
+        <dl class="queue__stats">
+          <div><dt class="label">budget</dt><dd>€500</dd></div>
+          <div><dt class="label">funded videos</dt><dd>30</dd></div>
+          <div><dt class="label">approved</dt><dd data-q="approved">12</dd></div>
+          <div><dt class="label">base paid</dt><dd data-q="paid">€120</dd></div>
+        </dl>
+        <ul class="clips">
+          <li class="clip">
+            <div class="clip__frame"><span class="clip__len">0:24</span><span class="clip__play"><svg class="icon icon--fill" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></span><span class="clip__hook">i tried 6 habit apps. this one stuck.</span></div>
+            <div class="clip__who"><span class="clip__handle">@maya.moves</span><span class="label num">2.1k</span></div>
+            <div class="clip__act"><span class="status"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>approved</span></div>
+          </li>
+          <li class="clip">
+            <div class="clip__frame"><span class="clip__len">0:31</span><span class="clip__play"><svg class="icon icon--fill" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></span><span class="clip__hook">day 30 of the streak nobody believed.</span></div>
+            <div class="clip__who"><span class="clip__handle">@noahruns</span><span class="label num">640</span></div>
+            <div class="clip__act"><span class="status"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>approved</span></div>
+          </li>
+          <li class="clip" data-wait>
+            <div class="clip__frame"><span class="clip__len">0:18</span><span class="clip__play"><svg class="icon icon--fill" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></span><span class="clip__hook">my morning, but make it a checklist.</span></div>
+            <div class="clip__who"><span class="clip__handle">@lena.daily</span><span class="label num">48k</span></div>
+            <div class="clip__act"><button class="mini mini--yes" type="button" data-approve>approve</button><button class="mini" type="button" data-reject>reject</button></div>
+          </li>
+          <li class="clip" data-wait>
+            <div class="clip__frame"><span class="clip__len">0:42</span><span class="clip__play"><svg class="icon icon--fill" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></span><span class="clip__hook">the app that made me drink water.</span></div>
+            <div class="clip__who"><span class="clip__handle">@sam.builds</span><span class="label num">310</span></div>
+            <div class="clip__act"><button class="mini mini--yes" type="button" data-approve>approve</button><button class="mini" type="button" data-reject>reject</button></div>
+          </li>
+        </ul>
+      </figure>
+      <p class="caption">Example campaign with a fictional app. Illustrative data, not real results.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. how does it work -->
+<section class="section" id="how" aria-labelledby="how-title">
+  <div class="container">
+    <div class="head">
+      <h2 id="how-title">How does it work?</h2>
+      <p class="lead">Three steps. No creator hunting.</p>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <h3>Set up a campaign</h3>
+        <p>Set the budget, what to promote and what creators earn.</p>
+        <div class="step__object">
+          <dl class="rows">
+            <div><dt>campaign budget</dt><dd>€500</dd></div>
+            <div><dt>per approved video</dt><dd>€10</dd></div>
+            <div><dt>per 1,000 verified views</dt><dd>€2.00</dd></div>
+            <div><dt>base / bonus split</dt><dd>60 / 40</dd></div>
+          </dl>
+          <span class="label">example campaign</span>
+        </div>
+      </li>
+      <li class="step">
+        <h3>Get videos</h3>
+        <p>Creators film and submit. You only review the videos.</p>
+        <div class="step__object">
+          <dl class="zeros">
+            <div><dd class="figure">0</dd><dt class="label">applications to read</dt></div>
+            <div><dd class="figure">0</dd><dt class="label">calls to book</dt></div>
+          </dl>
+          <ul class="arrivals" aria-label="New submissions, example">
+            <li><span>new video from @lena.daily</span><span>2 min ago</span></li>
+            <li><span>new video from @sam.builds</span><span>9 min ago</span></li>
+          </ul>
+        </div>
+      </li>
+      <li class="step">
+        <h3>Scale the winners</h3>
+        <p>Approved videos earn base pay plus a bonus on verified views.</p>
+        <div class="step__object">
+          <dl class="rows">
+            <div><dt>base, approved video</dt><dd>€10.00</dd></div>
+            <div><dt>12,000 verified views × €2.00 / 1k</dt><dd>€24.00</dd></div>
+            <div class="total"><dt>one video, total</dt><dd>€34.00</dd></div>
+          </dl>
+          <span class="label">illustrative numbers</span>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 3. recruiting is the bottleneck -->
+<section class="section section--s" id="bottleneck" aria-labelledby="neck-title" style="background: var(--color-paper-2)">
+  <div class="container">
+    <div class="head">
+      <h2 id="neck-title">Recruiting is the bottleneck. Remove it.</h2>
+      <p class="lead">One open brief replaces the whole funnel.</p>
+    </div>
+    <div class="versus">
+      <div class="versus__col">
+        <h3>Traditional creator hiring</h3>
+        <ol class="funnel" aria-label="Diagram: the hiring funnel narrows at every step">
+          <li style="--w: 100%">review applications</li>
+          <li style="--w: 88%">interview creators</li>
+          <li style="--w: 76%">negotiate compensation</li>
+          <li style="--w: 64%">commit before seeing results</li>
+          <li style="--w: 52%">manage each relationship</li>
+        </ol>
+      </div>
+      <div class="versus__col">
+        <h3>Open campaigns with Tryem</h3>
+        <ul class="inbox" aria-label="Diagram: an open campaign stays wide open">
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>launch one open campaign</li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>review actual content</li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>transparent compensation</li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>find talent through performance</li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>scale proven creators</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. one marketplace, two sides -->
+<section class="section section--l" id="sides" aria-labelledby="sides-title">
+  <div class="container">
+    <div class="head">
+      <h2 id="sides-title">One marketplace, two sides.</h2>
+      <p class="lead">Founders publish open briefs. Creators pick funded ones and film.</p>
+    </div>
+    <div class="switch" data-switch>
+      <div class="switch__bar" role="tablist" aria-label="Choose a side">
+        <button type="button" role="tab" id="tab-founder" aria-controls="panel-founder" aria-selected="true">founder view</button>
+        <button type="button" role="tab" id="tab-creator" aria-controls="panel-creator" aria-selected="false" tabindex="-1">creator view</button>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-founder" aria-labelledby="tab-founder">
+        <div class="panel__main">
+          <h3>stride: summer campaign</h3>
+          <p class="panel__sub">Your brief, public to every creator.</p>
+          <dl class="rows brief">
+            <div><dt>base per approved video</dt><dd>€10</dd></div>
+            <div><dt>bonus per 1,000 verified views</dt><dd>€2.00</dd></div>
+            <div><dt>audience</dt><dd>US, UK, CA, AU</dd></div>
+          </dl>
+          <ul class="rules" aria-label="Content requirements">
+            <li class="pill">20 to 45 seconds</li>
+            <li class="pill">show the app in the first 3 s</li>
+            <li class="pill">link in bio</li>
+            <li class="pill">no income claims</li>
+          </ul>
+        </div>
+        <div class="panel__side">
+          <div>
+            <span class="label">budget left</span>
+            <div class="bigfig">€1,240</div>
+            <div class="meter" aria-hidden="true"><span style="--f: 0.62"></span></div>
+            <span class="label">of €2,000</span>
+          </div>
+          <div>
+            <span class="label">waiting for review</span>
+            <div class="bigfig">14</div>
+          </div>
+        </div>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-creator" aria-labelledby="tab-creator">
+        <div class="panel__main">
+          <h3>funded opportunities</h3>
+          <p class="panel__sub">Every rule and payout is public before you film.</p>
+          <ul class="opps brief">
+            <li><div><b>stride</b><span class="label">habit tracker</span></div><div><span class="label">base</span><span class="num">€10</span></div><div><span class="label">per 1k views</span><span class="num">€2.00</span></div><div><span class="label">left</span><span class="num">€1,240</span></div></li>
+            <li><div><b>ledgerly</b><span class="label">budgeting</span></div><div><span class="label">base</span><span class="num">€15</span></div><div><span class="label">per 1k views</span><span class="num">€1.50</span></div><div><span class="label">left</span><span class="num">€860</span></div></li>
+            <li><div><b>quietroom</b><span class="label">focus timer</span></div><div><span class="label">base</span><span class="num">€8</span></div><div><span class="label">per 1k views</span><span class="num">€2.50</span></div><div><span class="label">left</span><span class="num">€410</span></div></li>
+          </ul>
+        </div>
+        <div class="panel__side">
+          <div>
+            <span class="label">@maya.moves, one approved video</span>
+            <dl class="rows brief">
+              <div><dt>base</dt><dd>€10.00</dd></div>
+              <div><dt>31,500 views × €2.00 / 1k</dt><dd>€63.00</dd></div>
+              <div class="total"><dt>total</dt><dd>€73.00</dd></div>
+            </dl>
+          </div>
+          <span class="pill pill--on">invited to the next stride campaign</span>
+        </div>
+      </div>
+    </div>
+    <p class="illus">Example campaigns with fictional apps. Illustrative numbers.</p>
+  </div>
+</section>
+
+<!-- 5. bento -->
+<section class="section" id="features" aria-labelledby="feat-title">
+  <div class="container">
+    <div class="head head--stack">
+      <h2 id="feat-title">Approve videos, not people.</h2>
+    </div>
+    <div class="bento">
+      <article class="tile tile--7 tile--lead">
+        <div>
+          <h3>No follower minimum</h3>
+          <p>800 followers and a great idea get the same shot as 800k.</p>
+        </div>
+        <ul class="judge" aria-label="Example review decisions">
+          <li><b>@noahruns</b><span class="num">800</span><span class="status"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>approved</span></li>
+          <li><b>@bigaccount</b><span class="num">800k</span><span class="status status--no"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>app not shown</span></li>
+        </ul>
+      </article>
+      <article class="tile tile--5">
+        <div>
+          <h3>Base pay plus bonus</h3>
+          <p>A fixed amount per approved video, then extra for verified views.</p>
+        </div>
+        <div class="split" role="img" aria-label="Default budget split: 60 percent base pool, 40 percent bonus pool">
+          <span class="split__base" style="flex: 60">base pool 60%</span>
+          <span class="split__bonus" style="flex: 40">bonus 40%</span>
+        </div>
+      </article>
+      <article class="tile tile--4">
+        <div>
+          <h3>Transparent requirements</h3>
+          <p>Length, must-show moments, CTA, audience. All public.</p>
+        </div>
+        <ul class="rules" aria-label="Example rules">
+          <li class="pill">20 to 45 s</li>
+          <li class="pill">show the app</li>
+          <li class="pill">en, de</li>
+        </ul>
+      </article>
+      <article class="tile tile--4">
+        <div>
+          <h3>Funded opportunities</h3>
+          <p>Remaining budget sits on every campaign. The money is there.</p>
+        </div>
+        <div>
+          <span class="label">€310 of €500 left</span>
+          <div class="meter" aria-hidden="true"><span style="--f: 0.62"></span></div>
+        </div>
+      </article>
+      <article class="tile tile--4">
+        <div>
+          <h3>Keep the winners</h3>
+          <p>See which formats earn views. Invite those creators back.</p>
+        </div>
+        <ul class="bars" aria-label="Example: views per approved video by format, illustrative">
+          <li><span class="label">screen recording</span><i style="--f: 1"></i></li>
+          <li><span class="label">talking head</span><i style="--f: 0.64"></i></li>
+          <li><span class="label">before and after</span><i style="--f: 0.4"></i></li>
+        </ul>
+      </article>
+    </div>
+    <p class="illus">Example accounts and figures. Illustrative, not real results.</p>
+  </div>
+</section>
+
+<!-- 6. simulator -->
+<section class="section section--s" id="simulator" aria-labelledby="sim-title" style="background: var(--color-paper-2)">
+  <div class="container">
+    <div class="head">
+      <h2 id="sim-title">See a campaign for your app.</h2>
+      <p class="lead">Runs in your browser. Nothing is fetched, nothing is a forecast.</p>
+    </div>
+    <div class="sim">
+      <form class="sim__controls" data-sim novalidate>
+        <div class="field">
+          <label for="sim-url">app store link or website</label>
+          <input class="input" id="sim-url" name="url" type="text" inputmode="url" autocomplete="off" placeholder="yourapp.com">
+        </div>
+        <div class="field">
+          <label for="sim-budget">campaign budget</label>
+          <div class="range-row"><input id="sim-budget" name="budget" type="range" min="250" max="5000" step="50" value="500"><output for="sim-budget" data-o="budget">€500</output></div>
+        </div>
+        <fieldset class="field">
+          <legend>base pay per approved video</legend>
+          <div class="seg">
+            <input type="radio" name="base" id="b5" value="5"><label for="b5">€5</label>
+            <input type="radio" name="base" id="b10" value="10" checked><label for="b10">€10</label>
+            <input type="radio" name="base" id="b20" value="20"><label for="b20">€20</label>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>bonus per 1,000 verified views</legend>
+          <div class="seg">
+            <input type="radio" name="cpm" id="c1" value="1"><label for="c1">€1.00</label>
+            <input type="radio" name="cpm" id="c2" value="2" checked><label for="c2">€2.00</label>
+            <input type="radio" name="cpm" id="c3" value="3"><label for="c3">€3.00</label>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>base / bonus split</legend>
+          <div class="seg">
+            <input type="radio" name="share" id="s50" value="0.5"><label for="s50">50 / 50</label>
+            <input type="radio" name="share" id="s60" value="0.6" checked><label for="s60">60 / 40</label>
+            <input type="radio" name="share" id="s70" value="0.7"><label for="s70">70 / 30</label>
+          </div>
+        </fieldset>
+      </form>
+      <div class="sim__out" aria-live="polite">
+        <div>
+          <span class="label">example campaign for</span>
+          <div class="sim__name" data-o="name">your app</div>
+        </div>
+        <dl class="sim__figs">
+          <div><dd data-o="videos">30</dd><dt class="label">funded videos</dt></div>
+          <div><dd data-o="bonus">€200</dd><dt class="label">bonus pool</dt></div>
+          <div><dd data-o="views">100k</dd><dt class="label">bonus-funded views</dt></div>
+        </dl>
+        <div>
+          <div class="split" role="img" aria-label="Budget split" data-o="splitlabel">
+            <span class="split__base" data-o="basebar" style="flex: 300">base €300</span>
+            <span class="split__bonus" data-o="bonusbar" style="flex: 200">bonus €200</span>
+          </div>
+          <p class="sim__note" style="margin-top: var(--space-md)">Illustrative scenario. Bonus-funded views is the most the bonus pool can pay for; real views may be lower or higher.</p>
+        </div>
+        <button class="btn btn--outline-white sim__run" type="button" data-demo>run this campaign at launch</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. early access -->
+<section class="band section" id="early" aria-labelledby="early-title">
+  <div class="container offer">
+    <div class="offer__main">
+      <h2 id="early-title">Founding member: six months of Starter.</h2>
+      <div class="price"><b>€99</b><span>once<br>worth €594</span></div>
+      <ul class="terms">
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Starts on launch day, planned for mid to late December 2026.</li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Full refund on request any time before launch.</li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Refunded automatically if we have not launched by 31 January 2027.</li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No automatic renewal. Creator budgets are separate.</li>
+      </ul>
+      <div class="offer__cta">
+        <button class="btn btn--white" type="button" data-demo>become a founding member</button>
+        <span class="label">25 spots in total</span>
+      </div>
+    </div>
+    <div class="offer__side">
+      <div class="plans">
+        <h3>Prices after launch</h3>
+        <table>
+          <caption>Per month, including VAT where applicable.</caption>
+          <tbody>
+            <tr><th scope="row">starter</th><td>€99 <small>/ month</small></td></tr>
+            <tr><th scope="row">scale</th><td>€199 <small>/ month</small></td></tr>
+            <tr><th scope="row">unlimited</th><td>€399 <small>/ month</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <form class="wait" data-endpoint="" novalidate>
+        <h3>Not ready? Get the launch email.</h3>
+        <p>One email when campaigns open. No newsletter.</p>
+        <label class="visually-hidden" for="wait-email">Work email</label>
+        <div class="wait__row">
+          <input class="input" id="wait-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+          <button class="btn btn--outline-white" type="submit">notify me</button>
+        </div>
+        <p class="wait__help" id="wait-help" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="container faq">
+    <div class="faq__head">
+      <h2 id="faq-title">What founders ask first.</h2>
+      <p>Answers describe the product as planned for launch.</p>
+    </div>
+    <div class="faq__list">
+      <details>
+        <summary>How is this different from UGC marketplaces?<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></summary>
+        <p>Most start with profiles you browse and negotiate with. Here you publish one open brief with fixed pay rules and review only finished videos.</p>
+      </details>
+      <details>
+        <summary>How are creators paid?<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></summary>
+        <p>Each approved video earns your base pay. Verified eligible views earn your CPM bonus until the bonus pool is used up.</p>
+      </details>
+      <details>
+        <summary>Can I reject a video?<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></summary>
+        <p>Yes, with a stated reason. Rejected videos are not paid and may not be used by you.</p>
+      </details>
+      <details>
+        <summary>What happens when my budget runs out?<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></summary>
+        <p>The campaign closes to new submissions. Approved videos keep their base pay. Top up any time to reopen it.</p>
+      </details>
+      <details>
+        <summary>What if Tryem does not launch?<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></summary>
+        <p>You get your payment back in full: on request before launch, and automatically if we have not launched by 31 January 2027.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__mark" aria-hidden="true">tryem</div>
+    <div class="footer__grid">
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="#how">how it works</a>
+        <a href="#simulator">simulator</a>
+        <a href="#early">pricing</a>
+        <a href="#faq">faq</a>
+        <a href="#top" data-demo>imprint</a>
+        <a href="#top" data-demo>terms</a>
+        <a href="#top" data-demo>refunds</a>
+        <a href="#top" data-demo>privacy</a>
+      </nav>
+      <div class="footer__fine">
+        <p>All dashboards, campaigns and creators on this page are illustrative examples.</p>
+        <p>Design demo. Buttons and forms do nothing.</p>
+        <p>© 2026 Tryem.app</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+
+<script>
+(function () {
+  'use strict';
+  var toastEl = document.querySelector('[data-toast]');
+  var toastTimer = 0;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 2600);
+  }
+
+  document.querySelectorAll('[data-demo]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      toast('Demo only. Nothing happens here yet.');
+    });
+  });
+
+  // hero queue: approve or reject the waiting videos (visual demo)
+  var approvedEl = document.querySelector('[data-q="approved"]');
+  var paidEl = document.querySelector('[data-q="paid"]');
+  var approved = 12;
+  var check = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  var cross = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+  document.querySelectorAll('.clip[data-wait]').forEach(function (clip) {
+    var act = clip.querySelector('.clip__act');
+    var yes = clip.querySelector('[data-approve]');
+    var no = clip.querySelector('[data-reject]');
+    if (!act || !yes || !no) return;
+    yes.addEventListener('click', function () {
+      approved += 1;
+      if (approvedEl) approvedEl.textContent = String(approved);
+      if (paidEl) paidEl.textContent = '€' + (approved * 10);
+      act.innerHTML = '<span class="status">' + check + 'approved, €10 base</span>';
+    });
+    no.addEventListener('click', function () {
+      act.innerHTML = '<span class="status status--no">' + cross + 'not paid</span>';
+    });
+  });
+
+  // switcher
+  document.querySelectorAll('[data-switch]').forEach(function (root) {
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    function select(i, focus) {
+      tabs.forEach(function (t, j) {
+        var on = i === j;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        var p = document.getElementById(t.getAttribute('aria-controls'));
+        if (p) p.hidden = !on;
+      });
+      if (focus) tabs[i].focus({ preventScroll: true });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(i, false); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          var n = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+          select(n, true);
+        }
+      });
+    });
+    if (tabs.length) select(0, false);
+  });
+
+  // simulator: videos = floor(budget x share / base); bonus = budget - videos x base; views = bonus / cpm x 1000
+  function calc(budget, share, base, cpm) {
+    var videos = Math.floor(budget * share / base);
+    var basePool = videos * base;
+    var bonusPool = budget - basePool;
+    var views = bonusPool / cpm * 1000;
+    return { videos: videos, basePool: basePool, bonusPool: bonusPool, views: views };
+  }
+  function eur(n) { return '€' + Math.round(n).toLocaleString('en-US'); }
+  function short(n) {
+    if (n >= 1e6) return (Math.round(n / 1e5) / 10) + 'm';
+    if (n >= 1e3) return Math.round(n / 1e3) + 'k';
+    return String(Math.round(n));
+  }
+  function nameFrom(raw) {
+    var s = (raw || '').trim().toLowerCase().replace(/^[a-z]+:\/\//, '');
+    if (!s) return 'your app';
+    var host = s.split(/[\/?#]/)[0];
+    if (/apps\.apple\.com|play\.google\.com/.test(host)) {
+      var m = s.match(/\/app\/([a-z0-9-]+)/);
+      return m ? m[1].replace(/-/g, ' ') : 'your app';
+    }
+    var parts = host.split('.').filter(function (p) { return p && p !== 'www' && p !== 'app'; });
+    return parts.length ? parts[0].slice(0, 28) : 'your app';
+  }
+  var form = document.querySelector('[data-sim]');
+  if (form) {
+    var out = function (k) { return document.querySelector('[data-o="' + k + '"]'); };
+    var update = function () {
+      var budget = Number(form.elements.budget.value);
+      var baseEl = form.querySelector('input[name="base"]:checked');
+      var cpmEl = form.querySelector('input[name="cpm"]:checked');
+      var shareEl = form.querySelector('input[name="share"]:checked');
+      if (!baseEl || !cpmEl || !shareEl) return;
+      var r = calc(budget, Number(shareEl.value), Number(baseEl.value), Number(cpmEl.value));
+      var set = function (k, v) { var el = out(k); if (el) el.textContent = v; };
+      set('budget', eur(budget));
+      set('videos', String(r.videos));
+      set('bonus', eur(r.bonusPool));
+      set('views', short(r.views));
+      set('name', nameFrom(form.elements.url.value));
+      var bb = out('basebar'), xb = out('bonusbar');
+      if (bb) { bb.style.flexGrow = String(r.basePool); bb.textContent = 'base ' + eur(r.basePool); }
+      if (xb) { xb.style.flexGrow = String(r.bonusPool); xb.textContent = 'bonus ' + eur(r.bonusPool); }
+    };
+    form.addEventListener('input', update);
+    form.addEventListener('change', update);
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    update();
+  }
+
+  // launch list: validates, posts nowhere, says so
+  document.querySelectorAll('form[data-endpoint]').forEach(function (f) {
+    var input = f.querySelector('input[type="email"]');
+    var help = f.querySelector('[aria-live]');
+    if (!input || !help) return;
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = input.checkValidity() && input.value.trim() !== '';
+      if (!ok) {
+        input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-describedby', help.id);
+        help.textContent = 'That address looks incomplete. Write it as name@company.com.';
+        input.focus();
+        return;
+      }
+      input.removeAttribute('aria-invalid');
+      help.textContent = 'Demo only. Nothing was sent: this form is not connected.';
+    });
+  });
+
+  window.__tryemCalc = calc;
+})();
+</script>
+</body>
+</html>
