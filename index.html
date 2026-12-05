@@ -902,11 +902,14 @@ footer .ft-big img{filter:none!important}
 #s7 .s7-form input[type=email]{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--s7inl);background:var(--s7in);color:var(--ink);padding:0 14px;font:16px Inter,sans-serif;outline:none}
 #s7 .s7-form input[type=email]:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent);outline:none}
 #s7 .s7-form input[aria-invalid=true]{border-color:var(--red)}
-#s7 .s7-role{display:flex;flex-wrap:wrap;gap:6px}
-#s7 .s7-role label{position:relative;cursor:pointer}
+#s7 .s7-role{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:6px}
+#s7 .s7-role label{position:relative;cursor:pointer;display:block}
 #s7 .s7-role input{position:absolute;opacity:0;pointer-events:none}
-#s7 .s7-role span{display:inline-flex;align-items:center;min-height:38px;font-size:13.5px;font-weight:500;padding:0 14px;border-radius:99px;border:1px solid var(--s7inl);background:var(--s7in);color:var(--ink)}
-#s7 .s7-role input:checked+span{background:var(--ink);color:var(--s7on);border-color:var(--ink)}
+#s7 .s7-role span{display:flex;align-items:center;gap:9px;min-height:48px;font-size:14.5px;font-weight:500;line-height:1.25;padding:8px 12px;border-radius:12px;border:1px solid var(--s7inl);background:var(--s7in);color:var(--ink);transition:border-color .15s,background .15s}
+#s7 .s7-role span::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid #b9b5cc;background:#fff;box-sizing:border-box}
+#s7 .s7-role label:hover span{border-color:var(--mute)}
+#s7 .s7-role input:checked+span{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset;background:#f4f2ff}
+#s7 .s7-role input:checked+span::before{border:5.5px solid var(--acc)}
 #s7 .s7-role input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
 #s7 .s7-err{font-size:13px;color:var(--red)}
 #s7 .s7-err:empty{display:none}
@@ -1181,13 +1184,14 @@ footer .ft-big img{filter:none!important}
         <h3>Free launch list</h3>
         <p class="s7-fine">One email at launch. No newsletter.</p>
         <form class="s7-form" novalidate>
-          <label class="s7-lb" for="s7-em">Work email</label>
-          <input type="email" id="s7-em" name="email" placeholder="you@company.com" autocomplete="email" required>
-          <div class="s7-role" role="radiogroup" aria-label="I am a">
+          <span class="s7-lb" id="s7-rl">I am</span>
+          <div class="s7-role" role="radiogroup" aria-labelledby="s7-rl">
             <label><input type="radio" name="s7role" value="founder" checked><span>Founder or marketer</span></label>
             <label><input type="radio" name="s7role" value="creator"><span>Creator</span></label>
           </div>
-          <button class="s7-btn sec" type="submit">Notify me at launch</button>
+          <label class="s7-lb" for="s7-em">My best email</label>
+          <input type="email" id="s7-em" name="email" placeholder="you@company.com" autocomplete="email" required>
+          <button class="s7-btn pri" type="submit">Notify me at launch</button>
           <div class="s7-err" role="alert"></div>
           <small>We only use your email to tell you about the launch.</small>
         </form>
@@ -1474,7 +1478,7 @@ footer .ft-big img{filter:none!important}
   <div class="ft">
     <div class="ft-top">
       <div class="ft-links" role="navigation" aria-label="Footer">
-        <a href="#how">How it works</a><a href="#simulator">Simulator</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><button class="ft-ck" type="button" onclick="openCookies()">Cookie settings</button>
+        <a href="#how">How it works</a><a href="#simulator">Calculate my campaign</a><a href="#pricing">Pricing</a><a href="#waitlist">Free launch list</a><a href="#faq">FAQ</a><button class="ft-ck" type="button" onclick="openCookies()">Cookie settings</button>
       </div>
       <a class="ft-cta" href="#pricing" data-cta="footer_join">Join early access →</a>
     </div>
