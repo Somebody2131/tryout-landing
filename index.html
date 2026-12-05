@@ -2050,7 +2050,9 @@ function guess(url){
 /* max bonus per video: at most 90% of the budget, so one viral video cannot take everything */
 function capB(s){return Math.max(10,Math.floor(s.budget*0.9/10)*10)}
 function bonusPer(s){
-  if(s.btype==='ladder'){var p=0;(s.lad||[]).forEach(function(r){if(s.avgv>=r[0])p=r[1]});return Math.min(p,capB(s))}
+  if(s.btype==='ladder'){var L=(s.lad||[]).slice().sort(function(a,b){return a[0]-b[0]}),p=0;L.forEach(function(r){if(s.avgv>=r[0])p=r[1]});
+    /* below the first milestone: some videos still reach it, so estimate a share of its payout */
+    if(!p&&L.length)p=L[0][1]*Math.min(1,s.avgv/L[0][0]);return Math.min(p,capB(s))}
   return Math.min(s.avgv/1000*s.cpm,maxBonus(s));
 }
 function resv(s){if(s.btype==='ladder'){var p=Infinity;(s.lad||[]).forEach(function(r){p=Math.min(p,r[1])});return Math.min(p===Infinity?0:p,maxBonus(s))}return Math.min(5*s.cpm,maxBonus(s))}
