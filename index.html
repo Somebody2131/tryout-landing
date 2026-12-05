@@ -20,26 +20,26 @@
    COLOUR white ground, ink #0b0b10, signal green #00a862 for money earned/approved, red only for rejections
    TYPE Space Grotesk 600 display + Inter text
    LAYOUT headline band across the top, console full width beneath; phone stacks title, console, CTAs */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#09090b);--ink:light-dark(#0b0b10,#f2f2f4);--mute:light-dark(#5a5a66,#a1a1ad);--line:light-dark(#e6e6ea,#24242b);--soft:light-dark(#f5f5f7,#111115);--acc:light-dark(#00a862,#1fc480);--accs:light-dark(#e8f8f0,#0c2a1d);--red:light-dark(#d93d42,#f0686c);--pb:#0c0c11;--pl:#24242c;--pi:#ededf1;--pm:#8d8d99;--pc:#15151b}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#09090b);--ink:light-dark(#0b0b10,#f2f2f4);--mute:light-dark(#5a5a66,#a1a1ad);--line:light-dark(#e6e6ea,#24242b);--soft:light-dark(#f5f8fe,#0f1119);--acc:light-dark(#3a6ff0,#6b95ff);--accs:light-dark(#eef3ff,#121c38);--ok:light-dark(#0a7a4a,#3fdc98);--red:light-dark(#d93d42,#f0686c);--pb:#0c0c11;--pl:#24242c;--pi:#ededf1;--pm:#8d8d99;--pc:#15151b}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(40px,6.4vw,76px);font-weight:600}
-h2{font-size:clamp(30px,4vw,48px);font-weight:600}
-h3{font-size:20px;font-weight:600;line-height:1.2}
+h1{font-size:clamp(40px,6.4vw,76px);font-weight:500}
+h2{font-size:clamp(30px,4vw,48px);font-weight:500;letter-spacing:-.03em}
+h3{font-size:20px;font-weight:500;line-height:1.2}
 p{margin:0}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
 .lede{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:640px}
 .sh{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,48px);max-width:760px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font:600 15px/1 Inter,sans-serif;border:1px solid transparent;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .15s,background .15s,border-color .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font:500 15px/1 Inter,sans-serif;border:1px solid transparent;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .15s,background .15s,border-color .15s}
 .btn:active{transform:translateY(1px)}
-.btn.pri{background:var(--ink);color:var(--bg)}
-.btn.pri:hover{background:color-mix(in srgb,var(--ink) 85%,var(--acc))}
+.btn.pri{background:light-dark(#000,#fff);color:light-dark(#fff,#000)}
+.btn.pri:hover{background:light-dark(#1a1a1f,#e6e6ea)}
 .btn.sec{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn.sec:hover{border-color:var(--mute)}
 .btn.grn{background:var(--acc);color:#fff}
@@ -83,6 +83,9 @@ nav .btn.pri:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
 .con.light .earn span:nth-child(even){color:light-dark(#0a7a4a,#3fdc98)}
 .con.light .spark i{background:light-dark(#e4e8f2,#2b2b35)}
 .con.light .spark i.hi,.con.light .meter i{background:#3a6ff0}
+.con.light .kpi{background:var(--pc)}
+.con.light .reasons button[aria-pressed=true]{border-color:light-dark(#c4363b,#f58a8d);color:light-dark(#c4363b,#f58a8d)}
+.con.light .tbl td{color:var(--pi)}
 .con.light .meter{background:light-dark(#ececf0,#22222a)}
 .con.light .con-bar .dots i:nth-child(1){background:#ff5f57}.con.light .con-bar .dots i:nth-child(2){background:#febc2e}.con.light .con-bar .dots i:nth-child(3){background:#28c840}
 .urlpill{flex:1 1 200px;max-width:340px;margin-inline:auto;text-align:center;font-size:12px;background:var(--pc);border-radius:7px;padding:4px 10px;color:var(--pm)}
@@ -132,7 +135,7 @@ nav .btn.pri:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
 .step{background:var(--bg);padding:28px 24px;display:grid;gap:12px;align-content:start}
 .step .n{font:600 14px "Space Grotesk",sans-serif;color:var(--acc)}
 .step p{color:var(--mute);font-size:15px}
-.step .viz{height:92px;border-radius:10px;background:var(--soft);border:1px solid var(--line);padding:12px;display:grid;align-content:center;gap:6px;font-size:13px}
+.step .viz{height:92px;border-radius:12px;background:var(--soft);border:1px solid var(--line);padding:12px;display:grid;align-content:center;gap:6px;font-size:13px}
 .viz .r{display:flex;justify-content:space-between;gap:8px}
 .viz .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
 .viz .bar i{display:block;height:100%;background:var(--acc)}
@@ -213,7 +216,7 @@ details.assume summary{cursor:pointer;font-weight:600;font-size:14px;min-height:
 /* founder dashboard */
 .dash-sec{background:var(--soft);border-block:1px solid var(--line)}
 .dash{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px}
-.dash .con{border-radius:14px}
+.dash .con,.cr .con{border-radius:16px;box-shadow:0 30px 60px -40px rgba(20,40,110,.35)}
 .dkpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px}
 .tbl{width:100%;border-collapse:collapse;font-size:13px}
 .tbl th{font-weight:500;color:var(--pm);text-align:left;padding:8px 6px;border-bottom:1px solid var(--pl)}
@@ -221,21 +224,21 @@ details.assume summary{cursor:pointer;font-weight:600;font-size:14px;min-height:
 .tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums}
 .fmt{display:grid;gap:8px}
 .fmt .r{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:13px}
-.fmt .bar{height:8px;background:#22222a;border-radius:4px;overflow:hidden}
-.fmt .bar i{display:block;height:100%;background:var(--acc)}
+.fmt .bar{height:8px;background:var(--pl);border-radius:4px;overflow:hidden}
+.fmt .bar i{display:block;height:100%;background:#3a6ff0}
 .fmt .r span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--pm)}
 .review{display:grid;gap:14px;padding:16px}
 .rv-top{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px}
 .phone{aspect-ratio:9/16;border-radius:14px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:10px;font:600 13px/1.25 Inter,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .checks{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:13px}
 .checks li{display:flex;gap:8px;align-items:baseline}
-.checks .y{color:#3fdc98}.checks .x{color:#f58a8d}
+.checks .y{color:var(--ok)}.checks .x{color:#f58a8d}
 .reasons{display:flex;flex-wrap:wrap;gap:6px}
 .reasons button{font:500 13px Inter,sans-serif;color:var(--pi);background:var(--pc);border:1px solid var(--pl);border-radius:99px;padding:0 12px;min-height:34px;cursor:pointer}
 .reasons button[aria-pressed=true]{border-color:#f58a8d;color:#f58a8d}
 .rv-act{display:flex;gap:10px;flex-wrap:wrap}
 .rv-act button{flex:1 1 120px;min-height:44px;border-radius:10px;font:600 14px Inter,sans-serif;cursor:pointer;border:1px solid var(--pl)}
-.b-ok{background:var(--acc);color:#fff;border-color:transparent!important}
+.b-ok{background:#3a6ff0;color:#fff;border-color:transparent!important}
 .b-no{background:transparent;color:var(--pi)}
 .b-no:disabled{opacity:.45;cursor:not-allowed}
 .rv-log{font-size:13px;color:var(--pm);min-height:20px}
@@ -253,16 +256,16 @@ details.assume summary{cursor:pointer;font-weight:600;font-size:14px;min-height:
 .cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .cmp>div{padding:clamp(20px,3vw,36px)}
 .cmp .old{background:var(--soft);color:var(--mute)}
-.cmp .new{background:var(--ink);color:var(--bg)}
+.cmp .new{background:linear-gradient(165deg,light-dark(#3a6ff0,#163070),light-dark(#7aa3f6,#2a4a92));color:#fff}
 .cmp ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:0}
 .cmp li{padding:14px 0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);display:flex;gap:12px;font-size:16px}
 .cmp .old li::before{content:"–";opacity:.6}
-.cmp .new li::before{content:"✓";color:var(--acc);font-weight:700}
+.cmp .new li::before{content:"✓";color:#fff;font-weight:700}
 .cmp h3{font-size:22px}
 @media(max-width:700px){.cmp{grid-template-columns:minmax(0,1fr)}}
 /* pricing */
 .price{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:stretch}
-.pcard{border:1px solid var(--ink);border-radius:18px;padding:clamp(22px,3vw,36px);display:grid;gap:18px;align-content:start;background:var(--bg)}
+.pcard{border:1px solid var(--line);box-shadow:0 30px 60px -36px rgba(58,111,240,.45);border-radius:18px;padding:clamp(22px,3vw,36px);display:grid;gap:18px;align-content:start;background:var(--bg)}
 .amt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .amt b{font:600 clamp(52px,7vw,72px)/1 "Space Grotesk",sans-serif;letter-spacing:-.03em}
 .amt s{color:var(--mute);font-size:18px}
@@ -282,15 +285,15 @@ details.assume summary{cursor:pointer;font-weight:600;font-size:14px;min-height:
 @media(max-width:900px){.price{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.inc{grid-template-columns:minmax(0,1fr)}}
 /* waitlist */
-.wl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;background:var(--ink);color:var(--bg);border-radius:20px;padding:clamp(24px,4vw,56px)}
-.wl .lede{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.wl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;background:linear-gradient(165deg,light-dark(#3a6ff0,#0e1d47),light-dark(#8eb2f8,#2a4a92));color:#fff;border-radius:20px;padding:clamp(24px,4vw,56px)}
+.wl .lede{color:rgba(255,255,255,.88)}
 .wl form{display:grid;gap:10px}
-.wl input,.wl select{background:color-mix(in srgb,var(--ink) 88%,var(--bg));color:var(--bg);border-color:color-mix(in srgb,var(--bg) 25%,var(--ink))}
-.wl .btn.pri{background:var(--bg);color:var(--ink)}
+.wl input,.wl select{background:rgba(255,255,255,.95);color:#0b0b10;border-color:transparent}
+.wl .btn.pri{background:#000;color:#fff}
 .role{display:flex;gap:8px;flex-wrap:wrap}
-.role label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--bg) 25%,var(--ink));cursor:pointer;font-size:15px}
+.role label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);cursor:pointer;font-size:15px}
 .role input{accent-color:var(--acc);width:18px;height:18px}
-.wl small{font-size:13px;color:color-mix(in srgb,var(--bg) 60%,var(--ink))}
+.wl small{font-size:13px;color:rgba(255,255,255,.8)}
 @media(max-width:820px){.wl{grid-template-columns:minmax(0,1fr)}}
 /* faq */
 .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,64px)}
@@ -318,7 +321,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
 <nav aria-label="Main" id="nav">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Tryout home">
-      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="currentColor"/><path d="M7 9h12M13 9v10" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round"/><circle cx="19" cy="18" r="2.4" fill="#00a862"/></svg>
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="currentColor"/><path d="M7 9h12M13 9v10" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round"/><circle cx="19" cy="18" r="2.4" fill="#6f9cf3"/></svg>
       Tryout
     </a>
     <div class="links">
@@ -479,7 +482,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
   <div class="wrap">
     <div class="sh"><h2 id="dh">Know what works after the first €500.</h2><p class="lede">Every campaign rolls up into one view: spend, verified views, effective CPM, the creators and formats that earn their keep. Try reviewing the queue on the right.</p></div>
     <div class="dash">
-      <div class="con">
+      <div class="con light">
         <div class="con-bar"><span>Founder overview · last 30 days</span><span class="ill">Illustrative data</span></div>
         <div class="main">
           <div class="dkpis" id="dKpis"></div>
@@ -490,7 +493,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
           <div class="kpi" style="padding:14px"><small style="margin-bottom:10px">Winning formats · views per approved video</small><div class="fmt" id="dFmt"></div></div>
         </div>
       </div>
-      <div class="con">
+      <div class="con light">
         <div class="con-bar"><span>Review queue</span><span class="ill" id="qCount">3 waiting</span></div>
         <div class="review" id="review"></div>
       </div>
@@ -512,7 +515,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
         <div><b>Long-term brands</b><p>Founders can invite proven creators straight into their next campaign.</p></div>
       </div>
     </div>
-    <div class="con" aria-label="Example creator payout">
+    <div class="con light" aria-label="Example creator payout">
       <div class="con-bar"><span>Creator · @maya.moves</span><span class="ill">Illustrative</span></div>
       <div class="main">
         <div class="kpi"><small>Followers</small><b>2,140</b></div>
@@ -567,7 +570,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
   <div class="wrap wl">
     <div><h2 id="wlh">Not ready to buy? Get the launch email.</h2><p class="lede" style="margin-top:14px">One email when campaigns open. No newsletter.</p></div>
     <form id="wlForm" novalidate>
-      <label class="tag" for="wlEmail" style="color:inherit">Work email</label>
+      <label class="tag" for="wlEmail" style="color:#fff">Work email</label>
       <input type="email" id="wlEmail" required placeholder="you@company.com" autocomplete="email">
       <div class="role" role="radiogroup" aria-label="I am a">
         <label><input type="radio" name="role" value="founder" checked> Founder or marketer</label>
