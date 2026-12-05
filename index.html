@@ -2067,8 +2067,8 @@ function calc(s){
 }
 function ec(x){x=Math.round(x*100)/100;return eur(x,x%1?2:0)}
 function calcHTML(st,m){
-  return 'With a <b>'+eur(st.budget)+'</b> budget, <b>'+eur(st.base)+'</b> base pay per approved video and '+(st.btype==='ladder'?'your <b>views milestones</b>':'<b>'+eur(st.cpm,2)+'</b> per 1,000 verified views')+
-    ', at <b>'+num(st.avgv)+' views</b> per video, you get about <b>'+num(m.videos)+' approved videos</b> and <b>'+num(m.views)+' views</b> on average. '+
+  return 'With a <b>'+eur(st.budget)+'</b> budget, <b>'+eur(st.base)+'</b> base pay per approved video, '+(st.btype==='ladder'?'your <b>views milestones</b>':'<b>'+eur(st.cpm,2)+'</b> per 1,000 verified views')+
+    ' and an average video with around <b>'+num(st.avgv)+' views</b>, you usually get around <b>'+num(m.videos)+' approved videos</b> and <b>'+num(m.views)+' views</b> in total. '+
     'One video then costs about '+ec(m.per)+' ('+ec(st.base)+' base + '+ec(m.bonus)+' bonus). No video earns more than <b>'+eur(maxBonus(st))+'</b> bonus, and you never pay more than your budget. With every approved video, its bonus '+(st.btype==='ladder'?'for the first milestone':'for 5,000 views')+' (<b>'+ec(resv(st))+'</b>) is set aside, so every approved video has its bonus covered. If a video earns more, the rest comes from the free budget; what a video does not use goes back into the budget. The campaign runs <b>'+st.len+(st.len===1?' month':' months')+'</b>: '+(st.bmode==='weekly'?'views keep counting until then, and bonuses are paid as long as budget is left.':'creators can submit until then, and each video\'s views are counted once, 7 days after posting.');
 }
 function hooksFor(st){return ['I tried '+st.name+' for 7 days. Honest thoughts.'].concat(CATS[st.cat].hooks)}
