@@ -48,12 +48,41 @@ async function play(x) {
   const img = meta(h, 'og:image');
   return { n: n, g: g, gs: g, d: d, i: img ? img.replace(/=[swh]\d[\w-]*$/, '') + '=s256' : '', s: 'p' };
 }
+// Fallback when a website does not let us read it (bot protection, empty JS page): look the company up
+// by its official website on Wikidata and read the public Wikipedia summary. No protection is bypassed.
+async function json(u) {
+  const r = await get(u, MAX_HTML, 'application/json');
+  try { return r ? JSON.parse(r.body.toString('utf8')) : null; } catch (e) { return null; }
+}
+async function wiki(x) {
+  const d = x.hostname.replace(/^www\./, '');
+  const q = 'haswbstatement:"' + ['https://www.' + d + '/', 'https://' + d + '/', 'https://www.' + d, 'https://' + d].map(function (s) { return 'P856=' + s; }).join('|') + '"';
+  const s = await json('https://www.wikidata.org/w/api.php?action=query&list=search&format=json&srlimit=1&srsearch=' + encodeURIComponent(q));
+  const id = s && s.query && s.query.search && s.query.search[0] && s.query.search[0].title;
+  if (!/^Q\d+$/.test(id || '')) return null;
+  const e = await json('https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels|descriptions|sitelinks&languages=en&sitefilter=enwiki&ids=' + id);
+  const it = e && e.entities && e.entities[id];
+  if (!it) return null;
+  const label = (it.labels && it.labels.en && it.labels.en.value) || '';
+  const desc = (it.descriptions && it.descriptions.en && it.descriptions.en.value) || '';
+  let extract = '';
+  const t = it.sitelinks && it.sitelinks.enwiki && it.sitelinks.enwiki.title;
+  if (t) { const w = await json('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(t.replace(/ /g, '_'))); extract = (w && w.extract) || ''; }
+  if (!label && !desc) return null;
+  return { n: label, g: '', gs: '', d: [desc, extract].join(' . '), i: '', s: 'w' };
+}
 async function site(x) {
+  const own = await page(x);
+  const blocked = !own || own.d.length < 300 || /unsupported (client|browser)|enable javascript|just a moment|access denied|attention required|captcha|verify you are (a )?human|are you a robot/i.test(own.d.slice(0, 600));
+  if (!blocked) return own;
+  return (await wiki(x)) || own;
+}
+async function page(x) {
   const r = await get(x.origin + (x.pathname || '/'), MAX_HTML, 'text/html');
   if (!r || (r.type && r.type.indexOf('html') < 0)) return null;
   const h = r.body.toString('utf8');
   const title = txt((h.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1]);
-  const name = meta(h, 'og:site_name') || title.split(/\s[|–—:-]\s/)[0];
+  const name = meta(h, 'og:site_name') || title.split(/\s[|–—:-]\s/).map(function (s) { return s.trim(); }).filter(Boolean).sort(function (a, b) { return a.length - b.length; })[0] || '';
   const body = txt((h.match(/<body[\s\S]*$/i) || [h])[0]).slice(0, 3000);
   return { n: name, g: '', gs: '', d: [title, meta(h, 'description'), meta(h, 'og:description'), body].join(' . '), i: '', s: 'w' };
 }
