@@ -1,6 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+/* Currency: $ for visitors in US time zones, otherwise €. Unsure = €. Nothing is sent anywhere.
+   Real prices you can buy (section #s7) always stay in €, because checkout charges in €. */
+(function(){
+var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+var US=/^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Juneau|Sitka|Nome|Metlakatla|Yakutat|Adak|Menominee|Indiana\/.+|Kentucky\/.+|North_Dakota\/.+)|Pacific\/Honolulu|US\/.+)$/;
+var q=(location.search.match(/[?&]cur=(usd|eur)\b/)||[])[1];
+var usd=q?q==='usd':US.test(tz);
+window.__cx=function(s){return usd?String(s).replace(/\u20ac/g,'$'):s};
+if(!usd)return;
+function skip(n){var p=n.parentElement;return !p||/^(SCRIPT|STYLE)$/.test(p.tagName)||!!p.closest('#s7,[data-eur]')}
+function fix(n){if(n.nodeType===3){if(n.nodeValue.indexOf('\u20ac')>-1&&!skip(n))n.nodeValue=n.nodeValue.replace(/\u20ac/g,'$')}
+  else if(n.nodeType===1&&!/^(SCRIPT|STYLE)$/.test(n.tagName)){var w=document.createTreeWalker(n,4),t;while(t=w.nextNode())fix(t)}}
+new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')fix(m.target);else for(var j=0;j<m.addedNodes.length;j++)fix(m.addedNodes[j])}})
+  .observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tryem - Discover talent. Scale winners.</title>
@@ -1141,8 +1158,8 @@ footer .ft-big img{filter:none!important}
     <div class="s7-col">
       <div class="s7-head">
         <span class="s7-eye">Early access</span>
-        <h2 id="s7h">Start with the first 25 founders.</h2>
-        <p>Pay once now, use Starter for six months from launch day. Or just get told when it opens.</p>
+        <h2 id="s7h">Be one of the first 25.</h2>
+        <p>€99 now. €594 of Starter later.</p>
       </div>
 
       <div class="s7-offer" id="s7-offer">
@@ -2042,6 +2059,7 @@ function fmtOut(k,st){
 }
 function fill(el){var p=(el.value-el.min)/(el.max-el.min)*100;el.style.setProperty('--p',p+'%')}
 function copy(text){
+  if(window.__cx)text=__cx(text);
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){say('Summary copied.')},function(){fallbackCopy(text)})}else fallbackCopy(text);
 }
 function fallbackCopy(text){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();say(ok?'Summary copied.':'Copy not available in this browser.')}
