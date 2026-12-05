@@ -854,6 +854,41 @@ footer .ft-big img{filter:none!important}
 }
 @media(prefers-reduced-motion:reduce){#s7 .s7-bar i,#s7 .s7-btn,#s7 .s7-faq summary::after{transition:none}}
 </style><!--/NATIVE-s7-->
+<!--HW9--><style>
+/* How-it-works art = style 9 notifications (Kevin 5.12.) */
+.hw-art.n9{height:220px;padding:12px}
+.hw-art.a1{background:linear-gradient(160deg,#ffd9ea 0%,#dfe6ff 70%)}
+.hw-art.a2{background:linear-gradient(160deg,#e2dbff 0%,#d8fff0 100%)}
+.hw-art.a3{background:linear-gradient(160deg,#d8fff0 0%,#ffd9ea 100%)}
+.hw-art .n-lock,.hw-art .n-stack,.hw-art .n-toasts{width:min(100%,286px)}
+.hw-art .n-time{text-align:center;font:300 52px/1 "Space Grotesk",sans-serif;letter-spacing:-.03em;color:rgba(20,18,31,.82);margin-bottom:14px}
+.hw-art .n-note{display:flex;gap:9px;align-items:flex-start;background:rgba(255,255,255,.72);backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);border-radius:16px;padding:9px 11px;box-shadow:0 10px 24px -16px rgba(40,30,90,.45)}
+.hw-art .n-ic{flex:none;width:26px;height:26px;border-radius:7px;background:linear-gradient(140deg,#6d5dfc,#ff8fbf);display:grid;place-items:center}
+.hw-art .n-ic svg{width:16px;height:16px}
+.hw-art .n-tx{flex:1}
+.hw-art .n-hd{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.hw-art .n-hd b{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hw-art .n-hd span{font-size:10px;color:#6b6880;flex:none}
+.hw-art .n-note p{margin:1px 0 0;font-size:11px;line-height:1.35;color:#3d3952}
+.hw-art .n-stack{display:grid;gap:6px}
+.hw-art .n-stack .n-note{padding:7px 10px}
+.hw-art .n-stack .n-note:nth-child(2){opacity:.92}.hw-art .n-stack .n-note:nth-child(3){opacity:.8}
+.hw-art .n-more{text-align:center;font-size:11px;font-weight:600;color:#4a4660;margin-top:2px}
+.hw-art .n-toasts{position:relative;display:grid;gap:8px}
+.hw-art .n-toast{position:relative;display:flex;align-items:center;gap:9px;background:#14121f;color:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 14px 30px -14px rgba(20,18,31,.6);z-index:1}
+.hw-art .n-toast.back{position:absolute;left:12px;right:12px;top:-8px;height:30px;padding:0;background:#3a3550;opacity:.6;z-index:0}
+.hw-art .n-toast b{display:block;font-size:12.5px;font-weight:600}
+.hw-art .n-toast small{display:block;font-size:10.5px;color:#a19db8}
+.hw-art .n-toast>div{flex:1}
+.hw-art .n-ok{flex:none;width:26px;height:26px;border-radius:50%;background:#13a06f;display:grid;place-items:center}
+.hw-art .n-ok svg{width:14px;height:14px}
+.hw-art .n-toast.lt{background:rgba(255,255,255,.85);color:#14121f;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hw-art .n-toast.lt small{color:#6b6880}
+.hw-art .n-av{position:relative;flex:none;width:28px;height:28px;border-radius:50%;background:#ffd3e6;overflow:hidden}
+.hw-art .n-av::before{content:"";position:absolute;left:8px;top:6px;width:12px;height:14px;border-radius:50%;background:var(--sk);box-shadow:0 -3px 0 1px var(--hr)}
+.hw-art .n-av::after{content:"";position:absolute;left:4px;top:21px;width:20px;height:14px;border-radius:10px 10px 0 0;background:#ff8fbf}
+.hw-art .n-btn{flex:none;font-size:11px;font-weight:600;background:#14121f;color:#fff;border-radius:99px;padding:4px 10px}
+</style><!--/HW9-->
 </head>
 <body>
 <nav aria-label="Main" id="nav">
@@ -886,11 +921,11 @@ footer .ft-big img{filter:none!important}
     <div class="hw-head"><h2 id="hwh">How does it work?</h2><p>Three simple steps. No creator hunting.</p></div>
     <div class="hw-grid">
       <article class="hw-card"><svg class="hw-ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><h3>1. Set up a campaign</h3><p>Set your budget, what creators should promote, and how much they earn per approved video and per 1,000 views.</p>
-        <div class="hw-art a1" aria-hidden="true"><div class="ui"><small>Your campaign</small><b>€500 <span>budget</span></b><div class="ui-row"><span>€10 / video</span><span>€2 / 1k views</span></div><div class="ui-btn">Launch campaign</div></div></div></article>
+        <div class="hw-art a1 n9" aria-hidden="true"><div class="n-lock"><div class="n-time">9:41</div><div class="n-note "><span class="n-ic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 6.5h10M10 6.5V15" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span><div class="n-tx"><div class="n-hd"><b>Campaign live</b><span>now</span></div><p>€500 budget · €10 per approved video · €2 per 1k views</p></div></div></div></div></article>
       <article class="hw-card"><svg class="hw-ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/></svg><h3>2. Get videos</h3><p>Creators start submitting videos for your product. No searching, no interviews, no approving creators upfront. You only review the videos.</p>
-        <div class="hw-art a2" aria-hidden="true"><div class="tiles"><i class="tp"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9l7.5-4.5z" fill="#14121f"/></svg></i><i class="tl"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9l7.5-4.5z" fill="#14121f"/></svg></i><i class="tm"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9l7.5-4.5z" fill="#14121f"/></svg></i><i class="tl"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9l7.5-4.5z" fill="#14121f"/></svg></i><i class="tm"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9l7.5-4.5z" fill="#14121f"/></svg></i><i class="tp"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9l7.5-4.5z" fill="#14121f"/></svg></i></div></div></article>
+        <div class="hw-art a2 n9" aria-hidden="true"><div class="n-stack"><div class="n-note "><span class="n-ic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 6.5h10M10 6.5V15" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span><div class="n-tx"><div class="n-hd"><b>New video from @mila.moves</b><span>now</span></div><p>Tap to review · 0:24</p></div></div><div class="n-note "><span class="n-ic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 6.5h10M10 6.5V15" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span><div class="n-tx"><div class="n-hd"><b>New video from @jonas.cooks</b><span>2m</span></div><p>Tap to review · 0:31</p></div></div><div class="n-note "><span class="n-ic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 6.5h10M10 6.5V15" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span><div class="n-tx"><div class="n-hd"><b>New video from @ana.fit</b><span>5m</span></div><p>Tap to review · 0:18</p></div></div><div class="n-more">+27 more · 30 videos</div></div></div></article>
       <article class="hw-card"><svg class="hw-ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><h3>3. Scale the winners</h3><p>Approve the videos you like. Creators earn a base fee plus bonuses for verified views, so you quickly see who performs and work with them again.</p>
-        <div class="hw-art a3" aria-hidden="true"><div class="chart"><div class="bars"><i style="height:22%"></i><i style="height:30%"></i><i style="height:26%"></i><i style="height:44%"></i><i style="height:58%" class=hi></i><i style="height:74%" class=hi></i><i style="height:92%" class=hi></i></div><svg class="arrow" viewBox="0 0 120 60" preserveAspectRatio="none"><path d="M4 54 C40 48 70 34 112 6" fill="none" stroke="#14121f" stroke-width="2.4" stroke-linecap="round"/><path d="M100 5 L113 5 L111 18" fill="none" stroke="#14121f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></article>
+        <div class="hw-art a3 n9" aria-hidden="true"><div class="n-toasts"><div class="n-toast back"></div><div class="n-toast"><span class="n-ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.6-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Winner: 148k views</b><small>@mila.moves · approved video</small></div></div><div class="n-toast lt"><span class="n-av" style="--sk:#f2c9a8;--hr:#3a2418"></span><div><b>Work with @mila.moves again?</b><small>Invite to your next campaign</small></div><span class="n-btn">Invite</span></div></div></div></article>
     </div>
   </div>
 </section>
