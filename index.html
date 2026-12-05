@@ -632,7 +632,7 @@ footer{border-top:none;padding:0;overflow:hidden}
         <h3>Pre-launch terms, plainly</h3>
         <dl>
           <div><dt>This is a pre-launch purchase</dt><dd>The product is not live yet. You are reserving founding access at a fixed price.</dd></div>
-          <div><dt>Refundable before launch</dt><dd>Ask for a refund any time before launch and you get the full €99 back.</dd></div>
+          <div><dt>Refundable before launch</dt><dd>Ask for a refund any time before launch and you get the full €99 back. If we have not launched by January 31, 2027, you get the full €99 back automatically.</dd></div>
           <div><dt>Planned launch</dt><dd id="launchTxt"></dd></div>
           <div><dt>When your six months start</dt><dd>On launch day, not on the day you pay.</dd></div>
           <div><dt>After six months</dt><dd>Renewal terms will be confirmed by email before launch. Nothing renews without your explicit opt-in.</dd></div>
@@ -672,7 +672,7 @@ footer{border-top:none;padding:0;overflow:hidden}
       <details><summary>Can I reject a video?</summary><p><span class="st pl">Planned</span>Yes. Videos that don't meet the public brief can be rejected with a stated reason, such as the app not shown clearly or a missing CTA. Rejected videos are not paid and may not be used by you.</p></details>
       <details><summary>Can I continue working with successful creators?</summary><p><span class="st pl">Planned</span>Yes. Invite top performers directly into future campaigns or give them a higher base rate.</p></details>
       <details><summary>When does my early access begin?</summary><p><span class="st now">Available now</span>Reserving a founding spot. <span class="st pl">Planned</span>Your six months start on launch day. We'll email founding members before launch with the exact date.</p></details>
-      <details><summary>What happens if the platform does not launch?</summary><p>You get a full refund of the €99. The purchase is refundable at any time before launch, and if we decide not to launch, we refund every founding member without them having to ask.</p></details>
+      <details><summary>What happens if the platform does not launch?</summary><p>You get a full refund of the €99. The purchase is refundable at any time before launch, and if TRYEM has not launched by January 31, 2027, we refund every founding member without them having to ask.</p></details>
     </div>
   </div>
 </section>
@@ -716,11 +716,13 @@ window.openCookies=()=>box.classList.add('on');
 {
 /* ===== Settings: fill these before going live ===== */
 const CONFIG={
-  waitlistEndpoint:'',      // POST {email, role, utm} as JSON; must return 2xx only when actually saved
-  checkoutUrl:'',           // Stripe Payment Link or Checkout Session URL (server-created)
-  spotsEndpoint:'',         // GET returns {sold:number}; enforces the 25-member limit in the UI
+  api:'https://bnnpgkmdopsftqhvndbb.supabase.co/functions/v1/tryem', // Supabase Edge Function "tryem"
+  waitlistEndpoint:'https://bnnpgkmdopsftqhvndbb.supabase.co/functions/v1/tryem/waitlist', // POST {email, role, utm} -> {status:'joined'|'already'}
+  checkoutUrl:'',           // LIVE Stripe Payment Link: stays empty until Kevin approves live payments
+  testCheckoutUrl:'https://buy.stripe.com/test_eVq9ATbMxglj7isfUP2wU00', // Stripe sandbox, used on localhost or with ?stripe=test
+  spotsEndpoint:'',         // GET returns {sold:number}; the Payment Link itself stops after 25 payments
   foundingLimit:25,
-  launchText:'Target launch window is spring 2027. This is a target, not a promise; founding members get the confirmed date by email.'
+  launchText:'Planned for mid to late December 2026. Founding members get the confirmed date by email.'
 };
 
 const $=s=>document.querySelector(s);
@@ -930,11 +932,14 @@ function showNote(el,cls,t){el.className='note show '+cls;el.textContent=t}
 $('#buy').addEventListener('click',()=>{
   track('purchase_click');
   if(soldOut)return;
-  if(!CONFIG.checkoutUrl){showNote($('#buyNote'),'info','Checkout is not connected in this preview, so nothing can be charged here. Leave your email below and you will be told the moment founding spots open.');return}
-  const u=new URL(CONFIG.checkoutUrl);
+  const testMode=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||qs.get('stripe')==='test';
+  const link=testMode?CONFIG.testCheckoutUrl:CONFIG.checkoutUrl;
+  if(!link){showNote($('#buyNote'),'info','Checkout is not connected in this preview, so nothing can be charged here. Leave your email below and you will be told the moment founding spots open.');return}
+  const u=new URL(link);
   const ref=[utm.utm_source,utm.utm_medium,utm.utm_campaign].filter(Boolean).join('_').replace(/[^\w-]/g,'').slice(0,190);
   if(ref)u.searchParams.set('client_reference_id',ref);
   track('checkout_start',{ref});
+  try{navigator.sendBeacon(CONFIG.api+'/event',new Blob([JSON.stringify({name:'checkout_started',ref,test:testMode})],{type:'text/plain'}))}catch(e){}
   location.href=u.toString();
 });
 
@@ -948,6 +953,8 @@ $('#wlForm').addEventListener('submit',async e=>{
   try{
     const r=await fetch(CONFIG.waitlistEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,role,utm})});
     if(!r.ok)throw new Error(r.status);
+    const d=await r.json().catch(()=>({}));
+    if(d.status==='already'){showNote(note,'ok','You are already on the list. We will email you once, at launch.');e.target.reset();return}
     showNote(note,'ok','You are on the list. We will email you once, at launch.');track('waitlist_signup',{role});e.target.reset();
   }catch(err){showNote(note,'err','That did not save. Please try again in a moment.')}
   finally{btn.disabled=false;btn.textContent='Notify Me at Launch'}

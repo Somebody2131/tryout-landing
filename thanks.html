@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment confirmed · Tryem.app</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+/* Same tokens as index.html: sky gradient hero, white card, black primary button */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#09090b);--ink:light-dark(#0b0b10,#f2f2f4);--mute:light-dark(#5a5a66,#a1a1ad);--line:light-dark(#e6e6ea,#24242b);--soft:light-dark(#f5f8fe,#0f1119);--acc:light-dark(#3a6ff0,#6b95ff);--accs:light-dark(#eef3ff,#121c38);--ok:light-dark(#0a7a4a,#3fdc98);--red:light-dark(#d93d42,#f0686c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:"Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.03em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,52px);font-weight:600}
+p{margin:0}
+.sky{position:relative;overflow:hidden;min-height:100svh;padding:0 max(5vw,16px) 64px;background:linear-gradient(180deg,light-dark(#3a6ff0,#0e1d47) 0%,light-dark(#5b8bf4,#1a3577) 38%,light-dark(#a9c5fa,#2a4a92) 66%,var(--bg) 100%)}
+.sky::before{content:"";position:absolute;inset:-20%;background:radial-gradient(40% 35% at 20% 30%,rgba(255,170,220,.35),transparent 70%),radial-gradient(35% 30% at 80% 20%,rgba(150,255,220,.28),transparent 70%);animation:aur 18s ease-in-out infinite alternate;pointer-events:none}
+@keyframes aur{to{transform:translate3d(4%,3%,0) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.sky::before{animation:none}}
+.sky>*{position:relative;z-index:1}
+nav{height:76px;display:flex;align-items:center;max-width:1240px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none}
+.logo img{display:block}
+.logoimg{filter:brightness(0) invert(1)}
+.card{max-width:640px;margin:clamp(24px,6vw,72px) auto 0;background:var(--bg);border-radius:24px;padding:clamp(24px,4vw,40px);box-shadow:0 30px 60px -30px rgba(20,30,80,.45),0 0 0 1px var(--line)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);margin-bottom:18px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.pill.ok{background:color-mix(in srgb,var(--ok) 12%,var(--bg));border-color:color-mix(in srgb,var(--ok) 30%,var(--bg))}
+.pill.ok .dot{background:var(--ok)}
+.pill.wait .dot{background:var(--acc);animation:p 1.2s ease-in-out infinite}
+.pill.err .dot{background:var(--red)}
+@keyframes p{50%{opacity:.3}}
+.lede{color:var(--mute);font-size:17px;margin-top:12px}
+dl{margin:26px 0 0;display:grid;gap:0;border-top:1px solid var(--line)}
+dl div{display:grid;grid-template-columns:170px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+dt{font-weight:600}
+dd{margin:0;color:var(--mute)}
+@media(max-width:560px){dl div{grid-template-columns:1fr;gap:2px}}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:12px;font:500 15px/1 Inter,sans-serif;text-decoration:none;border:1px solid transparent}
+.btn.pri{background:light-dark(#000,#fff);color:light-dark(#fff,#000)}
+.btn.sec{color:var(--ink);border-color:var(--line)}
+small{display:block;margin-top:18px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<div class="sky">
+  <nav><a class="logo" href="/" aria-label="Tryem.app home"><img src="/favicon.png" width="30" height="30" alt=""><img class="logoimg" src="/logo-tryem.png" alt="Tryem" width="90" height="27"></a></nav>
+  <main class="card" aria-live="polite">
+    <div class="pill wait" id="pill"><i class="dot" aria-hidden="true"></i><span id="pillTxt">Confirming your payment…</span></div>
+    <h1 id="h">Thanks. We're confirming your payment.</h1>
+    <p class="lede" id="lede">This takes a few seconds. You can keep this page open.</p>
+    <dl>
+      <div><dt>Plan</dt><dd>TRYEM Founding Member, €99 once</dd></div>
+      <div><dt>Access</dt><dd>6 months of platform access, starting on launch day</dd></div>
+      <div><dt>Planned launch</dt><dd id="launch">Mid to late December 2026. We email you the exact date.</dd></div>
+      <div><dt>Renewal</dt><dd>None. Nothing renews automatically.</dd></div>
+      <div><dt>Campaign budgets</dt><dd>Separate. You fund each creator campaign you run.</dd></div>
+      <div><dt>Refunds</dt><dd>Full refund any time before launch. If TRYEM has not launched by January 31, 2027, you get the full €99 back.</dd></div>
+    </dl>
+    <div class="ctas"><a class="btn pri" href="/">Back to Tryem.app</a></div>
+    <small id="foot">Your receipt comes by email from Stripe. To ask for a refund, reply to that receipt.</small>
+  </main>
+</div>
+<script>
+{
+/* Fonts only with consent, same rule as the landing page */
+try{if(localStorage.getItem('tryem_consent')==='all'){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap';document.head.appendChild(l)}}catch(e){}
+const API='https://bnnpgkmdopsftqhvndbb.supabase.co/functions/v1/tryem';
+const $=s=>document.querySelector(s);
+const sid=new URLSearchParams(location.search).get('session_id')||'';
+function set(state,pill,h,lede){const p=$('#pill');p.className='pill '+state;$('#pillTxt').textContent=pill;$('#h').textContent=h;$('#lede').textContent=lede}
+if(!/^cs_(test|live)_/.test(sid)){
+  set('err','No payment found','No payment to confirm here.','This page opens after checkout. If you paid, your Stripe receipt email is your confirmation.');
+}else{
+  let tries=0;
+  const check=()=>fetch(API+'/order?session_id='+encodeURIComponent(sid)).then(r=>r.json()).then(d=>{
+    if(d.status==='paid'){set('ok','Payment confirmed',"You're a founding member.","Your spot is reserved. We'll email you before launch with the exact date and your login.");return}
+    if(d.status==='refunded'){set('err','Refunded','This payment was refunded.','The €99 is on its way back to your card. Stripe sends a separate email.');return}
+    if(++tries<15){setTimeout(check,2000);return}
+    set('wait','Still syncing','Payment received, confirmation still syncing.','Stripe has your payment; our confirmation is a little slow. Your Stripe receipt email is your proof of purchase. Refresh in a minute.');
+  }).catch(()=>{if(++tries<15)setTimeout(check,2000)});
+  check();
+}
+}
+</script>
+</body>
+</html>
