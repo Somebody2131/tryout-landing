@@ -781,7 +781,8 @@ footer .ft-big img{filter:none!important}
 #s6 .notch i{width:90px;height:20px;border-radius:12px;background:#14121f;margin-top:8px}
 #s6 .scr-top{padding:12px 16px 8px;display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
 #s6 .scr{padding:4px 16px 16px;display:grid;gap:10px;align-content:start;flex:1}
-#s6 .scr .head{display:flex;gap:10px;align-items:center}
+#s6 .scr .head{display:flex;gap:10px;align-items:flex-start}
+#s6 .scr .head h4{margin:0 0 3px}
 #s6 .scr .icon{width:42px;height:42px;font-size:18px;border-radius:12px}
 #s6 .icon{position:relative;overflow:hidden}
 #s6 .icon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
@@ -1017,7 +1018,7 @@ footer .ft-big img{filter:none!important}
         <div class="hw-art a1 n9" aria-hidden="true"><div class="n-lock"><div class="n-time">9:41</div><div class="n-note "><span class="n-ic im"><img src="/apple-touch-icon.png" alt="" width="26" height="26"></span><div class="n-tx"><div class="n-hd"><b>Campaign live</b><span>7d</span></div><p>€500 budget · €10 per approved video<br>€2 per 1k views</p></div></div><div class="n-note n-2"><span class="n-ic im"><img src="/apple-touch-icon.png" alt="" width="26" height="26"></span><div class="n-tx"><div class="n-hd"><b>Campaign finished</b><span>now</span></div><p>30 videos approved · 100k views</p></div></div></div></div></article>
       <article class="hw-card"><svg class="hw-ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/></svg><h3>2. Get videos</h3><p>Creators start submitting videos for your product. No searching, no interviews, no approving creators upfront. You only review the videos.</p>
         <div class="hw-art a2 n9" aria-hidden="true"><div class="n-stack"><div class="n-note "><span class="n-ic im"><img src="/apple-touch-icon.png" alt="" width="26" height="26"></span><div class="n-tx"><div class="n-hd"><b>New video from @mila.moves</b><span>now</span></div><p>Tap to review · 0:24</p></div></div><div class="n-note "><span class="n-ic im"><img src="/apple-touch-icon.png" alt="" width="26" height="26"></span><div class="n-tx"><div class="n-hd"><b>New video from @jonas.cooks</b><span>2m</span></div><p>Tap to review · 0:31</p></div></div><div class="n-note "><span class="n-ic im"><img src="/apple-touch-icon.png" alt="" width="26" height="26"></span><div class="n-tx"><div class="n-hd"><b>New video from @ana.fit</b><span>5m</span></div><p>Tap to review · 0:18</p></div></div><div class="n-more">+27 more · 30 videos</div></div></div></article>
-      <article class="hw-card"><svg class="hw-ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><h3>3. Scale the winners</h3><p>Approve the videos you like. Creators earn a base fee plus bonuses for verified views, so you quickly see who performs and work with them again.</p>
+      <article class="hw-card"><svg class="hw-ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><h3>3. Scale the winners</h3><p>Approve the videos that meet your criteria. Creators earn a base fee plus bonuses for verified views, so you quickly see who performs and work with them again.</p>
         <div class="hw-art a3 n9" aria-hidden="true"><div class="n-stack s3"><div class="n-note "><span class="n-ic im"><img src="/ex-stripe.png" alt="" width="26" height="26"></span><div class="n-tx"><div class="n-hd"><b>New subscriber</b><span>now</span></div><p>Stripe · €59.99 yearly</p></div></div><div class="n-note "><span class="n-ic im"><img src="/ex-revenuecat.png" alt="" width="26" height="26"></span><div class="n-tx"><div class="n-hd"><b>New trial started</b><span>2m</span></div><p>RevenueCat · 7-day free trial</p></div></div><div class="n-note "><span class="n-ic im"><img src="/apple-touch-icon.png" alt="" width="26" height="26"></span><div class="n-tx"><div class="n-hd"><b>Creator paid</b><span>5m</span></div><p>€12 to @mila.moves</p></div></div></div></div></article>
     </div>
   </div>
@@ -1116,17 +1117,16 @@ footer .ft-big img{filter:none!important}
       <section class="rsec"><span class="n">06</span><div><h4>Budget plan</h4>
         <div class="two"><div data-ctl="budget"></div><div data-ctl="base"></div></div><div class="bmode"><div class="bm-l">Bonus type <span>required in every campaign</span></div><div class="bm-o" role="group" aria-label="Bonus type"><button type="button" data-bt="cpm" aria-pressed="true"><b>CPM</b><small>Pay per 1,000 verified views</small></button><button type="button" data-bt="ladder" aria-pressed="false"><b>Milestones</b><small>Fixed payout per views milestone</small></button></div></div><div data-bp="cpm"><div data-ctl="cpm"></div></div><div data-bp="ladder" hidden><div class="lad" data-ladrows></div><form class="ladadd" data-ladadd autocomplete="off" novalidate><input class="inl" type="text" inputmode="numeric" data-ladv placeholder="Views" aria-label="Views for the new milestone"><input class="inl" type="text" inputmode="decimal" data-ladp placeholder="Payout" aria-label="Payout for the new milestone"><button class="btn sec" type="submit">Add</button></form></div><div class="bmode"><div class="bm-l">Bonus payout</div><div class="bm-o" role="group" aria-label="Bonus payout rule"><button type="button" data-bm="once" aria-pressed="true"><b>One-time</b><small>Views counted once, 7 days after posting</small></button><button type="button" data-bm="weekly" aria-pressed="false"><b>Ongoing</b><small>Views counted every week, paid as the video grows</small></button></div></div></div></section>
       <section class="rsec"><span class="n">07</span><div><h4>Calculation</h4><div data-adv></div></div></section>
-      <section class="rsec"><span class="n">08</span><div><h4>Next step</h4><p>Run this brief when Tryem launches. Creators submit, you approve the videos you like.</p><div class="r4-actions"><a class="btn pri" href="#s7">Run this campaign at launch</a><button class="btn sec" type="button" data-copy>Copy summary</button></div></div></section>
+      <section class="rsec"><span class="n">08</span><div><h4>Next step</h4><p>Run this brief when Tryem launches. Creators submit, you approve the videos that meet your criteria.</p><div class="r4-actions"><a class="btn pri" href="#s7">Save and get early access</a></div></div></section>
     </article>
     <aside class="ma-side glass">
       <span class="lab">Live preview</span>
-      <div class="keys"><div><small>Avg. videos</small><b data-o="videos"></b></div><div><small>Avg. views</small><b data-o="views"></b></div><div><small>Budget</small><b data-o="budget"></b></div></div>
       <div class="s6dev"><div class="screen">
         <div class="notch"><i></i></div>
         <div class="scr-top"><span>Open briefs</span><span>Creator view</span></div>
         <div class="scr" data-phone></div>
       </div></div>
-      <a class="btn pri full" href="#s7">Run this campaign at launch</a>
+      <a class="btn pri full" href="#s7">Save and get early access</a>
     </aside>
   </div>
 </div></section><!--/NATIVE-s6-->
