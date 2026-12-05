@@ -800,6 +800,14 @@ footer .ft-big img{filter:none!important}
 #s6 .scr ul{margin:0;padding-left:16px;font-size:12.5px;display:grid;gap:3px}
 #s6 .scr .chip{font-size:11.5px;padding:3px 8px}
 #s6 .scr .btn{min-height:40px;font-size:14px;border-radius:12px}
+#s6 .crow{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+#s6 .scr .crow .icon{width:32px;height:32px;font-size:14px;border-radius:9px}
+#s6 .crow>div:nth-child(2){flex:1;min-width:0;display:grid;gap:1px}
+#s6 .crow b{font:700 14px/1.2 "Space Grotesk",sans-serif}
+#s6 .crow.cl{opacity:.55}
+#s6 .scr .chip.op{background:#e7f7ef;border-color:#bfe8d4;color:#0d7a54;font-weight:600}
+#s6 .copen{border:1px solid var(--line);border-radius:14px;padding:12px 10px;display:grid;gap:10px}
+#s6 .copen .head>div:nth-child(2){flex:1;min-width:0}
 /* report */
 #s6 .paper{background:#fff;border-radius:22px;box-shadow:0 30px 70px -40px rgba(60,40,120,.55);padding:clamp(22px,4vw,52px);position:relative}
 #s6 .r4-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:22px}
@@ -1122,16 +1130,16 @@ footer .ft-big img{filter:none!important}
       <section class="rsec"><span class="n">06</span><div><h4>Budget plan</h4>
         <div class="two"><div data-ctl="budget"></div><div data-ctl="base"></div></div><div class="bmode"><div class="bm-l">Bonus type <span>required in every campaign</span></div><div class="bm-o" role="group" aria-label="Bonus type"><button type="button" data-bt="cpm" aria-pressed="true"><b>CPM</b><small>Pay per 1,000 verified views</small></button><button type="button" data-bt="ladder" aria-pressed="false"><b>Milestones</b><small>Fixed payout per views milestone</small></button></div></div><div data-bp="cpm"><div data-ctl="cpm"></div></div><div data-bp="ladder" hidden><div class="lad" data-ladrows></div><form class="ladadd" data-ladadd autocomplete="off" novalidate><input class="inl" type="text" inputmode="numeric" data-ladv placeholder="Views" aria-label="Views for the new milestone"><input class="inl" type="text" inputmode="decimal" data-ladp placeholder="Payout" aria-label="Payout for the new milestone"><button class="btn sec" type="submit">Add</button></form></div><div class="bmode"><div class="bm-l">Bonus payout</div><div class="bm-o" role="group" aria-label="Bonus payout rule"><button type="button" data-bm="once" aria-pressed="true"><b>One-time</b><small>Views counted once, 7 days after posting</small></button><button type="button" data-bm="weekly" aria-pressed="false"><b>Ongoing</b><small>Views counted every week, paid as the video grows</small></button></div></div></div></section>
       <section class="rsec"><span class="n">07</span><div><h4>Calculation</h4><div data-adv></div></div></section>
-      <section class="rsec"><span class="n">08</span><div><h4>Next step</h4><p>Run this brief when Tryem launches. Creators submit, you approve the videos that meet your criteria.</p><div class="r4-actions"><a class="btn pri" href="#s7">Save and get early access</a></div></div></section>
+      <section class="rsec"><span class="n">08</span><div><h4>Next step</h4><p>Run this brief when Tryem launches. Creators submit, you approve the videos that meet your criteria.</p><div class="r4-actions"><a class="btn pri" href="#s7">Save &amp; get early access</a></div></div></section>
     </article>
     <aside class="ma-side glass">
-      <span class="lab">Live preview</span>
+      <span class="lab">Creator view</span>
       <div class="s6dev"><div class="screen">
         <div class="notch"><i></i></div>
-        <div class="scr-top"><span>Open briefs</span><span>Creator view</span></div>
+        <div class="scr-top"><span>Available campaigns</span></div>
         <div class="scr" data-phone></div>
       </div></div>
-      <a class="btn pri full" href="#s7">Save and get early access</a>
+      <a class="btn pri full" href="#s7">Save &amp; get early access</a>
     </aside>
   </div>
 </div></section><!--/NATIVE-s6-->
@@ -2074,12 +2082,14 @@ function copy(text){
 function fallbackCopy(text){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();say(ok?'Summary copied.':'Copy not available in this browser.')}
 function phoneHTML(st,m,o){
   var f=CATS[st.cat].formats;
-  return '<div class="head"><div class="icon" style="background:'+CATS[st.cat].color+'">'+esc(o.initial)+logoImg(st)+'</div><div><h4>'+esc(o.campaign)+'</h4><small>'+esc(o.catLabel)+'</small></div></div>'+
+  return '<div class="crow cl"><div class="icon" style="background:#58cc02">D</div><div><b>Duolingo</b><small>€50,000 budget</small></div><span class="chip">Closed</span></div>'+
+    '<div class="crow"><div class="icon" style="background:#ff5a7a">L</div><div><b>Lovable</b><small>€120,000 of €180,000 budget</small></div><span class="chip op">Open</span></div>'+
+    '<div class="copen"><div class="head"><div class="icon" style="background:'+CATS[st.cat].color+'">'+esc(o.initial)+logoImg(st)+'</div><div><h4>'+esc(o.campaign)+'</h4><small>'+esc(o.catLabel)+'</small></div><span class="chip op">Open</span></div>'+
     '<div class="pay"><b>'+o.base+' + '+(st.btype==='ladder'?'milestones':o.cpm)+'</b><span>per approved video + '+(st.btype==='ladder'?'fixed payout per views milestone':'per 1,000 verified views')+'</span></div>'+
     '<div><small>Formats</small><div class="chips" style="margin-top:4px">'+st.fsel.map(function(i){return '<span class="chip">'+esc(f[i])+'</span>'}).join('')+'</div></div>'+
     '<div><small>Requirements</small><ul style="margin-top:4px">'+(st.rsel.length?st.rsel.map(function(i){return '<li>'+esc(REQS[i])+'</li>'}).join(''):'<li>No extra requirements</li>')+'</ul></div>'+
     '<div><small>Hook idea</small><ul style="margin-top:4px"><li>'+esc(hooksFor(st)[0])+'</li></ul></div>'+
-    '<button class="btn pri full" type="button" data-demo>Submit a video</button><small style="text-align:center">No application. No follower minimum.</small>';
+    '<button class="btn pri full" type="button" data-demo>Submit a video</button><small style="text-align:center">No application. No follower minimum.</small></div>';
 }
 
 /* state */
