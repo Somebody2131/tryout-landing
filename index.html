@@ -513,7 +513,7 @@ footer .ft-big img{filter:none!important}
 #s3 .v5bar{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);padding:2px 4px 10px;gap:8px;flex-wrap:wrap}
 #s3 .v5bar b{color:var(--ink)}
 #s3 .v5tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#s3 .v5t{position:relative;border-radius:12px;aspect-ratio:3/4;overflow:hidden;background:#e2dbff;display:flex;flex-direction:column;justify-content:space-between;padding:8px;transition:opacity .25s,box-shadow .25s}
+#s3 .v5t{position:relative;border-radius:12px;aspect-ratio:9/16;overflow:hidden;background:#e2dbff;display:flex;flex-direction:column;justify-content:space-between;padding:8px;transition:opacity .25s,box-shadow .25s}
 #s3 .v5t video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 #s3 .v5t::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(to bottom,rgba(0,0,0,.28),transparent 30%,transparent 62%,rgba(0,0,0,.35));pointer-events:none}
 #s3 .v5t>span{position:relative;z-index:1}
@@ -1756,10 +1756,10 @@ function onView(el,fn){if(!el)return;if(!('IntersectionObserver' in window)){fn(
 var fun=$$('.v5fun div');fun.forEach(function(d){d.style.width='100%'});
 onView($('.v5fun'),function(){fun.forEach(function(d,i){setTimeout(function(){d.style.width=d.getAttribute('data-w')+'%'},reduce?0:i*120)})});
 var BASE=10,wrap=$('.v5tiles'),ca=$('.v5a'),cp=$('.v5p');
-var HD=['Hook test','Product demo','Unboxing','Day in my life','Quick tip','Reaction'];
+var HD=['@_jamielwolf','@charlotte.ugc','@juliet.stevenson_'];
 function count(){var n=$$('.v5t.ok').length;if(ca)ca.textContent=n;if(cp)cp.textContent='€'+(n*BASE)}
 function build(){if(!wrap)return;wrap.innerHTML='';HD.forEach(function(h,i){var t=document.createElement('div');t.className='v5t';
- t.innerHTML='<video muted loop playsinline autoplay preload="metadata" poster="/clips/c'+(i+1)+'.jpg" src="/clips/c'+(i+1)+'.mp4"></video><span class="hd"></span><span class="st"></span><span class="bt"><button type="button" class="ps" aria-label="Pass"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="#14121f" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" class="ap" aria-label="Approve"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span>';
+ t.innerHTML='<video muted loop playsinline autoplay preload="metadata" poster="/clips/u'+(i+1)+'.jpg" src="/clips/u'+(i+1)+'.mp4"></video><span class="hd"></span><span class="st"></span><span class="bt"><button type="button" class="ps" aria-label="Pass"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="#14121f" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" class="ap" aria-label="Approve"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span>';
  t.querySelector('.hd').textContent=h;var st=t.querySelector('.st'),v=t.querySelector('video');if(v){v.muted=true}
  t.querySelector('.ap').addEventListener('click',function(){t.classList.add('ok');st.textContent='+€'+BASE+' base';count()});
  t.querySelector('.ps').addEventListener('click',function(){t.classList.add('no');st.textContent='Passed · €0';if(v)v.pause();count()});
