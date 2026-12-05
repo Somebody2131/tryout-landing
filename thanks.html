@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Payment confirmed · Tryem.app</title>
+<title>TryEm - Discover talent. Scale winners.</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=inter:400,500,600|space-grotesk:500,600,700&display=swap">
 <style>
 /* Same tokens as index.html: sky gradient hero, white card, black primary button */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#09090b);--ink:light-dark(#0b0b10,#f2f2f4);--mute:light-dark(#5a5a66,#a1a1ad);--line:light-dark(#e6e6ea,#24242b);--soft:light-dark(#f5f8fe,#0f1119);--acc:light-dark(#3a6ff0,#6b95ff);--accs:light-dark(#eef3ff,#121c38);--ok:light-dark(#0a7a4a,#3fdc98);--red:light-dark(#d93d42,#f0686c)}
@@ -61,14 +63,12 @@ small{display:block;margin-top:18px;color:var(--mute);font-size:13px}
       <div><dt>Refunds</dt><dd>Full refund any time before launch. If TRYEM has not launched by January 31, 2027, you get the full €99 back.</dd></div>
     </dl>
     <div class="ctas"><a class="btn pri" href="/">Back to Tryem.app</a></div>
-    <small id="foot">Your receipt comes by email from Stripe. To ask for a refund, reply to that receipt.</small>
+    <small id="foot">Your receipt comes by email from Stripe. Questions or refunds: <a href="mailto:hello@tryem.app" style="color:inherit">hello@tryem.app</a> or reply to that receipt. <a href="/legal#terms" style="color:inherit">Terms</a> · <a href="/legal#refunds" style="color:inherit">Refund policy</a></small>
   </main>
 </div>
 <script>
 {
-/* Fonts only with consent, same rule as the landing page */
-try{if(localStorage.getItem('tryem_consent')==='all'){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap';document.head.appendChild(l)}}catch(e){}
-const API='https://bnnpgkmdopsftqhvndbb.supabase.co/functions/v1/tryem';
+const API='https://cposhwktbpptcxenxygd.supabase.co/functions/v1/tryem';
 const $=s=>document.querySelector(s);
 const sid=new URLSearchParams(location.search).get('session_id')||'';
 function set(state,pill,h,lede){const p=$('#pill');p.className='pill '+state;$('#pillTxt').textContent=pill;$('#h').textContent=h;$('#lede').textContent=lede}
