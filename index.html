@@ -48,24 +48,46 @@ a{color:inherit}
 .ill{font-size:13px;color:var(--pm);display:flex;align-items:center;gap:6px}
 .ill::before{content:"";width:7px;height:7px;border-radius:50%;background:#f5a524}
 /* nav */
-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:24px;height:64px;padding-inline:max(5vw,16px);max-width:none}
-.logo{display:flex;align-items:center;gap:9px;font:700 19px "Space Grotesk",sans-serif;text-decoration:none;letter-spacing:-.02em}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;color:#fff;transition:background .25s,color .25s,border-color .25s;border-bottom:1px solid transparent}
+nav.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);border-bottom-color:var(--line)}
+nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;height:76px;padding-inline:max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:9px;font:600 19px "Space Grotesk",sans-serif;text-decoration:none;letter-spacing:-.02em;justify-self:start}
 .logo svg{flex:none}
-.links{display:flex;gap:22px;margin-left:auto;font-size:14px;color:var(--mute)}
-.links a{text-decoration:none}
-.links a:hover{color:var(--ink)}
-nav .btn{min-height:38px;padding:0 14px;font-size:14px}
-@media(max-width:900px){.links{display:none}nav .btn{margin-left:auto}}
-/* hero */
-.hero{padding-top:clamp(48px,7vw,96px);padding-bottom:0}
-.hero-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
-.hero-top .lede{max-width:520px}
+.links{display:flex;gap:30px;font-size:15px}
+.links a{text-decoration:none;opacity:.92}
+.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+nav .btn.pri{justify-self:end;min-height:44px;padding:0 18px;font-size:14px;font-weight:500;background:transparent;color:inherit;border:1px solid color-mix(in srgb,currentColor 45%,transparent);border-radius:12px}
+nav .btn.pri:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+@media(max-width:900px){nav .wrap{grid-template-columns:1fr auto}.links{display:none}}
+/* hero: blue sky into white */
+.sky{position:relative;overflow:hidden;background:linear-gradient(180deg,light-dark(#3a6ff0,#0e1d47) 0%,light-dark(#5b8bf4,#1a3577) 38%,light-dark(#a9c5fa,#2a4a92) 66%,var(--bg) 100%)}
+.hero{padding-top:clamp(128px,15vw,176px);padding-bottom:0;text-align:center;color:#fff}
+.hero h1{max-width:900px;margin:0 auto;font-weight:500;letter-spacing:-.03em;font-size:clamp(40px,6.2vw,72px)}
+.hero .lede{color:rgba(255,255,255,.88);margin:22px auto 0;max-width:600px;font-size:clamp(16px,1.4vw,18px)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.loop{display:flex;gap:10px;align-items:center;margin-top:18px;font-size:14px;color:var(--mute);flex-wrap:wrap}
-.loop b{color:var(--ink);font-weight:600}
-@media(max-width:820px){.hero-top{grid-template-columns:minmax(0,1fr)}}
-.stage{margin-top:clamp(36px,5vw,64px);background:linear-gradient(to bottom,var(--bg) 0,var(--bg) 40%,var(--soft) 40%);padding-inline:max(5vw,16px);padding-bottom:clamp(48px,6vw,88px)}
+.hero .ctas{justify-content:center;align-items:center;margin-top:32px}
+.hero .btn.pri{background:#000;color:#fff;border-radius:12px;min-height:50px;padding:0 24px}
+.hero .btn.pri:hover{background:#1a1a1f}
+.hero .btn.ghost{color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:12px;min-height:50px;padding:0 22px}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.2)}
+.loop{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:20px;font-size:14px;color:rgba(255,255,255,.8);flex-wrap:wrap}
+.loop b{color:#fff;font-weight:600}
+.stage{position:relative;margin-top:clamp(48px,6vw,80px);padding-inline:max(5vw,16px);padding-bottom:clamp(40px,6vw,80px)}
+.frame{max-width:1120px;margin:0 auto;padding:10px;border-radius:22px;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.55);box-shadow:0 40px 80px -40px rgba(20,40,110,.45)}
+.clouds{position:absolute;left:-10%;right:-10%;bottom:0;height:min(46%,340px);pointer-events:none;background:radial-gradient(38% 60% at 12% 70%,var(--bg) 40%,transparent 72%),radial-gradient(30% 55% at 38% 85%,var(--bg) 42%,transparent 74%),radial-gradient(34% 60% at 66% 78%,var(--bg) 40%,transparent 72%),radial-gradient(30% 55% at 90% 66%,var(--bg) 42%,transparent 74%),linear-gradient(to bottom,transparent 0%,var(--bg) 70%);filter:blur(6px)}
+/* light console in the hero */
+.con.light{--pb:light-dark(#ffffff,#101015);--pl:light-dark(#ececf0,#24242c);--pi:light-dark(#0b0b10,#ededf1);--pm:light-dark(#6b6b76,#8d8d99);--pc:light-dark(#f7f7f9,#16161c);box-shadow:none;border-radius:14px}
+.con.light .pill.ok{background:light-dark(#e6f6ee,rgba(31,196,128,.14));color:light-dark(#0a7a4a,#3fdc98)}
+.con.light .pill.no{background:light-dark(#fdecec,rgba(240,104,108,.14));color:light-dark(#c4363b,#f58a8d)}
+.con.light .pill.wait{background:light-dark(#fdf3e1,rgba(245,165,36,.14));color:light-dark(#a5670a,#f5b950)}
+.con.light .earn span:nth-child(even){color:light-dark(#0a7a4a,#3fdc98)}
+.con.light .spark i{background:light-dark(#e4e8f2,#2b2b35)}
+.con.light .spark i.hi,.con.light .meter i{background:#3a6ff0}
+.con.light .meter{background:light-dark(#ececf0,#22222a)}
+.con.light .con-bar .dots i:nth-child(1){background:#ff5f57}.con.light .con-bar .dots i:nth-child(2){background:#febc2e}.con.light .con-bar .dots i:nth-child(3){background:#28c840}
+.urlpill{flex:1 1 200px;max-width:340px;margin-inline:auto;text-align:center;font-size:12px;background:var(--pc);border-radius:7px;padding:4px 10px;color:var(--pm)}
+@media(max-width:600px){.urlpill{display:none}}
+@media(max-width:480px){.sub{grid-template-columns:44px minmax(0,1fr)}.sub .pill{grid-column:2;justify-self:start}}
 /* console */
 .con{max-width:1240px;margin:0 auto;background:var(--pb);color:var(--pi);border:1px solid var(--pl);border-radius:16px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45);overflow:hidden;font-size:14px}
 .con-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--pl);color:var(--pm);flex-wrap:wrap}
@@ -293,8 +315,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
 </style>
 </head>
 <body>
-<div class="banner" id="banner" role="status"></div>
-<nav aria-label="Main">
+<nav aria-label="Main" id="nav">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Tryout home">
       <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="currentColor"/><path d="M7 9h12M13 9v10" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round"/><circle cx="19" cy="18" r="2.4" fill="#00a862"/></svg>
@@ -308,25 +329,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
 </nav>
 
 <main id="top">
+<div class="banner" id="banner" role="status" style="padding-top:88px"></div>
+<div class="sky">
 <section class="band hero" aria-labelledby="h1">
-  <div class="wrap hero-top">
-    <div>
-      <h1 id="h1">Stop hiring creators. Start discovering winners.</h1>
+  <div class="wrap">
+    <h1 id="h1">Stop hiring creators. Start discovering winners.</h1>
+    <p class="lede">Launch open creator campaigns for your app. Reward great content, discover winning creators and scale what works — without reviewing a single creator application.</p>
+    <div class="ctas">
+      <a class="btn pri" href="#pricing" data-cta="hero_early_access">Secure Early Access</a>
+      <a class="btn ghost" href="#simulator" data-cta="hero_analyze">Analyze My App</a>
     </div>
-    <div>
-      <p class="lede">Launch open creator campaigns for your app. Reward great content, discover winning creators and scale what works — without reviewing a single creator application.</p>
-      <div class="ctas">
-        <a class="btn pri" href="#pricing" data-cta="hero_early_access">Secure Early Access</a>
-        <a class="btn sec" href="#simulator" data-cta="hero_analyze">Analyze My App</a>
-      </div>
-      <p class="loop"><b>Discover</b> → <b>Test</b> with €500 → <b>Scale</b> what works</p>
-    </div>
+    <p class="loop"><b>Discover</b> → <b>Test</b> with €500 → <b>Scale</b> what works</p>
   </div>
 </section>
 
 <div class="stage" aria-label="Product preview">
-  <div class="con" id="heroCon">
-    <div class="con-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Campaign · Stride — Spring launch</span><span class="ill">Illustrative data, not real customers</span></div>
+  <div class="frame">
+  <div class="con light" id="heroCon">
+    <div class="con-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="urlpill">app.tryout.so/campaigns/stride-spring</span><span class="ill">Illustrative data</span></div>
     <div class="con-body">
       <div class="side">
         <div class="h">Campaigns</div>
@@ -355,6 +375,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
       </div>
     </div>
   </div>
+  </div>
+  <div class="clouds" aria-hidden="true"></div>
+</div>
 </div>
 
 <section class="band" id="how" aria-labelledby="howh">
@@ -618,6 +641,7 @@ function track(ev,props={}){
   try{window.plausible&&window.plausible(ev,{props:p})}catch(e){}
 }
 track('landing_view');
+{const nav=$('#nav');const onS=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS()}
 document.querySelectorAll('[data-cta]').forEach(a=>a.addEventListener('click',()=>track('cta_click',{cta:a.dataset.cta})));
 if(qs.get('checkout')==='success'){
   track('purchase_completed',{session_id:qs.get('session_id')||''});
