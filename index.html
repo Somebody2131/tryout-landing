@@ -616,113 +616,26 @@ footer .ft-big img{filter:none!important}
 @media(max-width:640px){#s4 .v10-app{grid-template-columns:minmax(0,1fr)}#s4 .v10-c1{border-right:0;border-bottom:1px solid var(--line)}#s4 .v10-camps{display:flex;overflow-x:auto}#s4 .v10-camp{flex:none}#s4 .v10-c2{border-right:0}#s4 .v10-items{max-height:260px}#s4 .v10-vid{grid-template-columns:minmax(0,1fr)}#s4 .v10-vid .t-thumb{width:120px}#s4 .v10-st{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style><!--/NATIVE-s4-->
 <!--NATIVE-s5--><style>
-#s5{--s5-card:light-dark(#fff,#1a1924);--s5-stage:light-dark(rgba(255,255,255,.62),rgba(255,255,255,.05));--s5-stage-b:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.08));--s5-track:light-dark(#e9e7f1,rgba(255,255,255,.12));--s5-dash:light-dark(#e2e0ea,rgba(255,255,255,.14));--s5-up:light-dark(#cfcae0,rgba(255,255,255,.24));--s5-bad:light-dark(#c4405e,#f0686c);--s5-okbg:light-dark(#dff5ea,rgba(63,220,152,.14));--s5-okfg:light-dark(#0d7a54,#3fdc98);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
-#s5 *,#s5 *::before,#s5 *::after{box-sizing:border-box}
-#s5 h2,#s5 h4{font-family:"Space Grotesk",Inter,sans-serif;color:var(--ink);margin:0}
-#s5 p{margin:0}
-#s5 button{font:inherit;color:inherit}
-#s5 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-#s5 .s5-sh{text-align:center;max-width:760px;margin:0 auto clamp(26px,4vw,44px)}
-#s5 .s5-sh h2{font-weight:700;font-size:clamp(30px,4.2vw,50px);line-height:1.05;letter-spacing:-.035em;text-wrap:balance}
-#s5 .s5-th{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
-#s5 h4{font-weight:600;font-size:16px;letter-spacing:-.01em}
-#s5 .s5-mt{color:var(--mute);font-size:14px;margin:6px 0 0}
-#s5 .s5-num{font:600 clamp(24px,2.4vw,30px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
-#s5 .s5-num.s5-xl{font-size:clamp(40px,5vw,64px);letter-spacing:-.04em}
-#s5 .s5-ic{width:22px;height:22px;flex:none;color:var(--ink)}
-#s5 .s5-ic svg{width:100%;height:100%;display:block}
-#s5 .s5-av{width:28px;height:28px;border-radius:50%;flex:none;background:linear-gradient(135deg,#ffc4dc,#cbbfff)}
-#s5 .s5-av.s5-av2{background:linear-gradient(135deg,#c6f1df,#cbd6ff)}
-#s5 .s5-av.s5-av3{background:linear-gradient(135deg,#ffe0c2,#ffc4dc)}
-#s5 .s5-pill{font-size:11.5px;font-weight:600;border-radius:99px;padding:3px 9px;white-space:nowrap}
-#s5 .s5-pill.s5-ok{background:var(--s5-okbg);color:var(--s5-okfg)}
-/* receipt */
-#s5 .s5-rc{background:var(--s5-card);border-radius:16px;padding:14px 16px;box-shadow:0 14px 30px -20px rgba(60,40,120,.45);color:var(--ink);font-size:13.5px}
-#s5 .s5-rc-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px}
-#s5 .s5-rc-who{display:flex;gap:8px;align-items:center;min-width:0}
-#s5 .s5-rc-who b{display:block;font-size:13.5px;line-height:1.2}
-#s5 .s5-rc-who small{display:block;color:var(--mute);font-size:11.5px}
-#s5 .s5-rc-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px dashed var(--s5-dash);font-variant-numeric:tabular-nums}
-#s5 .s5-rc-row span:first-child{color:var(--mute);min-width:0}
-#s5 .s5-rc-row span:last-child{white-space:nowrap;font-weight:500}
-#s5 .s5-rc-row.s5-tot{border-top:1px solid var(--ink);margin-top:2px;padding-top:9px}
-#s5 .s5-rc-row.s5-tot span{color:var(--ink)!important;font-weight:700;font-size:15px}
-#s5 .s5-sl{margin-top:12px}
-#s5 .s5-sl label{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-bottom:4px;gap:8px}
-#s5 .s5-sl input[type=range]{-webkit-appearance:auto;appearance:auto;background:none;width:100%;accent-color:var(--acc);margin:0;height:22px;cursor:pointer}
-/* budget stack */
-#s5 .s5-stk{display:flex;height:10px;border-radius:99px;background:var(--s5-track);overflow:hidden}
-#s5 .s5-stk i{display:block;height:100%;transition:width .35s ease}
-#s5 .s5-stk i.s5-b1,#s5 .s5-lg i.s5-b1{background:var(--ink)}
-#s5 .s5-stk i.s5-b2,#s5 .s5-lg i.s5-b2{background:var(--acc)}
-#s5 .s5-lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute);margin-top:8px}
-#s5 .s5-lg span{display:inline-flex;align-items:center;gap:6px}
-#s5 .s5-lg i{width:8px;height:8px;border-radius:2px;display:inline-block}
-/* formats + top */
-#s5 .s5-fm{display:grid;gap:9px}
-#s5 .s5-fm .s5-r{display:grid;grid-template-columns:minmax(0,8.4em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:13px}
-#s5 .s5-fm .s5-r span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#s5 .s5-fm .s5-bar{height:8px;background:var(--s5-track);border-radius:4px;overflow:hidden}
-#s5 .s5-fm .s5-bar i{display:block;height:100%;background:linear-gradient(90deg,#b9a9ff,#6d5dfc);border-radius:4px}
-#s5 .s5-fm .s5-r span:last-child{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
-#s5 .s5-tp{display:grid;gap:2px}
-#s5 .s5-tp .s5-r{display:flex;gap:9px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
-#s5 .s5-tp .s5-r:first-child{border-top:0}
-#s5 .s5-tp .s5-av{width:26px;height:26px}
-#s5 .s5-tp .s5-r > span:nth-child(3){flex:1 1 auto;min-width:0}
-#s5 .s5-tp .s5-rk{flex:0 0 12px;font:600 12px "Space Grotesk",sans-serif;color:var(--mute)}
-#s5 .s5-tp .s5-r b{display:block;font-size:13.5px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#s5 .s5-tp .s5-r small{display:block;font-size:11.5px;color:var(--mute)}
-#s5 .s5-tp .s5-r .s5-v{flex:none;display:flex;flex-direction:column;align-items:flex-end;min-width:max-content;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-/* review queue */
-#s5 .s5-q{display:grid;gap:10px}
-#s5 .s5-q-card{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start}
-#s5 .s5-q-vid{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--soft)}
-#s5 .s5-q-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-#s5 .s5-q-vid .s5-len{position:absolute;top:9px;left:9px;font:600 10px/1.3 Inter,sans-serif;color:#14121f;background:rgba(255,255,255,.8);border-radius:99px;padding:1px 6px}
-#s5 .s5-q-meta b{display:block;font-size:14px}
-#s5 .s5-q-meta > small{display:block;font-size:12px;color:var(--mute);margin-bottom:6px}
-#s5 .s5-q-hook{font-size:13px;margin:0 0 6px;line-height:1.35}
-#s5 .s5-ck{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:3px;font-size:12.5px}
-#s5 .s5-ck li{display:flex;gap:6px;align-items:center}
-#s5 .s5-ck i{width:14px;height:14px;border-radius:50%;flex:none;display:grid;place-items:center}
-#s5 .s5-ck i.s5-y{background:var(--ok)}
-#s5 .s5-ck i.s5-x{background:var(--s5-bad)}
-#s5 .s5-ck i svg{width:8px;height:8px}
-#s5 .s5-q-act{display:flex;gap:8px;flex-wrap:wrap}
-#s5 .s5-q-act button{white-space:nowrap;flex:1 1 100px;min-height:40px;border-radius:11px;font-weight:600;font-size:13.5px;cursor:pointer;border:1px solid var(--line);background:var(--s5-card);color:var(--ink)}
-#s5 .s5-q-act button.s5-ok{background:var(--ink);color:var(--s5-card);border-color:var(--ink)}
-#s5 .s5-q-act button:hover{filter:brightness(.96)}
-#s5 .s5-q-log{font-size:12.5px;color:var(--mute);min-height:18px}
-#s5 .s5-q-done{font-size:14px;padding:6px 0}
-#s5 .s5-q-reset{background:none;border:0;padding:0;color:var(--acc);font-weight:600;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-#s5 .s5-q-prog{display:flex;gap:4px;margin-bottom:2px}
-#s5 .s5-q-prog i{flex:1;height:3px;border-radius:2px;background:var(--s5-track)}
-#s5 .s5-q-prog i.s5-on{background:var(--ink)}
-/* picker */
-@keyframes s5-fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-#s5 .s5-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px;align-items:stretch}
-#s5 .s5-lst{display:grid;gap:4px;align-content:start}
-#s5 .s5-grp{font-size:12px;font-weight:600;color:var(--mute);margin:10px 0 4px 12px}
-#s5 .s5-grp:first-child{margin-top:0}
-#s5 .s5-it{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:center;text-align:left;border:1px solid transparent;background:none;border-radius:14px;padding:10px 12px;cursor:pointer;min-height:44px;min-width:0}
-#s5 .s5-it b{font-size:15px;font-weight:600;display:block}
-#s5 .s5-it span.s5-d{display:none;font-size:13px;color:var(--mute)}
-#s5 .s5-it[aria-selected=true]{background:var(--s5-card);border-color:var(--line)}
-#s5 .s5-it[aria-selected=true] span.s5-d{display:block}
-#s5 .s5-it:not([aria-selected=true]) .s5-ic{opacity:.55}
-#s5 .s5-stage{background:var(--s5-stage);border:1px solid var(--s5-stage-b);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:24px;padding:clamp(18px,3vw,34px);display:grid;place-items:center;min-height:440px;min-width:0}
-#s5 .s5-pv{width:min(100%,380px);animation:s5-fd .3s ease}
-#s5 .s5-pv[hidden]{display:none}
-#s5 .s5-card{background:var(--s5-card);border-radius:18px;padding:16px;box-shadow:0 20px 40px -26px rgba(60,40,120,.5)}
-#s5 .s5-elig{display:grid;gap:8px}
-#s5 .s5-elig .s5-r{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}
-#s5 .s5-req{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;font-size:13.5px}
-#s5 .s5-req li{display:flex;gap:8px;align-items:center}
-#s5 .s5-up{display:grid;place-items:center;gap:8px;border:1.5px dashed var(--s5-up);border-radius:14px;padding:22px 10px;text-align:center;font-size:13px;color:var(--mute)}
-@media(max-width:860px){#s5 .s5-grid{grid-template-columns:minmax(0,1fr)}#s5 .s5-stage{min-height:0}#s5 .s5-lst{grid-template-columns:repeat(2,minmax(0,1fr))}#s5 .s5-grp{grid-column:1/-1}#s5 .s5-it span.s5-d{display:none!important}}
-@media(max-width:420px){#s5 .s5-it b{font-size:13.5px}#s5 .s5-it{padding:8px;gap:8px}}
-@media(prefers-reduced-motion:reduce){#s5 .s5-pv{animation:none}#s5 .s5-stk i{transition:none}}
+/* Section 5 native (Kevin 5.12.: Built fair = variant 2 "equation", white) */
+#s5 .s5q-sh{text-align:center;max-width:820px;margin:0 auto}
+#s5 .s5q-sh h2{font:700 clamp(32px,4.4vw,54px)/1.05 "Space Grotesk",Inter,sans-serif;letter-spacing:-.035em;margin:0;color:var(--ink);text-wrap:balance}
+#s5 .s5q-sh p{margin:14px auto 0;color:var(--mute);font-size:clamp(16px,1.5vw,19px);max-width:560px}
+#s5 .s5q-eq{margin:34px auto 0;display:flex;align-items:stretch;justify-content:center;gap:12px;flex-wrap:wrap}
+#s5 .s5q-t{background:#fff;border:1px solid #ecebf2;border-radius:20px;box-shadow:0 10px 30px -22px rgba(60,40,120,.4);padding:18px 22px;min-width:150px;text-align:center}
+#s5 .s5q-t .n{display:block;font:600 clamp(26px,3vw,36px) "Space Grotesk",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+#s5 .s5q-t small{display:block;color:var(--mute);font-size:12.5px;margin-top:4px}
+#s5 .s5q-t.bon{background:#f1efff;border-color:#ddd8ff}
+#s5 .s5q-t.tot{background:var(--ink);border-color:var(--ink)}
+#s5 .s5q-t.tot .n{color:#fff}
+#s5 .s5q-t.tot small{color:#cfcbe0}
+#s5 .s5q-op{align-self:center;font:600 28px "Space Grotesk",sans-serif;color:var(--mute)}
+#s5 .s5q-ch{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:18px}
+#s5 .s5q-ch span{font-size:13px;color:var(--mute);align-self:center;margin-right:4px}
+#s5 .s5q-ch button{font:500 13px Inter,sans-serif;border:1px solid #ecebf2;background:#fff;border-radius:99px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+#s5 .s5q-ch button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#s5 .s5q-sm{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:14px;color:var(--mute)}
+#s5 .s5q-sm b{color:var(--ink);font-weight:600}
+@media(max-width:600px){#s5 .s5q-eq{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}#s5 .s5q-op{text-align:center;font-size:20px;line-height:1}#s5 .s5q-t{min-width:0;padding:14px}}
 </style><!--/NATIVE-s5-->
 <!--NATIVE-s6--><style>
 /* Section 6 native (Kevin 5.12.: Mix A, report with inline editing + live phone, no example labels) */
@@ -1009,42 +922,24 @@ footer .ft-big img{filter:none!important}
     </article>
   </div>
 </div></section><!--/NATIVE-s3-->
-<!--NATIVE-s5--><section id="s5" class="band s5x" aria-labelledby="s5h">
-  <div class="wrap">
-    <div class="s5-sh"><h2 id="s5h">Built fair. Measured clearly.</h2></div>
-    <div class="s5-grid">
-      <div class="s5-lst" role="tablist" aria-label="Features" aria-orientation="vertical">
-        <div class="s5-grp">Judge the content, not the creator</div>
-        <button type="button" class="s5-it" role="tab" aria-selected="true" data-pick="0"><span class="s5-ic" data-ic="noapp"></span><span><b>No applications</b><span class="s5-d">Creators film and submit. Nobody pitches.</span></span></button>
-        <button type="button" class="s5-it" role="tab" aria-selected="false" data-pick="1" tabindex="-1"><span class="s5-ic" data-ic="users"></span><span><b>No follower minimum</b><span class="s5-d">800 followers or 800k, same shot.</span></span></button>
-        <button type="button" class="s5-it" role="tab" aria-selected="false" data-pick="2" tabindex="-1"><span class="s5-ic" data-ic="rules"></span><span><b>Clear requirements</b><span class="s5-d">Every rule is public before filming.</span></span></button>
-        <button type="button" class="s5-it" role="tab" aria-selected="false" data-pick="3" tabindex="-1"><span class="s5-ic" data-ic="pay"></span><span><b>Base pay + bonus</b><span class="s5-d">Paid for approval, then for verified views.</span></span></button>
-        <div class="s5-grp">Know what works after your first €500 test</div>
-        <button type="button" class="s5-it" role="tab" aria-selected="false" data-pick="4" tabindex="-1"><span class="s5-ic" data-ic="views"></span><span><b>Spend and views</b><span class="s5-d">Where every euro went.</span></span></button>
-        <button type="button" class="s5-it" role="tab" aria-selected="false" data-pick="5" tabindex="-1"><span class="s5-ic" data-ic="cpm"></span><span><b>Effective CPM</b><span class="s5-d">Total spend per 1,000 verified views.</span></span></button>
-        <button type="button" class="s5-it" role="tab" aria-selected="false" data-pick="6" tabindex="-1"><span class="s5-ic" data-ic="trophy"></span><span><b>Best creators and formats</b><span class="s5-d">Who and what to scale next.</span></span></button>
-        <button type="button" class="s5-it" role="tab" aria-selected="false" data-pick="7" tabindex="-1"><span class="s5-ic" data-ic="play"></span><span><b>Review videos</b><span class="s5-d">Approve or reject in one tap.</span></span></button>
-      </div>
-      <div class="s5-stage">
-        <div class="s5-pv" data-pv="0"><div class="s5-card"><div class="s5-th"><h4>Stride · Spring campaign</h4></div><div class="s5-up"><span class="s5-ic" data-ic="upload"></span><b style="color:var(--ink)">Submit your video</b>No application. No interview. Just the video.</div></div></div>
-        <div class="s5-pv" data-pv="1" hidden><div class="s5-card"><div class="s5-th"><h4>Who can submit?</h4></div><div class="s5-elig">
-          <div class="s5-r"><span class="s5-av s5-av2"></span><span><b>@ava.reps</b> · 780 followers</span><span class="s5-pill s5-ok">Eligible</span></div>
-          <div class="s5-r"><span class="s5-av"></span><span><b>@maya.moves</b> · 2,140</span><span class="s5-pill s5-ok">Eligible</span></div>
-          <div class="s5-r"><span class="s5-av s5-av3"></span><span><b>@beni.burns</b> · 46,000</span><span class="s5-pill s5-ok">Eligible</span></div></div></div></div>
-        <div class="s5-pv" data-pv="2" hidden><div class="s5-card"><div class="s5-th"><h4>Campaign requirements</h4></div><ul class="s5-req">
-          <li><span class="s5-ic" data-ic="check"></span>15–45 s vertical video</li><li><span class="s5-ic" data-ic="check"></span>Show the app within 5 seconds</li><li><span class="s5-ic" data-ic="check"></span>Say "free to start"</li><li><span class="s5-ic" data-ic="check"></span>€10 base · €2 per 1,000 views</li></ul></div></div>
-        <div class="s5-pv" data-pv="3" hidden><div class="s5-rc" data-earn data-receipt></div></div>
-        <div class="s5-pv" data-pv="4" hidden><div class="s5-card"><div class="s5-th"><h4>€500 test · spend</h4></div>
-          <div class="s5-num" style="margin-bottom:10px"><span data-k="spend">€442</span> <span class="s5-mt" style="display:inline;font:500 14px Inter,sans-serif">of €500</span></div>
-          <div class="s5-stk"><i class="s5-b1" data-w="base"></i><i class="s5-b2" data-w="bonus"></i></div>
-          <div class="s5-lg"><span><i class="s5-b1"></i>Base <b data-k="base">€270</b></span><span><i class="s5-b2"></i>Bonus <b data-k="bonus">€172</b></span><span><b data-k="views">86,000</b> verified views</span></div></div></div>
-        <div class="s5-pv" data-pv="5" hidden><div class="s5-card"><div class="s5-th"><h4>Effective CPM</h4></div><div class="s5-num s5-xl" data-k="ecpm">€5.14</div><p class="s5-mt" data-k="formula">€442 ÷ 86,000 views × 1,000</p></div></div>
-        <div class="s5-pv" data-pv="6" hidden><div class="s5-card"><div class="s5-th"><h4>Best creators</h4></div><div class="s5-tp" data-top="3"></div><div class="s5-th" style="margin:14px 0 8px"><h4>Best formats</h4></div><div class="s5-fm" data-fmt></div></div></div>
-        <div class="s5-pv" data-pv="7" hidden><div class="s5-card"><div class="s5-th"><h4>Review · <span data-k="pend">3</span> waiting</h4></div><div class="s5-q" data-queue></div></div></div>
-      </div>
-    </div>
+<!--NATIVE-s5--><section id="s5" class="band" aria-labelledby="s5h"><div class="wrap">
+  <div class="s5q-sh"><h2 id="s5h">Built fair. Measured clearly.</h2><p>Creators submit to your one open campaign. You approve videos, not people.</p></div>
+  <div class="s5q-eq" aria-live="polite">
+    <div class="s5q-t"><span class="n">€10</span><small>approved video</small></div>
+    <div class="s5q-op">+</div>
+    <div class="s5q-t bon"><span class="n" data-o="bonus">€24</span><small><span data-o="views">12,000</span> views × €2 / 1k</small></div>
+    <div class="s5q-op">=</div>
+    <div class="s5q-t tot"><span class="n" data-o="total">€34</span><small>paid to the creator</small></div>
   </div>
-</section><!--/NATIVE-s5-->
+  <div class="s5q-ch" role="group" aria-label="Verified views"><span>Verified views:</span>
+    <button type="button" data-v="0" aria-pressed="false">0</button>
+    <button type="button" data-v="5000" aria-pressed="false">5k</button>
+    <button type="button" data-v="12000" aria-pressed="true">12k</button>
+    <button type="button" data-v="50000" aria-pressed="false">50k</button>
+    <button type="button" data-v="100000" aria-pressed="false">100k</button>
+  </div>
+  <div class="s5q-sm"><span><b>No</b> applications</span><span><b>No</b> follower minimum</span><span><b>Clear</b> requirements</span><span>After €500: <b>spend, views, CPM, top formats</b></span></div>
+</div></section><!--/NATIVE-s5-->
 <!--NATIVE-s6--><section id="s6" class="band s6x" aria-labelledby="s6h"><div class="wrap">
   <div class="sec-h"><span class="eye">Your campaign report</span><h2 id="s6h">See a campaign for your app.</h2><p>Paste your link. Edit the report like a brief and see what creators would see.</p></div>
   <div class="ma">
@@ -1889,131 +1784,18 @@ root.addEventListener('click',function(ev){
 });
 render();
 })();</script><!--/NATIVE-s4-->
-<!--NATIVE-s5--><script>(function(){
-'use strict';
-var root=document.getElementById('s5');if(!root||!root.querySelectorAll)return;
-var B={budget:500,base:10,cpm:2,baseShare:0.6}; // 30 videos max, €300 base pool, €200 bonus pool = 100k bonus views
-var VIEWS=86000,APPR0=27;
-var QUEUE=[
-  {c:'@noor.daily',f:1320,len:'0:28',hook:'Day 12 of actually sticking to it',clip:1,checks:[[1,'28 s (15–45 s)'],[1,'App shown at 0:03'],[1,'Says "free to start"']]},
-  {c:'@beni.burns',f:46000,len:'0:52',hook:'Rating fitness apps as a lazy person',clip:2,checks:[[0,'52 s, max is 45 s'],[1,'App shown at 0:04'],[0,'No call to action']]},
-  {c:'@ava.reps',f:780,len:'0:41',hook:'This app replaced my gym notes',clip:3,checks:[[1,'41 s (15–45 s)'],[1,'App shown at 0:02'],[1,'Says "free to start"']]}
-];
-var FMT=[['Day-in-my-life',62000],['Honest review',16600],['Before / after',5000],['Talking head',2400]];
-var TOP=[['@maya.moves',2140,48000,''],['@leahruns',960,14500,'s5-av2'],['@coach.dee',18400,9200,'s5-av3']];
-
-function bonusFor(v){return v/1000*B.cpm}
-function earn(v){var b=bonusFor(v);return {base:B.base,bonus:b,total:B.base+b}}
-function calc(dec){
-  var ok=0,p=0;dec.forEach(function(d){if(d==='ok')ok++;else if(!d)p++});
-  var appr=APPR0+ok,base=appr*B.base,bonus=bonusFor(VIEWS),spend=base+bonus;
-  return {pend:p,base:base,bonus:bonus,spend:spend,views:VIEWS,ecpm:spend/VIEWS*1000};
-}
-function eur(n,d){d=d||0;return '€'+n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
-function eur2(n){return eur(n,n%1===0?0:2)}
-function num(n){return n.toLocaleString('en-US')}
-function short(n){if(n<1000)return String(n);var k=n/1000;return (k%1===0?k.toFixed(0):k.toFixed(1))+'k'}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function each(sel,el,fn){if(!el)return;var l=el.querySelectorAll(sel);for(var i=0;i<l.length;i++)fn(l[i],i)}
-
-var IC={
-  noapp:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/><path d="M3.5 3.5l17 17"/>',
-  users:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.9-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><path d="M16 5.2a3 3 0 010 5.8M17.8 14.5c1.4.7 2.4 2.3 2.7 4.5"/>',
-  rules:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8.5l1.5 1.5L12 7.5M8 14.5l1.5 1.5 2.5-2.5M14.5 9h2M14.5 15h2"/>',
-  pay:'<rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v5M17.5 9.5v5"/>',
-  views:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
-  cpm:'<path d="M5 19L19 5"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
-  trophy:'<path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4.2M16 6h3a3 3 0 01-3 4.2M12 13v4M8.5 20h7"/>',
-  play:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/>',
-  upload:'<path d="M12 16V5M7.5 9.5L12 5l4.5 4.5"/><path d="M5 15v3a2 2 0 002 2h10a2 2 0 002-2v-3"/>',
-  check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.5"/>'
-};
-function svg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[k]||'')+'</svg>'}
-var CK_Y='<i class="s5-y"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>';
-var CK_N='<i class="s5-x"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></i>';
-
-function receiptHTML(){
-  var e=earn(48000);
-  return '<div class="s5-rc-top"><div class="s5-rc-who"><span class="s5-av"></span><span><b>@maya.moves</b><small>2,140 followers · 1 approved video</small></span></div></div>'+
-  '<div class="s5-rc-row"><span>Base payment</span><span>'+eur(e.base,2)+'</span></div>'+
-  '<div class="s5-rc-row"><span><span data-e="views">48,000</span> verified views × €2.00 / 1k</span><span data-e="bonus">'+eur(e.bonus,2)+'</span></div>'+
-  '<div class="s5-rc-row s5-tot"><span>Total for one video</span><span data-e="total">'+eur(e.total,2)+'</span></div>'+
-  '<div class="s5-sl"><label><span>Drag to try other view counts</span><span data-e="viewsS">48k</span></label><input type="range" min="0" max="100000" step="1000" value="48000" aria-label="Verified views"></div>';
-}
-function fmtHTML(){var max=FMT[0][1];return FMT.map(function(f){return '<div class="s5-r"><span title="'+esc(f[0])+'">'+esc(f[0])+'</span><div class="s5-bar"><i style="width:'+(f[1]/max*100).toFixed(1)+'%"></i></div><span>'+short(f[1])+'</span></div>'}).join('')}
-function topHTML(n){return TOP.slice(0,n).map(function(t,i){var e=earn(t[2]);return '<div class="s5-r"><span class="s5-rk">'+(i+1)+'</span><span class="s5-av '+t[3]+'"></span><span><b>'+esc(t[0])+'</b><small>'+num(t[1])+' followers</small></span><span class="s5-v">'+short(t[2])+'<small>'+eur2(e.total)+' earned</small></span></div>'}).join('')}
-
-each('[data-ic]',root,function(el){var k=el.getAttribute('data-ic');if(IC[k])el.innerHTML=svg(k)});
-each('[data-receipt]',root,function(el){el.innerHTML=receiptHTML()});
-each('[data-fmt]',root,function(el){el.innerHTML=fmtHTML()});
-each('[data-top]',root,function(el){el.innerHTML=topHTML(+el.getAttribute('data-top')||3)});
-
-/* earnings slider */
-each('[data-earn]',root,function(box){
-  var inp=box.querySelector('input[type=range]');if(!inp)return;
-  function up(){var v=+inp.value,e=earn(v);
-    each('[data-e="views"]',box,function(x){x.textContent=num(v)});
-    each('[data-e="viewsS"]',box,function(x){x.textContent=short(v)});
-    each('[data-e="bonus"]',box,function(x){x.textContent=eur(e.bonus,2)});
-    each('[data-e="total"]',box,function(x){x.textContent=eur(e.total,2)});
-    inp.style.setProperty('--p',(v/(+inp.max||1)*100)+'%');
-    inp.setAttribute('aria-valuetext',num(v)+' views, '+eur(e.total,2)+' total');
-  }
-  inp.addEventListener('input',up);up();
-});
-
-/* campaign state + review queue */
-var st={d:QUEUE.map(function(){return null}),log:''};
-function cur(){for(var i=0;i<st.d.length;i++)if(!st.d[i])return i;return -1}
-function prog(){return '<div class="s5-q-prog" aria-hidden="true">'+st.d.map(function(d){return '<i'+(d?' class="s5-on"':'')+'></i>'}).join('')+'</div>'}
-function chk(s){return '<ul class="s5-ck">'+s.checks.map(function(c){return '<li>'+(c[0]?CK_Y:CK_N)+esc(c[1])+'</li>'}).join('')+'</ul>'}
-function logHTML(){return '<div class="s5-q-log" aria-live="polite">'+esc(st.log||'Approve if it meets the brief. Reject if it doesn\'t.')+'</div>'}
-function render(q){
-  var i=cur(),h;
-  if(i<0){h=prog()+'<div class="s5-q-done">Queue cleared. Approved videos earn their base pay now; bonuses follow verified views.</div><button class="s5-q-reset" type="button" data-act="reset">Reset</button>'+logHTML()}
-  else{
-    var s=QUEUE[i];
-    h=prog()+'<div class="s5-q-card"><div class="s5-q-vid"><video muted loop playsinline autoplay preload="metadata" poster="/clips/c'+s.clip+'.jpg" src="/clips/c'+s.clip+'.mp4"></video><span class="s5-len">'+s.len+'</span></div><div class="s5-q-meta"><b>'+esc(s.c)+'</b><small>'+num(s.f)+' followers</small><p class="s5-q-hook">“'+esc(s.hook)+'”</p>'+chk(s)+
-      '<div class="s5-q-act"><button type="button" data-act="no" data-i="'+i+'">Reject</button><button type="button" class="s5-ok" data-act="ok" data-i="'+i+'">Approve · €10</button></div></div></div>'+logHTML();
-  }
-  q.innerHTML=h;
-  var v=q.querySelector('video');
-  if(v){v.muted=true;var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){})}
-}
-function update(){
-  var c=calc(st.d);
-  var map={spend:eur(c.spend),ecpm:eur(c.ecpm,2),views:num(c.views),bonus:eur(c.bonus),base:eur(c.base),pend:String(c.pend),
-    formula:eur(c.spend)+' ÷ '+num(c.views)+' views × 1,000 = '+eur(c.ecpm,2)};
-  each('[data-k]',root,function(el){var k=el.getAttribute('data-k');if(map[k]!=null)el.textContent=map[k]});
-  each('[data-w]',root,function(el){var k=el.getAttribute('data-w');if(c[k]!=null)el.style.width=(c[k]/B.budget*100).toFixed(2)+'%'});
-  each('[data-queue]',root,render);
-}
-root.addEventListener('click',function(e){
-  var b=e.target&&e.target.closest?e.target.closest('[data-act]'):null;if(!b||!root.contains(b))return;
-  var a=b.getAttribute('data-act');
-  if(a==='reset'){st.d=st.d.map(function(){return null});st.log='Reset.';update();return}
-  var i=+b.getAttribute('data-i');if(!(i>=0)||i>=QUEUE.length||st.d[i])return;var s=QUEUE[i];
-  st.d[i]=a;
-  st.log=a==='ok'?'Approved '+s.c+': €10 base paid. Bonus follows verified views.':'Rejected '+s.c+': not paid. The creator sees the reason.';
-  update();
-  var q=root.querySelector('[data-queue]');
-  if(q){var nb=q.querySelector('[data-act="ok"]')||q.querySelector('[data-act="reset"]');if(nb&&document.activeElement===document.body)nb.focus({preventScroll:true})}
-});
-update();
-
-/* picker */
-var its=root.querySelectorAll('[data-pick]'),pvs=root.querySelectorAll('[data-pv]');
-function set(n,f){
-  for(var i=0;i<its.length;i++){var on=+its[i].getAttribute('data-pick')===n;its[i].setAttribute('aria-selected',on?'true':'false');its[i].tabIndex=on?0:-1;if(on&&f)its[i].focus({preventScroll:true})}
-  for(var j=0;j<pvs.length;j++)pvs[j].hidden=+pvs[j].getAttribute('data-pv')!==n;
-}
-each('[data-pick]',root,function(it){
-  it.addEventListener('click',function(){set(+it.getAttribute('data-pick'))});
-  it.addEventListener('keydown',function(e){var n=+it.getAttribute('data-pick');
-    if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();set((n+1)%its.length,true)}
-    if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();set((n-1+its.length)%its.length,true)}});
-});
-})();</script><!--/NATIVE-s5-->
+<!--NATIVE-s5--><script>
+(function(){
+var r=document.getElementById('s5');if(!r)return;
+var bs=r.querySelectorAll('.s5q-ch button'),oB=r.querySelector('[data-o=bonus]'),oV=r.querySelector('[data-o=views]'),oT=r.querySelector('[data-o=total]');
+function eur(x){return '€'+(Math.round(x*100)/100).toLocaleString('en-US')}
+Array.prototype.forEach.call(bs,function(b){b.addEventListener('click',function(){
+ var v=+b.getAttribute('data-v'),bonus=v/1000*2;
+ Array.prototype.forEach.call(bs,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+ if(oB)oB.textContent=eur(bonus);if(oV)oV.textContent=v.toLocaleString('en-US');if(oT)oT.textContent=eur(10+bonus);
+})});
+})();
+</script><!--/NATIVE-s5-->
 <!--NATIVE-s6--><script>(function(){
 'use strict';
 var root=document.getElementById('s6');if(!root)return;
