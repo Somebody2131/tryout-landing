@@ -719,7 +719,7 @@ window.openCookies=()=>box.classList.add('on');
 const CONFIG={
   api:'https://cposhwktbpptcxenxygd.supabase.co/functions/v1/tryem', // Supabase Edge Function "tryem"
   waitlistEndpoint:'https://cposhwktbpptcxenxygd.supabase.co/functions/v1/tryem/waitlist', // POST {email, role, utm} -> {status:'joined'|'already'}
-  checkoutUrl:'',           // LIVE Stripe Payment Link: stays empty until Kevin approves live payments
+  checkoutUrl:'https://buy.stripe.com/00w8wP9HUd8AdmI7Vm4AU01', // LIVE Stripe Payment Link (Kevin 5.12.: live, VAT model confirmed, no Stripe Tax)
   testCheckoutUrl:'https://buy.stripe.com/test_eVq9ATbMxglj7isfUP2wU00', // Stripe sandbox, used on localhost or with ?stripe=test
   spotsEndpoint:'https://cposhwktbpptcxenxygd.supabase.co/functions/v1/tryem/spots', // GET {sold}; test mode adds ?test=1
   foundingLimit:25,
