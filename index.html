@@ -614,6 +614,19 @@ footer .ft-big img{filter:none!important}
 #s6 .sec-h p{color:var(--mute);font-size:clamp(16px,1.5vw,19px);margin-top:14px}
 #s6 .eye{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
 #s6 .flash{animation:s6flash 1.2s ease}
+#s6 .rsec.ld>div,#s6 .ma-side.ld,#s6 .catrow.ld{position:relative}
+#s6 .catrow.ld select{visibility:hidden}
+#s6 .catrow.ld::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;border-radius:12px;background:linear-gradient(90deg,#f1f0f7 25%,#e3e0f4 50%,#f1f0f7 75%);background-size:200% 100%;animation:s6sh 1.1s linear infinite}
+#s6 .rsec.ld>div>:not(h4){visibility:hidden}
+#s6 .rsec.ld>div::after{content:"";position:absolute;left:0;right:0;top:40px;height:44px;max-width:460px;border-radius:12px;background:linear-gradient(90deg,#f1f0f7 25%,#e3e0f4 50%,#f1f0f7 75%);background-size:200% 100%;animation:s6sh 1.1s linear infinite}
+#s6 .ma-side.ld .s6dev{opacity:.3;filter:blur(3px);transition:opacity .3s,filter .3s}
+#s6 .rv{animation:s6rv .45s ease both}
+#s6 .btn.busy{cursor:progress;opacity:.9}
+#s6 .spin{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;margin-right:9px;vertical-align:-3px;animation:s6spin .7s linear infinite}
+@keyframes s6sh{to{background-position:-200% 0}}
+@keyframes s6rv{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes s6spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#s6 .catrow.ld::after,#s6 .rsec.ld>div::after,#s6 .rv,#s6 .spin{animation:none}}
 @keyframes s6flash{0%,100%{box-shadow:0 0 0 0 rgba(109,93,252,0)}30%{box-shadow:0 0 0 6px rgba(109,93,252,.35)}}
 /* shared components */
 #s6 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font:500 15px/1 Inter,sans-serif;border:1px solid transparent;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .15s,background .15s}
@@ -753,7 +766,9 @@ footer .ft-big img{filter:none!important}
 #s6 .rsec p{color:#3d3a4f}
 #s6 .rsec .catrow{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);flex-wrap:wrap;margin-top:10px}
 #s6 .rsec .catrow{display:grid;gap:6px}
-#s6 .rsec .catrow select{box-sizing:border-box;width:100%;font:16px Inter,sans-serif;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+#s6 .rsec .catrow{font:700 20px "Space Grotesk",sans-serif;letter-spacing:-.02em;color:var(--ink);margin-top:18px}
+@media(max-width:560px){#s6 .rsec .catrow{font-size:17px}}
+#s6 .rsec .catrow select{letter-spacing:0;box-sizing:border-box;width:100%;font:16px Inter,sans-serif;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
 #s6 .lad span{flex:1 1 auto}
 #s6 .lad button{flex:none;margin-left:12px;width:28px;height:28px;border-radius:50%;border:0;background:var(--soft);color:var(--mute);font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
 #s6 .lad button:hover{background:#ffe3e8;color:#b3261e}
@@ -961,7 +976,7 @@ footer .ft-big img{filter:none!important}
     <form class="prompt" id="heroForm" autocomplete="off">
       <label class="vh" for="heroUrl">Your app or SaaS link</label>
       <input id="heroUrl" type="text" inputmode="url" placeholder="Paste your App Store link or website…">
-      <button type="submit">Try it now <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="submit">Calculate profit <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </form>
   </div>
 </section>
@@ -1347,13 +1362,216 @@ var short=function(n){return n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e3?Math.
 var TODAY=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 function say(m){if(typeof window.toast==='function'){try{window.toast(m)}catch(e){}}}
 
-var CATS={
-  fitness:{label:'Health & fitness app',kw:['fit','gym','workout','health','yoga','run','stride','diet','calor','sleep','step'],color:'#ff6b4a',formats:['Day-in-my-life','30-day progress','"I tried it for a week"','Honest review'],aud:'18–34, gym-curious and self-improvement viewers who follow routine content.',hooks:['I stopped paying for a trainer. This is what I use now.','POV: day 21 of actually sticking to a plan','Rating fitness apps as someone who hates the gym']},
-  finance:{label:'Personal finance app',kw:['money','budget','pay','bank','invest','finance','coin','save','cash','tax','ledger'],color:'#1f9d6b',formats:['Money diary','Before / after budget','"How I saved €X"','Screen walkthrough'],aud:'22–38, early-career earners interested in saving, side income and money habits.',hooks:['I tracked every euro for 30 days. Here is what I found.','The app that showed me where €400 a month went','Budgeting for people who hate spreadsheets']},
-  dating:{label:'Dating & relationships app',kw:['love','date','dating','couple','match','heart','flirt','relationship'],color:'#e2477a',formats:['Couple skit','Storytime','Reaction video','"Things we do every night"'],aud:'20–35, couples and singles who watch relationship and storytime content.',hooks:['My partner and I tried this for a week…','POV: you finally stop forgetting the anniversary','Storytime: how one app saved our long distance']},
-  edu:{label:'Learning & language app',kw:['learn','lingo','study','school','edu','language','quiz','lesson','speak','course','tutor'],color:'#5b6cff',formats:['Progress challenge','Street test','Study-with-me','Mistakes explained'],aud:'16–30, students and expats who want quick, visible progress.',hooks:['I learned 300 words in 30 days with 10 minutes a day','Testing my Spanish on strangers after one month','Why your language app isn\'t working (and what did)']},
-  saas:{label:'SaaS / productivity tool',kw:[],color:'#14121f',formats:['Workflow walkthrough','Before / after setup','"Tools I can\'t work without"','Founder POV'],aud:'24–40, freelancers, operators and small teams who watch work-from-anywhere and productivity content.',hooks:['This replaced 3 tools in my workflow','How I save 5 hours a week as a freelancer','The tool my team actually kept using']}
+/* Categories: families give formats, audience and hooks; each category has its own keywords.
+   The analysis (/api/analyze) reads the store listing or website and classify() picks the best match. */
+var COMMON=['"Apps I can\'t live without"','POV skit','Day in my life','Green screen reaction','Honest review','"Things I wish I knew sooner"','This vs that','3 hidden features'];
+var FAM={
+  fitness:{n:'Fitness',color:'#ff6b4a',aud:'18–34, gym-goers and self-improvement viewers who follow routine content.',formats:['30-day progress','Workout with me','"I tried it for a week"','Gym POV','Transformation reveal'],hooks:['I stopped paying for a trainer. This is what I use now.','POV: day 21 of actually sticking to a plan','Rating fitness apps as someone who hates the gym']},
+  nutrition:{n:'Nutrition & weight loss',color:'#2bb673',aud:'20–45, people who want to lose weight or eat better and watch what-I-eat and progress content.',formats:['What I eat in a day','Weigh-in update','Before / after transformation','Grocery haul','Calorie guessing challenge'],hooks:['What I eat in a day to lose weight (without starving)','I logged every bite for 30 days. Here is what changed.','Foods I stopped eating after seeing my numbers']},
+  mental:{n:'Mind & sleep',color:'#7c6cf0',aud:'20–40, people dealing with stress, sleep or anxiety who watch calm, honest self-care content.',formats:['Night routine','Journal with me','Calm morning routine','"Signs you need a break"','Storytime'],hooks:['I could not sleep for months. This finally helped.','My 5-minute routine when anxiety hits','POV: you stop doomscrolling before bed']},
+  health:{n:'Health & medical',color:'#e5484d',aud:'20–50, people managing their health who want clear, trustworthy tips.',formats:['Expert explains','Myth vs fact','"How I track my health"','Routine check','Storytime'],hooks:['Things I wish I had tracked sooner','Your phone can do this for your health','The app my doctor was impressed by']},
+  finance:{n:'Finance',color:'#1f9d6b',aud:'22–38, early-career earners interested in saving, investing, side income and money habits.',formats:['Money diary','Paycheck breakdown','Before / after budget','"How I saved €X"','Screen walkthrough'],hooks:['I tracked every euro for 30 days. Here is what I found.','The app that showed me where €400 a month went','Money habits I wish I started at 20']},
+  dating:{n:'Dating & relationships',color:'#e2477a',aud:'20–35, couples and singles who watch relationship and storytime content.',formats:['Couple skit','Storytime','Reaction video','"Things we do every night"','Date night vlog'],hooks:['My partner and I tried this for a week…','POV: you finally stop forgetting the anniversary','Storytime: how one app saved our long distance']},
+  edu:{n:'Learning',color:'#5b6cff',aud:'16–30, students and lifelong learners who want quick, visible progress.',formats:['Progress challenge','Study with me','Street test','Mistakes explained','Before / after skill'],hooks:['I learned this in 30 days with 10 minutes a day','Testing what I learned on strangers','Why your study method is not working (and what did)']},
+  productivity:{n:'Productivity',tool:1,color:'#3a6ff0',aud:'18–35, students and young professionals who watch study, desk-setup and productivity content.',formats:['"Tools I can\'t work without"','Desk setup tour','Plan my week with me','Workflow walkthrough','Before / after setup'],hooks:['This replaced 3 apps on my phone','How I plan my week in 10 minutes','Productivity apps I actually kept using']},
+  b2b:{n:'Business software',tool:1,color:'#14121f',aud:'24–45, founders, freelancers, marketers and small teams who watch work and business content.',formats:['"Tools I can\'t work without"','Workflow walkthrough','Before / after setup','"How I automated…"','Day in my life at work'],hooks:['This replaced 3 tools in my workflow','How I save 5 hours a week','The tool my team actually kept using']},
+  ai:{n:'AI tools',tool:1,color:'#8b5cf6',aud:'18–40, early adopters who love trying new AI tools and shortcuts.',formats:['"AI tools you need"','Mind-blown reaction','Prompt to result','"I let AI do my…"','Before / after'],hooks:['This AI tool does in 10 seconds what took me an hour','I let AI plan my whole week','AI tools that feel illegal to know']},
+  creative:{n:'Photo, video & design',color:'#ff8a00',aud:'16–35, creators and hobbyists who watch editing, design and behind-the-scenes content.',formats:['Before / after edit','Edit with me','"How I made this"','Transition trend','Tutorial in 30 seconds'],hooks:['How I edit my photos in 30 seconds','You have been editing wrong this whole time','The app behind my last viral video']},
+  social:{n:'Social & communication',color:'#ff4d8d',aud:'16–30, social, trend-driven viewers.',formats:['Trend remix','Friends try it','Reaction video','Storytime','Group chat skit'],hooks:['My friends and I tried this app for a week','POV: you find the app everyone is talking about','This app is how I met my best friends']},
+  games:{n:'Games',color:'#22c55e',aud:'13–35, gamers who watch gameplay, challenges and reactions.',formats:['Gameplay clip','Rage / win reaction','Challenge run','"Level 1 vs level 100"','Satisfying moments'],hooks:['Level 1 vs level 100','I tried to beat this in one day','This game should not be this addictive']},
+  shopping:{n:'Shopping & fashion',color:'#f97316',aud:'18–35, shoppers who watch hauls, outfits and deal content.',formats:['Haul','Outfit try-on','Unboxing','"Deals I found"','Get ready with me'],hooks:['I saved €80 on this haul. Here is how.','Outfit ideas from one app','Stop overpaying for this']},
+  food:{n:'Food & drink',color:'#ef4444',aud:'18–40, home cooks and foodies.',formats:['Cook with me','Recipe in 30 seconds','What I eat in a day','Taste test','Fridge clean-out challenge'],hooks:['Dinner in 15 minutes with what is in my fridge','The app that ended our "what do we eat" fights','I cooked every recipe this app suggested for a week']},
+  travel:{n:'Travel & mobility',color:'#0ea5e9',aud:'20–40, travelers who watch trip guides and travel hacks.',formats:['Trip vlog','Travel hacks','"How I booked this for less"','Pack with me','Hidden gems guide'],hooks:['How I found this trip for half the price','Travel hacks I wish I knew sooner','3 days planned in 5 minutes']},
+  lifestyle:{n:'Lifestyle',color:'#ec4899',aud:'18–35, lifestyle viewers who watch routines, beauty and home content.',formats:['Get ready with me','Morning routine','Room makeover','"Rating my…"','Storytime'],hooks:['My morning routine changed after this app','Rate my routine','The app I open every single morning']},
+  parenting:{n:'Family & kids',color:'#f59e0b',aud:'25–40, parents who watch family routines and parenting hacks.',formats:['Parent hacks','Day in my life with kids','Bedtime routine','"Things I wish I knew as a new parent"','Kids react'],hooks:['Parenting hacks nobody told me','Our bedtime routine finally works','The app every new parent should have']},
+  pets:{n:'Pets',color:'#a16207',aud:'18–45, pet owners who love animal content.',formats:['Pet POV','A day in my dog\'s life','Training progress','Funny pet moments','Before / after'],hooks:['My dog finally stopped doing this','POV: your cat has a schedule now','Things my vet told me to track']},
+  sports:{n:'Sports & outdoors',color:'#16a34a',aud:'16–40, fans and amateur athletes.',formats:['Match day vlog','Skill challenge','Stats breakdown','Train with me','Reaction video'],hooks:['I trained like a pro for 30 days','Stats that changed how I watch the game','The app every player should have']},
+  entertainment:{n:'Entertainment & media',color:'#6366f1',aud:'16–35, fans who watch recommendations and reactions.',formats:['"What to watch next"','Reaction video','Top 5 picks','Recommendations','Storytime'],hooks:['5 things you have not seen yet','The app that fixed my reading slump','My most played this month']},
+  utilities:{n:'Utilities',color:'#64748b',aud:'18–45, everyday phone users who love useful hacks.',formats:['"Phone hacks you need"','Phone setup tour','Problem / solution','Before / after','Hidden features'],hooks:['Phone hacks you did not know you needed','Stop doing this on your phone','The app that fixed my biggest annoyance']}
 };
+var CATL=('Weight loss app|nutrition|weight loss,lose weight,weight-loss,fat loss,slim down,glp-1,ozempic,wegovy,bmi;'+
+'Calorie counter|nutrition|calorie,macros,food log,food diary,nutrition track,track your meals;'+
+'Intermittent fasting app|nutrition|fasting,intermittent;'+
+'Diet & meal plan app|nutrition|meal plan,diet,keto,low carb,vegan,healthy eating,protein;'+
+'Water & hydration tracker|nutrition|water intake,hydrat,drink water;'+
+'Home workout app|fitness|home workout,bodyweight,no equipment,workout at home,calisthenics;'+
+'Gym & strength training app|fitness|gym,strength,lifting,weightlifting,muscle,hypertrophy,bodybuilding,powerlifting;'+
+'Running app|fitness|running,runner,marathon,5k,10k,jogging,couch to;'+
+'Cycling app|fitness|cycling,bike ride,cyclist,indoor bike;'+
+'Yoga app|fitness|yoga,asana;'+
+'Pilates app|fitness|pilates;'+
+'Walking & step counter|fitness|step counter,pedometer,walking,daily steps;'+
+'Personal training & coaching app|fitness|personal trainer,coaching,training plan,workout plan;'+
+'Fitness tracker|fitness|fitness track,activity track,heart rate,wearable,workout;'+
+'Stretching & mobility app|fitness|stretching,mobility,flexibility;'+
+'Meditation app|mental|meditat,mindful,breathwork,breathing exercise;'+
+'Sleep app|mental|sleep,insomnia,snoring,bedtime,white noise;'+
+'Mental health & therapy app|mental|therapy,therapist,anxiety,depression,mental health,cbt,counsel;'+
+'Mood tracker & journal|mental|mood,journal,gratitude,diary,reflection;'+
+'Habit tracker|mental|habit,streak,self-improvement,discipline,routine;'+
+'Quit smoking & sobriety app|health|quit smoking,sober,sobriety,alcohol,addiction,vape,vaping;'+
+'Period & women\'s health app|health|period,menstrua,ovulat,fertility,pms,menopause;'+
+'Pregnancy app|parenting|pregnan,due date,trimester;'+
+'Medical & telehealth app|health|doctor,telehealth,telemedicine,symptom,clinic,prescription,pharmacy;'+
+'Medication reminder|health|medication,pill reminder,medicine reminder,dose;'+
+'Posture & back pain app|health|posture,back pain,physio,physiotherap;'+
+'Diabetes & blood sugar app|health|diabetes,glucose,blood sugar,insulin;'+
+'Heart & blood pressure app|health|blood pressure,heart health,ecg,cholesterol;'+
+'Skin care app|lifestyle|skin care,skincare,acne,dermatolog;'+
+'Budgeting app|finance|budget,spending,expense,save money,savings;'+
+'Investing app|finance|invest,stocks,etf,portfolio,trading,broker;'+
+'Crypto app|finance|crypto,bitcoin,ethereum,blockchain,defi,nft,web3;'+
+'Banking app|finance|bank,debit card,iban,neobank,checking account;'+
+'Payments & money transfer app|finance|send money,payments,money transfer,remittance,p2p;'+
+'Credit & debt app|finance|credit score,debt,loan,credit card;'+
+'Tax app|finance|tax,vat,tax return;'+
+'Side hustle & rewards app|finance|earn money,side hustle,cashback,get paid,rewards;'+
+'Insurance app|finance|insurance;'+
+'Invoicing & accounting software|b2b|invoice,invoicing,accounting,bookkeeping,receipts;'+
+'Dating app|dating|dating,singles,swipe,find love,matchmaking;'+
+'Couples app|dating|couple,partner,relationship,boyfriend,girlfriend,anniversary;'+
+'Friendship app|social|make friends,new friends,friendship,meet people;'+
+'Language learning app|edu|language,spanish,french,german,vocabulary,fluent,speaking practice;'+
+'Study & homework app|edu|homework,study,exam,student,flashcard,revision;'+
+'Math app|edu|math,algebra,calculus,equation;'+
+'Coding & tech learning app|edu|coding,programming,learn to code,python,javascript;'+
+'Online course app|edu|course,lessons,masterclass,learn new skills,learning;'+
+'Kids learning app|parenting|kids learn,preschool,toddler,phonics,children learn,for kids;'+
+'Reading & books app|entertainment|book,reading,audiobook,ebook,book summar;'+
+'Music lessons app|edu|piano,guitar,learn music,singing,vocal;'+
+'Brain training app|edu|brain training,brain games,memory games,iq test,cognitive;'+
+'Test prep app|edu|sat,gre,gmat,ielts,toefl,driving test,exam prep;'+
+'To-do list app|productivity|to-do,todo,tasks,checklist,reminder;'+
+'Notes app|productivity|notes,notebook,second brain,note-taking;'+
+'Calendar & planner app|productivity|calendar,planner,schedule,agenda,plan your day;'+
+'Focus & time tracking app|productivity|focus,pomodoro,time track,screen time,distraction;'+
+'Email app|productivity|email,inbox;'+
+'Presentation app|productivity|presentation,slides,pitch deck;'+
+'Jobs & career app|productivity|job,career,resume,cv,job interview,job search;'+
+'Password manager|utilities|password,passkey,vault;'+
+'Document scanner & PDF app|utilities|scanner,scan documents,pdf,e-sign;'+
+'Cloud storage & backup app|utilities|cloud storage,backup,file sync;'+
+'Keyboard app|utilities|keyboard,typing;'+
+'VPN & privacy app|utilities|vpn,privacy,ad block,adblock,tracker block;'+
+'Weather app|utilities|weather,forecast,rain radar;'+
+'Navigation & maps app|utilities|map,navigation,gps,traffic;'+
+'Translator app|utilities|translat,interpreter;'+
+'Widgets & phone customization app|utilities|widget,wallpaper,home screen,app icons,themes;'+
+'Phone cleaner & battery app|utilities|cleaner,phone storage,battery,clean up,duplicate photos;'+
+'Smart home app|utilities|smart home,thermostat,smart lights,security camera,home automation;'+
+'Calculator & converter app|utilities|calculator,converter,unit conversion;'+
+'Car & vehicle app|utilities|car,vehicle,parking,fuel,ev charging;'+
+'AI chatbot & assistant|ai|chatbot,ai assistant,chatgpt,gpt,ask ai,ai chat;'+
+'AI writing tool|ai|ai writ,writing assistant,copywrit,essay,paraphras,grammar;'+
+'AI image generator|ai|ai image,ai art,image generat,text to image,ai avatar;'+
+'AI photo editor|ai|ai photo,photo enhance,ai headshot,face swap;'+
+'AI video tool|ai|ai video,text to video,lip sync,video generat;'+
+'AI voice & audio tool|ai|ai voice,text to speech,voice clon,dubbing,transcri;'+
+'AI companion app|ai|ai companion,ai friend,ai girlfriend,ai character,roleplay;'+
+'AI agent & automation tool|ai|ai agent,automation,automate,workflow automation,no-code;'+
+'AI coding tool|ai|ai cod,code assistant,copilot,code generation;'+
+'AI homework helper|ai|homework help,math solver,scan and solve,solve any;'+
+'AI note taker & meeting assistant|ai|meeting notes,note taker,meeting assistant,meeting summar;'+
+'Photo editor|creative|photo edit,filters,presets,retouch;'+
+'Video editor|creative|video edit,video editor,transitions,reels editor,trim video;'+
+'Design tool|creative|design,graphic,logo,templates,poster,flyer;'+
+'Drawing & art app|creative|drawing,sketch,painting,illustrat;'+
+'Music production app|creative|beat,music produc,daw,recording,mixing,dj;'+
+'Camera app|creative|camera,film photo,vintage,disposable;'+
+'Creator tool|creative|creator,content creat,captions,thumbnail,hashtag,influencer,link in bio;'+
+'Social network|social|social network,community,share moments,followers;'+
+'Messaging app|social|messag,chat,group chat,video call;'+
+'Live streaming app|social|live stream,livestream,go live,streamer;'+
+'Anonymous Q&A & polls app|social|anonymous,q&a,polls,confess;'+
+'Location sharing app|social|location shar,find my friends,friends map;'+
+'Events & tickets app|social|events,meetup,party,tickets,concert,festival;'+
+'Puzzle game|games|puzzle,match 3,match-3,merge,sudoku,crossword,word game,blocks;'+
+'Casual & idle game|games|casual,arcade,idle,hyper casual,tap;'+
+'Strategy game|games|strategy,tower defense,clash,empire,kingdom;'+
+'RPG & adventure game|games|rpg,role playing,role-playing,adventure,quest,heroes;'+
+'Action & shooter game|games|shooter,battle royale,fps,action,fighting;'+
+'Racing game|games|racing,race,drift;'+
+'Simulation game|games|simulator,simulation,tycoon,life sim,farming;'+
+'Trivia & quiz game|games|trivia,quiz;'+
+'Card, board & casino game|games|card game,poker,solitaire,chess,board game,casino,slots;'+
+'Kids game|games|kids game,for kids,toddler;'+
+'Shopping & deals app|shopping|deals,coupon,discount,cashback,price drop;'+
+'Fashion app|shopping|fashion,outfit,clothing,style,wardrobe,closet;'+
+'Second-hand marketplace|shopping|second hand,second-hand,resell,thrift,marketplace,preloved;'+
+'Online store|shopping|shop,store,order now,free shipping,checkout,collection;'+
+'Beauty & makeup app|lifestyle|makeup,beauty,cosmetic,nails,hair;'+
+'Grocery app|food|grocery,groceries,supermarket;'+
+'Recipe & cooking app|food|recipe,cook,cooking,kitchen;'+
+'Food delivery app|food|food delivery,takeaway,order food;'+
+'Restaurant & reservations app|food|restaurant,reservation,dining;'+
+'Coffee & drinks app|food|coffee,cafe,cocktail,wine,beer;'+
+'Travel booking app|travel|flight,hotel,booking,cheap flights,travel deals;'+
+'Trip planner|travel|itinerary,trip plan,travel plan,road trip;'+
+'City guide & places app|travel|things to do,city guide,explore,places;'+
+'Ride & mobility app|travel|ride,taxi,scooter,car share,car rental,transit;'+
+'Outdoor & hiking app|sports|hike,hiking,trail,outdoor,camping,climbing;'+
+'Astrology & horoscope app|lifestyle|astrolog,horoscope,zodiac,tarot,birth chart;'+
+'Home & interior design app|lifestyle|interior,home design,decor,furniture;'+
+'Plant care app|lifestyle|plant care,garden,houseplant;'+
+'Self-care & affirmations app|lifestyle|self-care,self care,affirmation,wellbeing,wellness;'+
+'Faith & prayer app|lifestyle|bible,prayer,quran,faith,church,devotional;'+
+'Wedding planning app|lifestyle|wedding,bride;'+
+'Cleaning & household app|lifestyle|cleaning,chores,household,laundry;'+
+'Real estate app|lifestyle|real estate,apartment,rent,property,mortgage;'+
+'Parenting & baby app|parenting|baby,parent,newborn,mom,dad,breastfeed;'+
+'Family organizer|parenting|family,family calendar,chore chart;'+
+'Parental control app|parenting|parental control,kids safety,child safety;'+
+'Pet care app|pets|pet,dog,cat,puppy,kitten,vet;'+
+'Dog training app|pets|dog training,train your dog,puppy training;'+
+'Sports scores & news app|sports|live score,football,soccer,nba,nfl,match,league;'+
+'Fantasy sports app|sports|fantasy;'+
+'Golf app|sports|golf;'+
+'Racket sports app|sports|tennis,padel,pickleball,badminton;'+
+'Streaming & TV app|entertainment|streaming,movies,tv shows,series;'+
+'Music streaming app|entertainment|music,playlist,songs,radio;'+
+'Podcast app|entertainment|podcast,episodes;'+
+'Comics & stories app|entertainment|comic,manga,webtoon,stories,fiction;'+
+'News app|entertainment|news,headlines,newsletter;'+
+'CRM & sales software|b2b|crm,sales,pipeline,leads,prospect;'+
+'Marketing software|b2b|marketing,email marketing,seo,ads,growth;'+
+'Analytics software|b2b|analytics,dashboard,metrics,insights;'+
+'Project management tool|b2b|project management,kanban,sprint,roadmap;'+
+'Team collaboration tool|b2b|collaborat,team chat,workspace,remote team,wiki,knowledge base,your team;'+
+'Developer tool|b2b|api,developer,devops,deploy,sdk,database,hosting;'+
+'HR & recruiting software|b2b|hr,recruit,hiring,applicant,payroll,employee;'+
+'Customer support software|b2b|helpdesk,customer support,tickets,live chat,customer service;'+
+'E-commerce platform|b2b|ecommerce platform,online store builder,storefront;'+
+'Website builder|b2b|website builder,landing page,portfolio site;'+
+'Scheduling & booking software|b2b|appointment,scheduling,book a call,booking page;'+
+'Forms & surveys tool|b2b|form builder,survey,forms,feedback;'+
+'Social media management tool|b2b|schedule posts,social media manag,content calendar;'+
+'Security & compliance software|b2b|cybersecurity,compliance,soc 2,identity,security;'+
+'Legal & contracts software|b2b|contract,legal,lawyer;'+
+'Freelancer tool|b2b|freelanc,clients,proposal,timesheet;'+
+'SaaS tool|b2b|;'+
+'Mobile app|utilities|').split(';').map(function(r){var p=r.split('|');return{label:p[0],fam:p[1],kw:p[2]?p[2].split(','):[]}});
+var CATS={};CATL.forEach(function(c){var F=FAM[c.fam];c.k=c.label==='SaaS tool'?'saas':c.label==='Mobile app'?'app':c.label.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  var fm=F.formats.concat(COMMON.filter(function(x){return !(F.tool&&/Apps I can/.test(x))})).filter(function(x,i,a){return a.indexOf(x)===i});
+  CATS[c.k]={label:c.label,fam:c.fam,kw:c.kw,color:F.color,formats:fm,aud:F.aud,hooks:F.hooks}});
+/* store category -> families that fit, and the default category if no keyword matches */
+var GFAM={'health & fitness':'fitness nutrition mental health','medical':'health','finance':'finance','education':'edu','productivity':'productivity ai','business':'b2b ai productivity','lifestyle':'lifestyle dating mental','photo & video':'creative ai','video players & editors':'creative ai','social networking':'social dating','social':'social dating','communication':'social','entertainment':'entertainment','food & drink':'food nutrition','travel':'travel','travel & local':'travel','shopping':'shopping','utilities':'utilities ai','tools':'utilities ai','music':'entertainment creative','music & audio':'entertainment creative','sports':'sports','navigation':'utilities travel','maps & navigation':'utilities travel','news':'entertainment','news & magazines':'entertainment','books':'entertainment edu','books & reference':'entertainment edu','reference':'edu','graphics & design':'creative ai','art & design':'creative','weather':'utilities','developer tools':'b2b ai','kids':'parenting','dating':'dating','beauty':'lifestyle','parenting':'parenting','house & home':'lifestyle','auto & vehicles':'utilities','personalization':'utilities','events':'social','comics':'entertainment'};
+var GDEF={'health & fitness':'fitness-tracker','medical':'medical-and-telehealth-app','finance':'budgeting-app','education':'online-course-app','productivity':'to-do-list-app','business':'saas','lifestyle':'self-care-and-affirmations-app','photo & video':'photo-editor','video players & editors':'video-editor','social networking':'social-network','social':'social-network','communication':'messaging-app','entertainment':'streaming-and-tv-app','food & drink':'recipe-and-cooking-app','travel':'travel-booking-app','travel & local':'travel-booking-app','shopping':'online-store','music':'music-streaming-app','music & audio':'music-streaming-app','sports':'sports-scores-and-news-app','navigation':'navigation-and-maps-app','maps & navigation':'navigation-and-maps-app','news':'news-app','news & magazines':'news-app','books':'reading-and-books-app','books & reference':'reading-and-books-app','reference':'online-course-app','graphics & design':'design-tool','art & design':'drawing-and-art-app','weather':'weather-app','developer tools':'developer-tool','kids':'kids-learning-app','dating':'dating-app','beauty':'beauty-and-makeup-app','parenting':'parenting-and-baby-app','house & home':'home-and-interior-design-app','auto & vehicles':'car-and-vehicle-app','personalization':'widgets-and-phone-customization-app','events':'events-and-tickets-app','comics':'comics-and-stories-app'};
+var KRE={};
+function kre(w){if(!KRE[w]){var e=w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');KRE[w]=w.length<=4?new RegExp('\\b'+e+'s?\\b','g'):new RegExp('(^|[^a-z])'+e,'g')}KRE[w].lastIndex=0;return KRE[w]}
+function hits(w,s){if(!s)return 0;var m=s.match(kre(w));return m?m.length:0}
+function classify(d){
+  var name=String(d.n||'').toLowerCase(),gen=String(d.g||'').toLowerCase().trim(),gs=String(d.gs||'').toLowerCase(),desc=String(d.d||'').toLowerCase().slice(0,5000),lead=desc.slice(0,400);
+  var game=/^games?\b/.test(gen)||/\bgames?\b/.test(gs),fams=(GFAM[gen]||'').split(' '),best='',bs=0;
+  CATL.forEach(function(c){
+    if(!c.kw.length)return;
+    if(game?c.fam!=='games':(c.fam==='games'&&!/\bgame/.test(name)))return;
+    var s=0;c.kw.forEach(function(w){s+=4*hits(w,name)+2*hits(w,gs)+Math.min(3,hits(w,desc))+Math.min(2,hits(w,lead))});
+    if(s>0&&fams.indexOf(c.fam)>-1)s+=2;
+    if(s>bs){bs=s;best=c.k}
+  });
+  if(bs>=2)return best;
+  return GDEF[gen]||(game?'casual-and-idle-game':d.s==='w'||!d.s?'saas':'app');
+}
 var GEO={t1:{cpm:2.5,label:'US, UK, CA, AU'},dach:{cpm:2.0,label:'DACH (DE, AT, CH)'},eu:{cpm:1.5,label:'EU-wide'},glob:{cpm:0.8,label:'Global English'}};
 var RANGES={
   budget:{min:100,max:10000,step:10,label:'Campaign budget'},
@@ -1367,9 +1585,9 @@ var RANGES={
   len:{min:1,max:12,step:1,label:'Campaign length',hint:'Views count every week until the campaign ends, even after the budget is used up.'},
   maxb:{min:10,max:5000,step:10,label:'Max bonus per video',hint:'No video earns more bonus than this. It can be at most 90% of your budget. Creators see it before they submit.'}
 };
-var DEF={budget:500,base:9,cpm:1.5,share:60,ir:2,cr:8,arpu:50,geo:'eu',avgv:5000,maxb:1000,len:3};
+var DEF={budget:2500,base:9,cpm:1.5,share:60,ir:2,cr:8,arpu:50,geo:'eu',avgv:5000,maxb:1000,len:3};
 var DEF_URL='calai.app';
-var KNOWN={'calai.app':{name:'Cal AI',cat:'fitness',logo:'/ex-calai.jpg'}};
+var KNOWN={'calai.app':{name:'Cal AI',cat:'calorie-counter',logo:'/ex-calai.jpg'}};
 var LOGO_BAD={};
 window.__tryLogo=function(img,ok){if(!ok||img.naturalWidth<30){LOGO_BAD[img.getAttribute('data-h')]=1;img.remove()}};
 function logoImg(st){var key=String(st.url||'').trim();if(!key||LOGO_BAD[key])return '';var src=KNOWN[st.host]&&KNOWN[st.host].logo||'/api/icon?u='+encodeURIComponent(st.icon||key);return '<img alt="" data-h="'+esc(key)+'" src="'+esc(src)+'" onload="__tryLogo(this,1)" onerror="__tryLogo(this,0)">'}
@@ -1384,8 +1602,7 @@ function guess(url){
   if(m){name=decodeURIComponent(m[1]);if(/play\.google/.test(url)){var p=name.split('.');name=p.length>2?p.slice(1).join(' '):p[p.length-1]}name=name.replace(/[-_]/g,' ')}
   else name=(host.split('.')[0]||'Your app').replace(/[-_]/g,' ');
   name=name.split(' ').filter(Boolean).slice(0,3).map(function(w){return w[0].toUpperCase()+w.slice(1)}).join(' ')||'Your app';
-  var low=(host+' '+name).toLowerCase(),cat='saas';
-  for(var k in CATS){if(CATS[k].kw.some(function(w){return low.indexOf(w)>-1})){cat=k;break}}
+  var cat=classify({n:name+' '+host.replace(/\./g,' '),s:m?'a':'w'});
   if(host==='apps.apple.com')host='your App Store link';else if(host==='play.google.com')host='your Play Store link';
   if(KNOWN[host]){name=KNOWN[host].name;cat=KNOWN[host].cat}
   return{name:name,cat:cat,host:host};
@@ -1415,8 +1632,8 @@ function ec(x){x=Math.round(x*100)/100;return eur(x,x%1?2:0)}
 function calcHTML(st,m){
   return 'With a <b>'+eur(st.budget)+'</b> budget, <b>'+eur(st.base)+'</b> base pay per approved video, '+(st.btype==='ladder'?'your <b>views milestones</b>':'<b>'+eur(st.cpm,2)+'</b> per 1,000 verified views')+
     ' and an average video with around <b>'+num(st.avgv)+' views</b>, you usually get around <b>'+num(m.videos)+' approved videos</b> and <b>'+num(m.views)+' views</b> in total. '+
-    'One video then costs about '+ec(m.per)+' ('+ec(st.base)+' base + '+ec(m.bonus)+' bonus). No video earns more than <b>'+eur(maxBonus(st))+'</b> bonus, and you never pay more than your budget.* The campaign runs <b>'+st.len+(st.len===1?' month':' months')+'</b>: '+(st.bmode==='weekly'?'views keep counting until then, and bonuses are paid as long as budget is left.':'creators can submit until then, and each video\'s views are counted once, 7 days after posting.')+
-    '<small style="display:block;margin-top:8px;font-size:12.5px;line-height:1.45;color:var(--mute,#6b6880)">* With every approved video, a little budget is set aside so its bonus for about average views is covered ('+(st.btype==='ladder'?'the first milestone':'5,000 views')+', '+ec(resv(st))+'). If the video earns more, the rest comes from the free budget. What it does not need goes back into the budget once its views are counted, 7 days after posting.</small>';
+    'One video then costs about '+ec(m.per)+' ('+ec(st.base)+' base + '+ec(m.bonus)+' bonus). No video earns more than <b>'+eur(maxBonus(st))+'</b> bonus, and you never pay more than your budget. The campaign runs <b>'+st.len+(st.len===1?' month':' months')+'</b>: '+(st.bmode==='weekly'?'views keep counting until then, and bonuses are paid as long as budget is left.':'creators can submit until then, and each video\'s views are counted once, 7 days after posting.')+
+    '<small style="display:block;margin-top:8px;font-size:12.5px;line-height:1.45;color:var(--mute,#6b6880)">With every approved video, a little budget is set aside so its bonus for about average views is covered ('+(st.btype==='ladder'?'the first milestone':'5,000 views')+', '+ec(resv(st))+'). If the video earns more, the rest comes from the free budget. What it does not need goes back into the budget once its views are counted, 7 days after posting.</small>';
 }
 function hooksFor(st){return ['I tried '+st.name+' for 7 days. Honest thoughts.'].concat(CATS[st.cat].hooks)}
 function outs(st,m){
@@ -1425,7 +1642,7 @@ function outs(st,m){
     budget:eur(st.budget),base:eur(st.base),cpm:eur(st.cpm,2),
     videos:num(m.videos),views:short(m.views),viewsFull:num(m.views),basePool:eur(m.basePool),bonusPool:eur(m.bonusPool),
     inst:num(m.inst),pay:num(m.pay),rev:eur(m.rev),cpi:m.inst>=1?eur(st.budget/m.inst,2):'–',roas:st.budget>0?(m.rev/st.budget).toFixed(1)+'x':'–',cpp:m.pay>=1?eur(st.budget/m.pay,2):'–',
-    date:TODAY,campaign:(st.cname&&st.cname.trim())||st.name+' launch campaign'};
+    date:TODAY,campaign:(st.cname&&st.cname.trim())||st.name+' Test Campaign'};
 }
 function summaryText(st,m){
   var c=CATS[st.cat];
@@ -1471,7 +1688,7 @@ function phoneHTML(st,m,o){
 
 /* state */
 var st={};for(var k in DEF)st[k]=DEF[k];
-st.url=DEF_URL;st.cname='';st.fsel=[0,1];st.rsel=[0,1,4];st.lad=[[10000,25],[100000,100],[350000,300],[500000,500],[750000,700]];st.regs=['USA'];st.regx=[];
+st.url=DEF_URL;st.cname='';st.fsel=[0,1];st.rsel=[0,1,4];st.lad=[[10000,25],[100000,100],[350000,300],[500000,500],[750000,700]];st.regs=['Canada','Germany','USA'];st.regx=[];
 var g0=guess(st.url);st.name=g0.name;st.cat=g0.cat;st.host=g0.host;
 
 /* build controls */
@@ -1490,9 +1707,9 @@ $$('[data-adv]').forEach(function(el,i){
 if(!window.matchMedia||!matchMedia('(max-width:560px)').matches)$$('[data-advd]').forEach(function(d){d.open=true});
 $$('[data-urlform]').forEach(function(el){
   var btn=el.getAttribute('data-btn')||'Update report';
-  el.innerHTML='<form class="urlrow" data-form autocomplete="off" novalidate><input type="text" inputmode="url" data-url placeholder="App name, store link or website" aria-label="App name, App Store or Play Store link, or website"><button class="btn pri" type="submit">'+esc(btn)+'</button></form>';
+  el.innerHTML='<form class="urlrow" data-form autocomplete="off" novalidate><input type="text" inputmode="url" data-url placeholder="App name, store link or website" aria-label="App name, App Store or Play Store link, or website"><button class="btn pri" type="submit" data-l="'+esc(btn)+'">'+esc(btn)+'</button></form>';
 });
-$$('select[data-k="cat"]').forEach(function(s){s.innerHTML=Object.keys(CATS).map(function(k){return '<option value="'+k+'">'+CATS[k].label+'</option>'}).join('')});
+$$('select[data-k="cat"]').forEach(function(s){s.innerHTML=Object.keys(FAM).map(function(f){return '<optgroup label="'+esc(FAM[f].n)+'">'+CATL.filter(function(c){return c.fam===f}).map(function(c){return '<option value="'+c.k+'">'+esc(c.label)+'</option>'}).join('')+'</optgroup>'}).join('')});
 $$('select[data-k="geo"]').forEach(function(s){s.innerHTML=Object.keys(GEO).map(function(k){return '<option value="'+k+'">'+GEO[k].label+'</option>'}).join('')});
 $$('[data-reqs]').forEach(function(rq){rq.innerHTML=REQS.map(function(x,i){return '<label><input type="checkbox" data-ri="'+i+'">'+esc(x)+'</label>'}).join('')});
 
@@ -1537,9 +1754,24 @@ function onIn(e){
 function gen(url){
   url=String(url||'').trim();if(!url)return false;
   st.url=url;st.show='';st.icon='';sugHide();var g=guess(url);st.name=g.name;st.cat=g.cat;st.host=g.host;st.fsel=[0,1];st.cname='';
-  syncAll();update();
-  var f=$('[data-form]');if(f){f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash')}
+  syncAll();update();analyze(url);
   return true;
+}
+/* Analyze: read the store listing or website (/api/analyze), pick the category, then fill the report step by step */
+var AN=0;
+function busy(on){$$('[data-form] button[type=submit]').forEach(function(b){b.classList.toggle('busy',on);b.disabled=on;b.innerHTML=on?'<i class="spin" aria-hidden="true"></i>Analyzing':esc(b.getAttribute('data-l')||'Analyze')})}
+function steps(){var l=$$('.paper .catrow').concat($$('.paper .rsec').slice(1)),s=$('.ma-side');if(s)l.push(s);return l}
+function skel(){steps().forEach(function(s){s.classList.remove('rv');s.classList.add('ld')})}
+function reveal(){steps().forEach(function(s,i){setTimeout(function(){s.classList.remove('ld');s.classList.add('rv')},i*240)})}
+function cleanName(n){n=String(n||'').split(/\s*[:|–—]\s*|\s+-\s+/)[0].trim();return n.length>=2&&n.length<=32?n:''}
+function analyze(u){
+  var id=++AN,t0=Date.now();busy(true);skel();
+  fetch('/api/analyze?u='+encodeURIComponent(u)).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(d){
+    if(id!==AN)return;
+    if(d&&d.n){var nm=cleanName(d.n);if(nm)st.name=nm;if(d.i)st.icon=d.i;st.cat=classify(d)}
+    setTimeout(function(){if(id!==AN)return;busy(false);syncAll();update();reveal();
+      var f=$('[data-form]');if(f){f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash')}},Math.max(0,1200-(Date.now()-t0)));
+  });
 }
 
 /* milestones: remove rows, add your own */
@@ -1582,7 +1814,6 @@ root.addEventListener('click',function(e){var b=e.target.closest&&e.target.close
 root.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-bm]');if(!b)return;st.bmode=b.getAttribute('data-bm');$$('[data-bm]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-bm')===st.bmode?'true':'false')});update()});
 /* app name search: suggestions from the App Store and Google Play via our own /api/search */
 var STORE={a:'App Store',p:'Google Play',ap:'App Store · Google Play'},STOREH={a:'the App Store',p:'Google Play',ap:'the App Store and Google Play'};
-var GENRE={'Health & Fitness':'fitness','Food & Drink':'fitness','Medical':'fitness','Finance':'finance','Education':'edu','Reference':'edu'};
 var SUGC={},sugT=0,sugList=[];
 function isName(v){v=String(v||'').trim();return v.length>=2&&!/[.\/:]/.test(v)}
 function searchApps(q,cb){q=q.trim().toLowerCase();if(SUGC[q])return cb(SUGC[q]);
@@ -1593,9 +1824,8 @@ function sugShow(l){var b=sugBox();if(!b)return;sugList=l;if(!l.length){b.hidden
   b.innerHTML=l.map(function(a,i){return '<button type="button" role="option" data-sug="'+i+'"><img alt="" loading="lazy" src="/api/icon?u='+encodeURIComponent(a.i)+'" onerror="this.style.visibility=\'hidden\'"><span><b>'+esc(a.n)+'</b><small>'+(STORE[a.s]||STORE.a)+' · '+esc(a.d)+'</small></span></button>'}).join('');b.hidden=false}
 function pick(a){
   var nm=a.n.split(/\s*[:|–—]\s*|\s+-\s+/)[0].trim()||a.n;
-  st.url=a.u;st.show=nm;st.icon=a.i;st.name=nm;st.host=STOREH[a.s]||STOREH.a;st.cat=GENRE[a.g]||guess(nm+'.app').cat;st.fsel=[0,1];st.cname='';
-  sugHide();$$('[data-url]').forEach(function(i){i.value=nm});syncAll();update();
-  var f=$('[data-form]');if(f){f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash')}
+  st.url=a.u;st.show=nm;st.icon=a.i;st.name=nm;st.host=STOREH[a.s]||STOREH.a;st.cat=classify({n:a.n,g:a.g,s:a.s});st.fsel=[0,1];st.cname='';
+  sugHide();$$('[data-url]').forEach(function(i){i.value=nm});syncAll();update();analyze(a.u);
 }
 root.addEventListener('input',function(e){var t=e.target;if(!t.hasAttribute||!t.hasAttribute('data-url'))return;
   clearTimeout(sugT);var v=t.value;if(!isName(v)){sugHide();return}
@@ -1608,9 +1838,11 @@ root.addEventListener('submit',function(e){
   var f=e.target.closest&&e.target.closest('[data-form]');if(!f)return;e.preventDefault();
   var i=$('[data-url]',f),v=i?i.value:'';
   if(st.show&&v.trim()===st.show){sugHide();return}
-  if(isName(v)){searchApps(v,function(l){if(l[0])pick(l[0]);else gen(v)});return}
-  if(!gen(v)&&i)i.focus();
+  if(!build(v)&&i)i.focus();
 });
+function build(v){v=String(v||'').trim();if(!v)return false;
+  if(isName(v)){$$('[data-url]').forEach(function(i){i.value=v});sugHide();busy(true);skel();searchApps(v,function(l){if(l[0])pick(l[0]);else gen(v)});return true}
+  return gen(v)}
 root.addEventListener('click',function(e){
   var t=e.target;if(!t.closest)return;
   var b=t.closest('[data-fi]');
@@ -1619,7 +1851,7 @@ root.addEventListener('click',function(e){
   if(t.closest('[data-demo]')){say('Opens at launch.');return}
 });
 
-window.tryemBuild=function(url){gen(url)};
+window.tryemBuild=function(v){build(v)};
 syncAll();update();
 })();</script><!--/NATIVE-s6-->
 <!--NATIVE-s7--><script>(function(){
