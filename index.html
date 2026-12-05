@@ -1396,15 +1396,15 @@ var CATL=('Weight loss app|nutrition|weight loss,lose weight,weight-loss,fat los
 'Water & hydration tracker|nutrition|water intake,hydrat,drink water;'+
 'Home workout app|fitness|home workout,bodyweight,no equipment,workout at home,calisthenics;'+
 'Gym & strength training app|fitness|gym,strength,lifting,weightlifting,muscle,hypertrophy,bodybuilding,powerlifting;'+
-'Running app|fitness|running,runner,marathon,5k,10k,jogging,couch to;'+
-'Cycling app|fitness|cycling,bike ride,cyclist,indoor bike;'+
+'Running app|fitness|run,running,runner,marathon,5k,10k,jogging,couch to,pace;'+
+'Cycling app|fitness|bike,cycling,bike ride,cyclist,indoor bike;'+
 'Yoga app|fitness|yoga,asana;'+
 'Pilates app|fitness|pilates;'+
 'Walking & step counter|fitness|step counter,pedometer,walking,daily steps;'+
 'Personal training & coaching app|fitness|personal trainer,coaching,training plan,workout plan;'+
 'Fitness tracker|fitness|fitness track,activity track,heart rate,wearable,workout;'+
 'Stretching & mobility app|fitness|stretching,mobility,flexibility;'+
-'Meditation app|mental|meditat,mindful,breathwork,breathing exercise;'+
+'Meditation app|mental|meditat,mindful,breathwork,breathing exercise,stress less,calm,relax;'+
 'Sleep app|mental|sleep,insomnia,snoring,bedtime,white noise;'+
 'Mental health & therapy app|mental|therapy,therapist,anxiety,depression,mental health,cbt,counsel;'+
 'Mood tracker & journal|mental|mood,journal,gratitude,diary,reflection;'+
@@ -1421,7 +1421,7 @@ var CATL=('Weight loss app|nutrition|weight loss,lose weight,weight-loss,fat los
 'Budgeting app|finance|budget,spending,expense,save money,savings;'+
 'Investing app|finance|invest,stocks,etf,portfolio,trading,broker;'+
 'Crypto app|finance|crypto,bitcoin,ethereum,blockchain,defi,nft,web3;'+
-'Banking app|finance|bank,debit card,iban,neobank,checking account;'+
+'Banking app|finance|bank,banking,debit card,iban,neobank,checking account,spend,current account;'+
 'Payments & money transfer app|finance|send money,payments,money transfer,remittance,p2p;'+
 'Credit & debt app|finance|credit score,debt,loan,credit card;'+
 'Tax app|finance|tax,vat,tax return;'+
@@ -1441,8 +1441,8 @@ var CATL=('Weight loss app|nutrition|weight loss,lose weight,weight-loss,fat los
 'Music lessons app|edu|piano,guitar,learn music,singing,vocal;'+
 'Brain training app|edu|brain training,brain games,memory games,iq test,cognitive;'+
 'Test prep app|edu|sat,gre,gmat,ielts,toefl,driving test,exam prep;'+
-'To-do list app|productivity|to-do,todo,tasks,checklist,reminder;'+
 'Notes app|productivity|notes,notebook,second brain,note-taking;'+
+'To-do list app|productivity|to-do,todo,tasks,checklist,reminder;'+
 'Calendar & planner app|productivity|calendar,planner,schedule,agenda,plan your day;'+
 'Focus & time tracking app|productivity|focus,pomodoro,time track,screen time,distraction;'+
 'Email app|productivity|email,inbox;'+
@@ -1470,10 +1470,11 @@ var CATL=('Weight loss app|nutrition|weight loss,lose weight,weight-loss,fat los
 'AI companion app|ai|ai companion,ai friend,ai girlfriend,ai character,roleplay;'+
 'AI agent & automation tool|ai|ai agent,automation,automate,workflow automation,no-code;'+
 'AI coding tool|ai|ai cod,code assistant,copilot,code generation;'+
+'AI app & website builder|ai|app builder,build apps,build an app,website with ai,vibe cod,no code;'+
 'AI homework helper|ai|homework help,math solver,scan and solve,solve any;'+
 'AI note taker & meeting assistant|ai|meeting notes,note taker,meeting assistant,meeting summar;'+
 'Photo editor|creative|photo edit,filters,presets,retouch;'+
-'Video editor|creative|video edit,video editor,transitions,reels editor,trim video;'+
+'Video editor|creative|video,video edit,video editor,transitions,reels editor,trim video;'+
 'Design tool|creative|design,graphic,logo,templates,poster,flyer;'+
 'Drawing & art app|creative|drawing,sketch,painting,illustrat;'+
 'Music production app|creative|beat,music produc,daw,recording,mixing,dj;'+
@@ -1533,9 +1534,10 @@ var CATL=('Weight loss app|nutrition|weight loss,lose weight,weight-loss,fat los
 'Comics & stories app|entertainment|comic,manga,webtoon,stories,fiction;'+
 'News app|entertainment|news,headlines,newsletter;'+
 'CRM & sales software|b2b|crm,sales,pipeline,leads,prospect;'+
+'Payments & billing software|b2b|payment processing,online payments,billing,subscriptions,checkout,invoices,payouts;'+
 'Marketing software|b2b|marketing,email marketing,seo,ads,growth;'+
 'Analytics software|b2b|analytics,dashboard,metrics,insights;'+
-'Project management tool|b2b|project management,kanban,sprint,roadmap;'+
+'Project management tool|b2b|project management,kanban,sprint,roadmap,issue track,issues,product development,plan and build,projects;'+
 'Team collaboration tool|b2b|collaborat,team chat,workspace,remote team,wiki,knowledge base,your team;'+
 'Developer tool|b2b|api,developer,devops,deploy,sdk,database,hosting;'+
 'HR & recruiting software|b2b|hr,recruit,hiring,applicant,payroll,employee;'+
@@ -1565,8 +1567,9 @@ function classify(d){
   CATL.forEach(function(c){
     if(!c.kw.length)return;
     if(game?c.fam!=='games':(c.fam==='games'&&!/\bgame/.test(name)))return;
-    var s=0;c.kw.forEach(function(w){s+=4*hits(w,name)+2*hits(w,gs)+Math.min(3,hits(w,desc))+Math.min(2,hits(w,lead))});
+    var s=0,t=0;c.kw.forEach(function(w){s+=10*Math.min(1,hits(w,name))+3*Math.min(1,hits(w,gs));t+=Math.min(2,hits(w,desc))+Math.min(1,hits(w,lead))});s+=Math.min(7,t);
     if(s>0&&fams.indexOf(c.fam)>-1)s+=2;
+    if(s>0&&d.s==='w'&&/^(b2b|ai|productivity)$/.test(c.fam))s+=3;
     if(s>bs){bs=s;best=c.k}
   });
   if(bs>=2)return best;
