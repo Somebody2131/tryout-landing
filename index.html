@@ -536,7 +536,10 @@ footer .ft-big img{filter:none!important}
 #s3 .v5list li{display:flex;gap:10px;align-items:center;font-size:15.5px}
 #s3 .o .v5list li{color:#6b6b76}
 #s3 .n .v5list li{font-weight:500;color:var(--ink)}
-#s3 .v5list li.b{font-weight:700;color:var(--ink)}
+#s3 .v5list li.b{font-weight:700;color:var(--ink);padding:12px 14px;border-radius:12px;margin-top:6px}
+#s3 .v5list li.b u{text-decoration:none}
+#s3 .o .v5list li.b{background:#ececf0}#s3 .o .v5list li.b u{background:linear-gradient(transparent 58%,#ffd0d7 58%)}
+#s3 .n .v5list li.b{background:#fafaff;border:1px solid #ecebf2}#s3 .n .v5list li.b u{background:linear-gradient(transparent 58%,#bdf0d9 58%)}
 #s3 .v5re{border:0;background:none;text-decoration:underline;font-size:12.5px;color:var(--mute);padding:0;cursor:pointer}
 #s3 .v5foot{margin:16px 0 0;font-size:13.5px;font-weight:600;display:flex;gap:8px;align-items:center}
 #s3 .o .v5foot{color:#6b6b76}
@@ -732,6 +735,11 @@ footer .ft-big img{filter:none!important}
 #s6 .tog button[aria-pressed=true]::before,#s6 .reqs label:has(input:checked)::before{content:"\2713";color:var(--acc)}
 #s6 .reqs input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
 #s6 .reqs label:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+#s6 [data-bp]{margin-top:14px}
+#s6 [data-bp][hidden]{display:none}
+#s6 .lad{display:grid;gap:6px}
+#s6 .lad div{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:14px;color:var(--mute);background:#fff}
+#s6 .lad b{font:600 16px "Space Grotesk",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
 #s6 .bmode{margin-top:14px;display:grid;gap:6px}
 #s6 .bm-l{font-size:14px;font-weight:500;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 #s6 .bm-l span{font-size:12.5px;font-weight:600;color:var(--acc)}
@@ -782,7 +790,7 @@ footer .ft-big img{filter:none!important}
 #s6 .rsec p{color:#3d3a4f}
 #s6 .rsec .catrow{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);flex-wrap:wrap;margin-top:10px}
 #s6 .rsec .two{margin-top:4px}
-#s6 .rsum{font-size:clamp(16px,1.6vw,19px);line-height:1.6}
+#s6 .rsum{font-size:16px;line-height:1.6;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px}
 #s6 .rsum b{background:linear-gradient(transparent 60%,#e2dbff 60%);font-weight:600;color:var(--ink)}
 #s6 .rtab{width:100%;border-collapse:collapse;font-size:15px}
 #s6 .rtab td{padding:10px 0;border-bottom:1px solid var(--line)}
@@ -794,7 +802,7 @@ footer .ft-big img{filter:none!important}
 #s6 .pen{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--acc);font-weight:600}
 #s6 .pen::before{content:"";width:10px;height:10px;border:1.5px solid var(--acc);border-radius:2px 2px 2px 6px;transform:rotate(45deg) scale(.8)}
 #s6 .glass{background:rgba(255,255,255,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.95);border-radius:22px;box-shadow:0 24px 50px -36px rgba(60,40,120,.5)}
-#s6 .keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#s6 .keys{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
 #s6 .keys div{background:rgba(255,255,255,.72);border-radius:14px;padding:10px 12px}
 #s6 .keys small{display:block;font-size:12px;color:var(--mute)}
 #s6 .keys b{font:700 22px/1.15 "Space Grotesk",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -994,7 +1002,7 @@ footer .ft-big img{filter:none!important}
         <div data-w="46"><span>Wait</span><b>3–5 days</b></div>
         <div data-w="42"><span>Results</span><b>??</b></div>
       </div>
-      <ul class="v5list"><li><span class="ix"></span>Review applications</li><li><span class="ix"></span>Interview creators</li><li><span class="ix"></span>Negotiate pricing</li><li><span class="ix"></span>Guess who will perform</li><li><span class="ix"></span>Commit before seeing results</li><li class="b"><span class="ix"></span>You pay before you see a single video.</li></ul>
+      <ul class="v5list"><li><span class="ix"></span>Review applications</li><li><span class="ix"></span>Interview creators</li><li><span class="ix"></span>Negotiate pricing</li><li><span class="ix"></span>Guess who will perform</li><li><span class="ix"></span>Commit before seeing results</li><li class="b"><span class="ix"></span><span>You pay <u>before you see</u> a single video.</span></li></ul>
     </article>
     <article class="v5c n">
       <span class="tag n">Our way</span>
@@ -1004,7 +1012,7 @@ footer .ft-big img{filter:none!important}
         <div class="v5tiles"></div>
         <div style="text-align:right;margin-top:8px"><button type="button" class="v5re">Reset inbox</button></div>
       </div>
-      <ul class="v5list"><li><span class="ic"></span>Set up one open campaign</li><li><span class="ic"></span>Creators submit videos directly</li><li><span class="ic"></span>Approve content, not creators</li><li><span class="ic"></span>Reward approved videos and verified views</li><li><span class="ic"></span>Scale proven winners</li><li class="b"><span class="ic"></span>You pay base only for videos you approve.</li></ul>
+      <ul class="v5list"><li><span class="ic"></span>Set up one open campaign</li><li><span class="ic"></span>Creators submit videos directly</li><li><span class="ic"></span>Approve content, not creators</li><li><span class="ic"></span>Reward approved videos and verified views</li><li><span class="ic"></span>Scale proven winners</li><li class="b"><span class="ic"></span><span>You pay base <u>only for videos you approve</u>.</span></li></ul>
     </article>
   </div>
 </div></section><!--/NATIVE-s3-->
@@ -1077,12 +1085,12 @@ footer .ft-big img{filter:none!important}
       <section class="rsec"><span class="n">04</span><div><h4>Formats you want <span class="pen">tap to toggle</span></h4><div class="tog" data-ftog></div></div></section>
       <section class="rsec"><span class="n">05</span><div><h4>Requirements for creators</h4><div class="reqs" data-reqs></div></div></section>
       <section class="rsec"><span class="n">06</span><div><h4>Budget plan</h4>
-        <div data-ctl="budget"></div><div class="two"><div data-ctl="base"></div><div data-ctl="cpm"></div></div><div class="bmode"><div class="bm-l">Bonus payout <span>required in every campaign</span></div><div class="bm-o" role="group" aria-label="Bonus payout rule"><button type="button" data-bm="once" aria-pressed="true"><b>One-time</b><small>Views counted once, 7 days after posting</small></button><button type="button" data-bm="weekly" aria-pressed="false"><b>Ongoing</b><small>Views counted every week, paid as the video grows</small></button></div><span class="hint">The bonus is not optional. Every approved video earns it on verified views, until the bonus pool is used up.</span></div><div data-ctl="share"></div>
+        <div class="two"><div data-ctl="budget"></div><div data-ctl="base"></div></div><div class="bmode"><div class="bm-l">Bonus type <span>required in every campaign</span></div><div class="bm-o" role="group" aria-label="Bonus type"><button type="button" data-bt="cpm" aria-pressed="true"><b>CPM</b><small>Pay per 1,000 verified views</small></button><button type="button" data-bt="ladder" aria-pressed="false"><b>Milestones</b><small>Fixed payout per views milestone</small></button></div></div><div data-bp="cpm"><div data-ctl="cpm"></div></div><div data-bp="ladder" class="lad" hidden><div><span>10k+ views</span><b>€25</b></div><div><span>100k+ views</span><b>€100</b></div><div><span>350k+ views</span><b>€300</b></div><div><span>500k+ views</span><b>€500</b></div><div><span>750k+ views</span><b>€700</b></div></div><div class="bmode"><div class="bm-l">Bonus payout</div><div class="bm-o" role="group" aria-label="Bonus payout rule"><button type="button" data-bm="once" aria-pressed="true"><b>One-time</b><small>Views counted once, 7 days after posting</small></button><button type="button" data-bm="weekly" aria-pressed="false"><b>Ongoing</b><small>Views counted every week, paid as the video grows</small></button></div><span class="hint">The bonus is not optional. Every approved video earns it on verified views, until the bonus pool is used up.</span></div>
         <div class="split mini-split"><div class="a" data-w="base"><span data-o="basePool"></span>&nbsp;base</div><div class="b" data-w="bonus"><span data-o="bonusPool"></span>&nbsp;bonus</div></div>
         <table class="rtab"><tbody>
           <tr><td>Funded videos<br><small><span data-o="videos"></span> approved × <span data-o="base"></span></small></td><td class="n" data-o="basePool"></td></tr>
-          <tr><td>Bonus pool<br><small><span data-o="cpm"></span> per 1,000 verified views</small></td><td class="n" data-o="bonusPool"></td></tr>
-          <tr><td>Bonus capacity<br><small>verified views the pool can pay for</small></td><td class="n" data-o="viewsFull"></td></tr>
+          <tr><td>Bonus pool<br><small data-bsub></small></td><td class="n" data-o="bonusPool"></td></tr>
+          <tr data-caprow><td>Bonus capacity<br><small>verified views the pool can pay for</small></td><td class="n" data-o="viewsFull"></td></tr>
           <tr class="tot"><td>Campaign budget</td><td class="n" data-o="budget"></td></tr>
         </tbody></table></div></section>
       <section class="rsec"><span class="n">07</span><div><h4>Hooks and audience</h4><div class="qs" data-list="hooks" data-max="3"></div><p style="margin-top:14px" data-o="aud"></p><div class="catrow">Audience region <select data-k="geo" aria-label="Audience region"></select></div></div></section>
@@ -1091,7 +1099,7 @@ footer .ft-big img{filter:none!important}
     </article>
     <aside class="ma-side glass">
       <span class="lab">Live preview</span>
-      <div class="keys"><div><small>Videos</small><b data-o="videos"></b></div><div><small>Bonus views</small><b data-o="views"></b></div><div><small>Budget</small><b data-o="budget"></b></div></div>
+      <div class="keys"><div><small>Videos</small><b data-o="videos"></b></div><div data-bv><small>Bonus views</small><b data-o="views"></b></div><div><small>Budget</small><b data-o="budget"></b></div></div>
       <div class="s6dev"><div class="screen">
         <div class="notch"><i></i></div>
         <div class="scr-top"><span>Open briefs</span><span>Creator view</span></div>
@@ -1999,14 +2007,14 @@ function outs(st,m){
     date:TODAY,campaign:(st.cname&&st.cname.trim())||st.name+' launch campaign'};
 }
 function summaryHTML(st,m){
-  return 'With a <b>'+eur(st.budget)+'</b> budget, '+esc(st.name)+' could fund up to <b>'+num(m.videos)+' approved videos</b> at '+eur(st.base)+' base pay each ('+eur(m.basePool)+'). The remaining <b>'+eur(m.bonusPool)+'</b> becomes a bonus pool: at '+eur(st.cpm,2)+' per 1,000 verified views it can pay bonuses on up to <b>'+num(m.views)+' views</b>. Views beyond that earn no bonus. '+(st.bmode==='weekly'?'The bonus is paid every week as a video grows.':'The bonus is paid once, on the views a video has 7 days after posting.')+' You only pay base pay for videos you approve.';
+  return 'With a <b>'+eur(st.budget)+'</b> budget, '+esc(st.name)+' could fund up to <b>'+num(m.videos)+' approved videos</b> at '+eur(st.base)+' base pay each ('+eur(m.basePool)+'). The remaining <b>'+eur(m.bonusPool)+'</b> becomes a bonus pool'+(st.btype==='ladder'?'. It pays a fixed amount for each views milestone a video reaches, from <b>€25 at 10k views</b> to €700 at 750k views. When the pool is used up, no more bonuses are paid. ':': at '+eur(st.cpm,2)+' per 1,000 verified views it can pay bonuses on up to <b>'+num(m.views)+' views</b>. Views beyond that earn no bonus. ')+(st.bmode==='weekly'?'The bonus is paid every week as a video grows.':'The bonus is paid once, on the views a video has 7 days after posting.')+' You only pay base pay for videos you approve.';
 }
 function summaryText(st,m){
   var c=CATS[st.cat];
   return outs(st,m).campaign+'\n'+
   'Budget: '+eur(st.budget)+'\n'+
   'Funded videos: '+num(m.videos)+' x '+eur(st.base)+' base = '+eur(m.basePool)+'\n'+
-  'Bonus pool: '+eur(m.bonusPool)+' at '+eur(st.cpm,2)+' per 1,000 verified views = bonus capacity of up to '+num(m.views)+' views\n'+
+  'Bonus pool: '+eur(m.bonusPool)+(st.btype==='ladder'?', fixed payouts per views milestone (10k €25, 100k €100, 350k €300, 500k €500, 750k €700)':' at '+eur(st.cpm,2)+' per 1,000 verified views = bonus capacity of up to '+num(m.views)+' views')+'\n'+
   'Formats: '+st.fsel.map(function(i){return c.formats[i]}).join(', ')+'\n'+
   'Hooks: '+hooksFor(st).slice(0,3).join(' | ')+'\n'+
   'Audience: '+c.aud+' Region: '+GEO[st.geo].label;
@@ -2027,7 +2035,7 @@ function fallbackCopy(text){var ta=document.createElement('textarea');ta.value=t
 function phoneHTML(st,m,o){
   var f=CATS[st.cat].formats;
   return '<div class="head"><div class="icon" style="background:'+CATS[st.cat].color+'">'+esc(o.initial)+logoImg(st)+'</div><div><h4>'+esc(o.campaign)+'</h4><small>'+esc(o.catLabel)+'</small></div></div>'+
-    '<div class="pay"><b>'+o.base+' + '+o.cpm+'</b><span>per approved video + per 1,000 verified views</span></div>'+
+    '<div class="pay"><b>'+o.base+' + '+(st.btype==='ladder'?'milestones':o.cpm)+'</b><span>per approved video + '+(st.btype==='ladder'?'fixed payout per views milestone':'per 1,000 verified views')+'</span></div>'+
     '<div class="mini"><div><small>Funded videos</small><b>'+o.videos+'</b></div><div><small>Bonus pool</small><b>'+o.bonusPool+'</b></div></div>'+
     '<div><small>Formats</small><div class="chips" style="margin-top:4px">'+st.fsel.map(function(i){return '<span class="chip">'+esc(f[i])+'</span>'}).join('')+'</div></div>'+
     '<div><small>Requirements</small><ul style="margin-top:4px">'+(st.rsel.length?st.rsel.map(function(i){return '<li>'+esc(REQS[i])+'</li>'}).join(''):'<li>No extra requirements</li>')+'</ul></div>'+
@@ -2076,6 +2084,7 @@ function update(){
   $$('[data-ri]').forEach(function(cb){cb.checked=st.rsel.indexOf(+cb.getAttribute('data-ri'))>-1});
   $$('[data-k="cname"]').forEach(function(cn){if(cn!==document.activeElement)cn.value=o.campaign});
   $$('[data-phone]').forEach(function(p){p.innerHTML=phoneHTML(st,m,o)});
+  var lad=st.btype==='ladder';$$('[data-bt]').forEach(function(x){x.setAttribute('aria-pressed',(x.getAttribute('data-bt')==='ladder')===lad?'true':'false')});$$('[data-bp]').forEach(function(x){x.hidden=(x.getAttribute('data-bp')==='ladder')!==lad});$$('[data-caprow]').forEach(function(x){x.hidden=lad});$$('[data-bsub]').forEach(function(x){x.textContent=lad?'fixed payout per views milestone':o.cpm+' per 1,000 verified views'});$$('[data-bv]').forEach(function(x){x.hidden=lad});
   $$('input[type=range]').forEach(fill);
 }
 function onIn(e){
@@ -2102,6 +2111,8 @@ function gen(url){
   return true;
 }
 
+/* bonus type: CPM or milestone ladder */
+root.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-bt]');if(!b)return;st.btype=b.getAttribute('data-bt');update()});
 /* bonus payout rule */
 root.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-bm]');if(!b)return;st.bmode=b.getAttribute('data-bm');$$('[data-bm]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-bm')===st.bmode?'true':'false')});update()});
 /* app name search: suggestions from the App Store and Google Play via our own /api/search */
