@@ -10,22 +10,22 @@
 <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.bunny.net/css?family=inter:400,500,600|space-grotesk:500,600,700&display=swap">
 <style>
-/* Same tokens as index.html: sky gradient hero, white card, black primary button */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#09090b);--ink:light-dark(#0b0b10,#f2f2f4);--mute:light-dark(#5a5a66,#a1a1ad);--line:light-dark(#e6e6ea,#24242b);--soft:light-dark(#f5f8fe,#0f1119);--acc:light-dark(#3a6ff0,#6b95ff);--accs:light-dark(#eef3ff,#121c38);--ok:light-dark(#0a7a4a,#3fdc98);--red:light-dark(#d93d42,#f0686c)}
+/* Same tokens as index.html: pastel aurora hero, white card, black primary button */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#09090b);--ink:light-dark(#0b0b10,#f2f2f4);--mute:light-dark(#5a5a66,#a1a1ad);--line:light-dark(#e6e6ea,#24242b);--soft:light-dark(#f5f8fe,#0f1119);--acc:light-dark(#3a6ff0,#6b95ff);--accs:light-dark(#eef3ff,#121c38);--ok:light-dark(#0a7a4a,#3fdc98);--red:light-dark(#d93d42,#f0686c);--acc:light-dark(#6d5dfc,#a59bff);--ink:light-dark(#14121f,#f2f1f7);--mute:light-dark(#5a5670,#a19db8);--soft:light-dark(#f8f7fc,#100f17);--aur:linear-gradient(135deg,light-dark(#ffd9ea,#2b1630) 0%,light-dark(#dfe6ff,#161a36) 50%,light-dark(#d8fff0,#0f2a24) 100%)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100svh;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2{font-family:"Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.03em;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,4.4vw,52px);font-weight:600}
 p{margin:0}
-.sky{position:relative;overflow:hidden;min-height:100svh;padding:0 max(5vw,16px) 64px;background:linear-gradient(180deg,light-dark(#3a6ff0,#0e1d47) 0%,light-dark(#5b8bf4,#1a3577) 38%,light-dark(#a9c5fa,#2a4a92) 66%,var(--bg) 100%)}
-.sky::before{content:"";position:absolute;inset:-20%;background:radial-gradient(40% 35% at 20% 30%,rgba(255,170,220,.35),transparent 70%),radial-gradient(35% 30% at 80% 20%,rgba(150,255,220,.28),transparent 70%);animation:aur 18s ease-in-out infinite alternate;pointer-events:none}
-@keyframes aur{to{transform:translate3d(4%,3%,0) scale(1.08)}}
-@media(prefers-reduced-motion:reduce){.sky::before{animation:none}}
+.sky{position:relative;overflow:hidden;background:var(--aur)}
+.sky::before{content:"";position:absolute;inset:-20%;pointer-events:none;z-index:0;background:radial-gradient(38% 42% at 20% 30%,light-dark(rgba(255,170,215,.55),rgba(160,60,130,.35)),transparent 70%),radial-gradient(40% 45% at 80% 25%,light-dark(rgba(170,180,255,.55),rgba(70,80,190,.35)),transparent 70%),radial-gradient(42% 40% at 60% 80%,light-dark(rgba(160,245,215,.5),rgba(30,130,100,.3)),transparent 70%);filter:blur(40px)}
+.sky::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none;z-index:0}
 .sky>*{position:relative;z-index:1}
+.sky{min-height:100svh;padding:0 max(5vw,16px) 64px}
 nav{height:76px;display:flex;align-items:center;max-width:1240px;margin:0 auto}
 .logo{display:flex;align-items:center;gap:9px;text-decoration:none}
 .logo img{display:block}
-.logoimg{filter:brightness(0) invert(1)}
+.logoimg{display:block;height:27px;width:auto}
 .card{max-width:640px;margin:clamp(24px,6vw,72px) auto 0;background:var(--bg);border-radius:24px;padding:clamp(24px,4vw,40px);box-shadow:0 30px 60px -30px rgba(20,30,80,.45),0 0 0 1px var(--line)}
 .pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);margin-bottom:18px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--mute)}
