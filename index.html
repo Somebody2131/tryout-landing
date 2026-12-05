@@ -1175,7 +1175,7 @@ footer .ft-big img{filter:none!important}
     <div class="s7-col">
       <div class="s7-head">
         <span class="s7-eye">Early access</span>
-        <h2 id="s7h">Be one of the first 25.</h2>
+        <h2 id="s7h">Be one of the first 30.</h2>
         <p>6 months of Tryem. €99 instead of €594.</p>
       </div>
 
@@ -1190,7 +1190,7 @@ footer .ft-big img{filter:none!important}
         <ul class="s7-checks">
           <li>6 months from launch day</li>
           <li>No automatic renewal</li><li>Full refund before launch</li>
-          <li>Auto refund if not live by January 31, 2027</li><li>Max 25 founding spots</li>
+          <li>Auto refund if not live by January 31, 2027</li><li>Max 30 founding spots</li>
         </ul>
         <div class="s7-spots" hidden>
           <span class="s7-pill"><i></i><span class="s7-spots-t"></span></span>
@@ -1226,9 +1226,10 @@ footer .ft-big img{filter:none!important}
       </div>
 
       <div class="s7-faqbox" id="s7-faq">
+        <div style="text-align:center;margin-bottom:6px"><span class="s7-eye">Frequently asked questions</span></div>
         <h3>Questions, answered</h3>
         <div class="s7-faq">
-          <details name="s7faq"><summary>What if Tryem does not launch?</summary><p>You get the full €99 back. Ask any time before launch, and if we have not launched by January 31, 2027, every founding member is refunded automatically.</p></details>
+          <details name="s7faq" open><summary>What if Tryem does not launch?</summary><p>You get the full €99 back. Ask any time before launch, and if we have not launched by January 31, 2027, every founding member is refunded automatically.</p></details>
           <details name="s7faq"><summary>When do my six months start?</summary><p>On launch day, not on the day you pay. Founding members get the exact date by email before launch.</p></details>
           <details name="s7faq"><summary>What do I get for €99?</summary><p>Six months of the Starter plan. After launch Starter is planned at €99 per month, so six months would be €594. Starter: 1 active campaign, up to 100 approved videos per month, 1 seat, 1 app. Scale (€199/month): 3 active campaigns, up to 500 approved videos per month, 3 seats, 3 apps, priority support. Unlimited (€399/month): unlimited campaigns, videos and apps, 10 seats, priority support.</p></details>
           <details name="s7faq"><summary>What happens after six months?</summary><p>Nothing renews automatically. Renewal terms are confirmed by email before launch, and you only continue if you opt in.</p></details>
@@ -1543,7 +1544,8 @@ const CONFIG={
   checkoutUrl:'https://buy.stripe.com/00w8wP9HUd8AdmI7Vm4AU01', // LIVE Stripe Payment Link (Kevin 5.12.: live, VAT model confirmed, no Stripe Tax)
   testCheckoutUrl:'https://buy.stripe.com/test_eVq9ATbMxglj7isfUP2wU00', // Stripe sandbox, used on localhost or with ?stripe=test
   spotsEndpoint:'https://cposhwktbpptcxenxygd.supabase.co/functions/v1/tryem/spots', // GET {sold}; test mode adds ?test=1
-  foundingLimit:25,
+  foundingLimit:30,
+  reserved:5, // spots already promised to invited founders (paid outside the public link)
   launchText:'Planned for mid to late December 2026. Founding members get the confirmed date by email.'
 };
 
@@ -1760,7 +1762,7 @@ reviewRender();
 $('#launchTxt').textContent=CONFIG.launchText;
 let soldOut=false;
 if(CONFIG.spotsEndpoint){fetch(CONFIG.spotsEndpoint+(TEST?'?test=1':'')).then(r=>r.ok?r.json():Promise.reject()).then(d=>{const left=Math.max(0,CONFIG.foundingLimit-(+d.sold||0));
-  $('#spots').textContent=left>0?`${left} of ${CONFIG.foundingLimit} founding spots left.`:'All 25 founding spots are taken. Join the launch list below.';
+  $('#spots').textContent=left>0?`${left} of ${CONFIG.foundingLimit} founding spots left.`:'All 30 founding spots are taken. Join the launch list below.';
   if(left<=0){soldOut=true;$('#buy').disabled=true;$('#buy').textContent='Founding spots sold out'}}).catch(()=>{})}
 function showNote(el,cls,t){el.className='note show '+cls;el.textContent=t}
 $('#buy').addEventListener('click',()=>{
@@ -2290,7 +2292,8 @@ var C=(typeof CONFIG!=='undefined')?CONFIG:{
   checkoutUrl:'https://buy.stripe.com/00w8wP9HUd8AdmI7Vm4AU01',
   testCheckoutUrl:'https://buy.stripe.com/test_eVq9ATbMxglj7isfUP2wU00',
   spotsEndpoint:'https://cposhwktbpptcxenxygd.supabase.co/functions/v1/tryem/spots',
-  foundingLimit:25
+  foundingLimit:30,
+  reserved:5 /* spots already promised to invited founders (paid outside the public link) */
 };
 var IS_TEST=(typeof TEST!=='undefined')?TEST:(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||qs.get('stripe')==='test');
 var U=(typeof utm!=='undefined')?utm:(function(){
@@ -2301,12 +2304,12 @@ var U=(typeof utm!=='undefined')?utm:(function(){
   return u;
 })();
 function tr(ev,p){try{if(typeof track==='function')track(ev,p||{})}catch(e){}}
-var LIMIT=+C.foundingLimit||25;
+var LIMIT=+C.foundingLimit||30;
 
 /* Spots */
 var buy=q('#s7-buy'),soldOut=false;
 if(C.spotsEndpoint){fetch(C.spotsEndpoint+(IS_TEST?'?test=1':'')).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(d){
-  var sold=Math.min(LIMIT,Math.max(0,+d.sold||0)),left=Math.max(0,LIMIT-sold);
+  var sold=Math.min(LIMIT,(+C.reserved||0)+Math.max(0,+d.sold||0)),left=Math.max(0,LIMIT-sold);
   var box=q('.s7-spots');
   q('.s7-spots-t').textContent=left+' of '+LIMIT+' founding spots left';
   box.hidden=false;
