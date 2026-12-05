@@ -2149,7 +2149,7 @@ function searchApps(q,cb){q=q.trim().toLowerCase();if(SUGC[q])return cb(SUGC[q])
 function sugBox(){var f=$('[data-form]');if(!f)return null;var b=$('.sug',f);if(!b){b=document.createElement('div');b.className='sug';b.hidden=true;b.setAttribute('role','listbox');f.appendChild(b)}return b}
 function sugHide(){var b=sugBox();if(b)b.hidden=true}
 function sugShow(l){var b=sugBox();if(!b)return;sugList=l;if(!l.length){b.hidden=true;return}
-  b.innerHTML=l.map(function(a,i){return '<button type="button" role="option" data-sug="'+i+'"><img alt="" loading="lazy" src="/api/icon?u='+encodeURIComponent(a.i)+'" onerror="this.style.visibility=\'hidden\'"><span><b>'+esc(a.n)+'</b><small>'+esc(a.d)+' · '+(STORE[a.s]||STORE.a)+'</small></span></button>'}).join('');b.hidden=false}
+  b.innerHTML=l.map(function(a,i){return '<button type="button" role="option" data-sug="'+i+'"><img alt="" loading="lazy" src="/api/icon?u='+encodeURIComponent(a.i)+'" onerror="this.style.visibility=\'hidden\'"><span><b>'+esc(a.n)+'</b><small>'+(STORE[a.s]||STORE.a)+' · '+esc(a.d)+'</small></span></button>'}).join('');b.hidden=false}
 function pick(a){
   var nm=a.n.split(/\s*[:|–—]\s*|\s+-\s+/)[0].trim()||a.n;
   st.url=a.u;st.show=nm;st.icon=a.i;st.name=nm;st.host=STOREH[a.s]||STOREH.a;st.cat=GENRE[a.g]||guess(nm+'.app').cat;st.fsel=[0,1];st.cname='';
