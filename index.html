@@ -466,6 +466,15 @@ footer{border-top:none;padding:0;overflow:hidden}
 .ec-qa h3{font-size:16px;margin:0 0 6px}.ec-qa p{margin:0;color:var(--mute);font-size:15px}.ec-qa b{color:var(--ink)}
 @media(max-width:900px){.ec-qa{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.ec-qa,.ec-stats{grid-template-columns:1fr}}
+
+/* Redesign live test (Kevin 5.12.): sections 3-7 as switchable finalists, old sections hidden but kept for JS */
+#compare,#economics,#how,#simulator,#marketplace,#dashboard,#creators,#pricing,#waitlist,#faq,main>section[style]{display:none!important}
+.rd-sw{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;padding:14px 12px 6px;font-size:13px}
+.rd-sw .lbl{color:var(--mute,#5a5670);margin-right:4px}
+.rd-sw button{border:1px solid #ecebf2;background:#fff;color:#14121f;border-radius:999px;padding:6px 12px;font:inherit;cursor:pointer}
+.rd-sw button.on{background:#14121f;color:#fff;border-color:#14121f}
+.rd-sw input{border:1px solid #ecebf2;border-radius:999px;padding:6px 12px;font:inherit;width:170px}
+.rd-fw iframe{display:block;width:100%;border:0;height:700px}
 </style>
 </head>
 <body>
@@ -508,6 +517,7 @@ footer{border-top:none;padding:0;overflow:hidden}
   </div>
 </section>
 
+<div id="rd"></div>
 <section class="band c3" id="compare" aria-labelledby="c3h">
   <div class="wrap">
     <div class="hw-head"><h2 id="c3h">Your best creator might be the one you would never hire.</h2><p>Stop judging creators by their profiles. Start judging them by their results.</p></div>
@@ -1053,6 +1063,39 @@ $('#wlForm').addEventListener('submit',async e=>{
   finally{btn.disabled=false;btn.textContent='Notify Me at Launch'}
 });
 }
+</script>
+<script>
+/* Redesign live test (Kevin 5.12.) */
+(function(){
+var test=new URLSearchParams(location.search).get('stripe')==='test';
+var S=[
+ {id:'s3',t:'Section 3',f:'s3b',o:[['A','fa'],['B','fb'],['C','fc']]},
+ {id:'s4',t:'Section 4',f:'s4',o:[['2','v2'],['4','v4'],['10','v10']]},
+ {id:'s5',t:'Section 5',f:'s5',o:[['7','v7']]},
+ {id:'s6',t:'Section 6',f:'s6b',o:[['Mix A','mixA'],['Mix B','mixB'],['Mix C','mixC']],url:1},
+ {id:'s7',t:'Section 7',f:'s7b',o:[['A','optA'],['B','optB']]}
+];
+var rd=document.getElementById('rd');if(!rd)return;var frames={};
+S.forEach(function(s,i){
+ var box=document.createElement('section');box.id=s.id;
+ var sw=document.createElement('div');sw.className='rd-sw';sw.innerHTML='<span class="lbl">'+s.t+'</span>';
+ var fw=document.createElement('div');fw.className='rd-fw';var fr=document.createElement('iframe');fr.title=s.t;fw.appendChild(fr);frames[i]=fr;
+ function load(o){fr.src='/preview/'+s.f+'?fid='+i+'&only='+o[1]+(test?'&stripe=test':'');fr.dataset.mix=o[0].replace('Mix ','')}
+ if(s.o.length>1)s.o.forEach(function(o,j){var b=document.createElement('button');b.type='button';b.textContent=o[0];if(!j)b.className='on';b.onclick=function(){sw.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');load(o)};sw.appendChild(b)});
+ if(s.url){var inp=document.createElement('input');inp.placeholder='Your app link';inp.value='duolingo.com';var go=document.createElement('button');go.type='button';go.textContent='Build';
+  var send=function(){fr.contentWindow&&fr.contentWindow.postMessage({tryUrl:inp.value||'duolingo.com',mix:fr.dataset.mix},'*')};
+  go.onclick=send;inp.onkeydown=function(e){if(e.key==='Enter')send()};fr.addEventListener('load',function(){setTimeout(send,300)});sw.appendChild(inp);sw.appendChild(go);
+  window.rdS6=function(v){inp.value=v;send()}}
+ box.appendChild(sw);box.appendChild(fw);rd.appendChild(box);load(s.o[0]);
+});
+function goTo(id){var el=document.getElementById(id);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-70,behavior:'smooth'})}
+var GO={'#top':'top','#how':'how-it-works','#how-it-works':'how-it-works','#compare':'s3','#marketplace':'s4','#simulator':'s6','#economics':'s6','#s6':'s6','#pricing':'s7','#waitlist':'s7','#early-access':'s7','#faq':'s7','#founding':'s7'};
+window.addEventListener('message',function(e){var d=e.data;if(!d)return;
+ if(d.frameH&&frames[d.fid]!=null){frames[d.fid].style.height=Math.max(200,d.frameH)+'px';return}
+ if(d.go){goTo(GO[d.go]||'s7');if(d.tryUrl&&window.rdS6)window.rdS6(d.tryUrl)}});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href');if(GO[h]&&h!=='#top'){e.preventDefault();goTo(GO[h])}},true);
+var hf=document.getElementById('heroForm');if(hf)hf.addEventListener('submit',function(e){var v=(document.getElementById('heroUrl')||{}).value;if(!v||!v.trim())return;e.preventDefault();e.stopImmediatePropagation();try{track('hero_url_submit')}catch(_){}goTo('s6');window.rdS6&&window.rdS6(v.trim())},true);
+})();
 </script>
 </body>
 </html>
