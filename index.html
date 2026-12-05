@@ -1002,7 +1002,7 @@ footer .ft-big img{filter:none!important}
       <div class="v5in">
         <div class="v5bar"><span>Campaign inbox*</span><span>Approved <b class="v5a">0</b> · base <b class="v5p">€0</b> · views bonus <b class="v5b">€0</b></span></div>
         <div class="v5tiles"></div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px"><small style="font-size:12px;color:var(--mute,#6b6880);text-align:left">* €10 base and €1 CPM per approved video</small><button type="button" class="v5re" style="white-space:nowrap;flex:none">Reset inbox</button></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px"><small style="font-size:12px;color:var(--mute,#6b6880);text-align:left">* €9 base and €1.50 CPM per approved video, bonus max €1,000</small><button type="button" class="v5re" style="white-space:nowrap;flex:none">Reset inbox</button></div>
       </div>
       <ul class="v5list"><li><span class="ic"></span>Set up one open campaign</li><li><span class="ic"></span>Creators submit videos directly</li><li><span class="ic"></span>Approve content, not creators</li><li><span class="ic"></span>Reward approved videos and verified views</li><li><span class="ic"></span>Scale proven winners</li><li class="b"><span class="ic"></span><span>You only pay for videos you approve.</span></li></ul>
     </article>
@@ -1753,12 +1753,12 @@ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').mat
 function onView(el,fn){if(!el)return;if(!('IntersectionObserver' in window)){fn();return}var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();fn()}},{threshold:.4});io.observe(el)}
 var fun=$$('.v5fun div');fun.forEach(function(d){d.style.width='100%'});
 onView($('.v5fun'),function(){fun.forEach(function(d,i){setTimeout(function(){d.style.width=d.getAttribute('data-w')+'%'},reduce?0:i*120)})});
-var BASE=10,wrap=$('.v5tiles'),ca=$('.v5a'),cp=$('.v5p');
-var HD=['@_jamielwolf','@charlotte.ugc','@juliet.stevenson_'],VW=[50000,187000,890000],CPM=1,cb=r.querySelector('.v5b');function eur(x){return '€'+x.toLocaleString('en-US')}
+var BASE=9,wrap=$('.v5tiles'),ca=$('.v5a'),cp=$('.v5p');
+var HD=['@_jamielwolf','@charlotte.ugc','@juliet.stevenson_'],VW=[50000,187000,890000],CPM=1.5,cb=r.querySelector('.v5b');function eur(x){return '€'+x.toLocaleString('en-US')}
 function count(){var ok=$$('.v5t.ok'),n=ok.length,b=0;ok.forEach(function(t){b+=+t.getAttribute('data-bonus')});if(ca)ca.textContent=n;if(cp)cp.textContent=eur(n*BASE);if(cb)cb.textContent=eur(b)}
 function build(){if(!wrap)return;wrap.innerHTML='';HD.forEach(function(h,i){var t=document.createElement('div');t.className='v5t';
  t.innerHTML='<video muted loop playsinline autoplay preload="metadata" poster="/clips/u'+(i+1)+'.jpg" src="/clips/u'+(i+1)+'.mp4"></video><span class="tp"><span class="hd"></span></span><span class="bw"><span class="vw"></span><span class="st"></span><span class="bt"><button type="button" class="ps" aria-label="Pass"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="#14121f" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" class="ap" aria-label="Approve"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></span>';
- var bonus=VW[i]/1000*CPM;t.setAttribute('data-bonus',bonus);t.querySelector('.vw').textContent=Math.round(VW[i]/1000)+'k views';t.querySelector('.hd').innerHTML=h.replace(/\./g,'.<wbr>');var st=t.querySelector('.st'),v=t.querySelector('video');if(v){v.muted=true}
+ var bonus=Math.min(1000,Math.round(VW[i]/1000*CPM));t.setAttribute('data-bonus',bonus);t.querySelector('.vw').textContent=Math.round(VW[i]/1000)+'k views';t.querySelector('.hd').innerHTML=h.replace(/\./g,'.<wbr>');var st=t.querySelector('.st'),v=t.querySelector('video');if(v){v.muted=true}
  t.querySelector('.ap').addEventListener('click',function(){t.classList.add('ok');st.innerHTML='<i>+€'+BASE+' base</i><i>+'+eur(bonus)+' views</i>';count()});
  t.querySelector('.ps').addEventListener('click',function(){t.classList.add('no');st.innerHTML='<i>Passed · €0</i>';if(v)v.pause();count()});
  wrap.appendChild(t)});count()}
