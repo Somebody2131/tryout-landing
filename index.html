@@ -784,8 +784,8 @@ function sim(){
 $('#simForm').addEventListener('submit',e=>{e.preventDefault();const g=guess($('#sUrl').value.trim()||'yourapp.com');simName=g.name;sCat.value=g.cat;sim();track('simulator_interaction',{field:'url',category:g.cat});toast('Concept built from your URL. Simulator: your site was not fetched.')});
 $('#heroForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#heroUrl').value.trim();if(!v){$('#heroUrl').focus();return}
   track('hero_url_submit');$('#sUrl').value=v;$('#simForm').requestSubmit();document.querySelector('#simulator').scrollIntoView({behavior:reduce?'auto':'smooth'})});
-{const hi=$('#heroUrl'),L=['stride-fitness.app','apps.apple.com/app/ledgerly','notewise.io','lingoloop.com','play.google.com/store/apps/sleepwell'];
- if(!reduce){let li=0,ci=0,del=false;const tick=()=>{if(document.activeElement!==hi&&!hi.value){const t=L[li];if(!del){ci++;if(ci>t.length){del=true;setTimeout(tick,1400);return}}else{ci--;if(ci===0){del=false;li=(li+1)%L.length}}hi.placeholder=t.slice(0,ci)+'|'}else hi.placeholder='Paste your App Store link or website…';setTimeout(tick,del?35:75)};tick()}}
+{const hi=$('#heroUrl'),L=['Paste your App Store or Play Store link','Enter your SaaS website'];
+ if(!reduce){let li=0,ci=0,del=false;const tick=()=>{if(document.activeElement!==hi&&!hi.value){const t=L[li];if(!del){ci++;if(ci>t.length){del=true;setTimeout(tick,1400);return}}else{ci--;if(ci===0){del=false;li=(li+1)%L.length}}hi.placeholder=t.slice(0,ci)+(ci<t.length?'|':'…')}else hi.placeholder='Paste your App Store link or website…';setTimeout(tick,del?35:75)};tick()}}
 const touched=new Set();
 function touch(f){if(!touched.has(f)){touched.add(f);track('simulator_interaction',{field:f})}}
 ids.forEach(i=>$('#'+i).addEventListener('input',()=>{sim();touch(i)}));
