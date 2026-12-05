@@ -22,8 +22,8 @@ new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tryem - Discover talent. Scale winners.</title>
 <meta name="description" content="Launch open creator campaigns for your app. Creators join without applications. You approve videos, not people. Base pay per approved video plus bonuses on verified views. Pre-launch: founding member access €99 for six months.">
-<meta property="og:title" content="Tryem - Test 20 creators for the price of one.">
-<meta property="og:description" content="Open creator campaigns for mobile apps and SaaS. Discover, test and scale winning creators without reviewing a single application.">
+<meta property="og:title" content="Tryem - Launch creator campaigns. Approve videos, not creators.">
+<meta property="og:description" content="Set your rate, views bonus, requirements and countries. Creators everywhere submit, you only pay for approved videos.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#dfe6ff">
@@ -1131,6 +1131,7 @@ footer .ft-big img{filter:none!important}
           </div>
           <label class="s7-lb" for="s7-em">My best email</label>
           <input type="email" id="s7-em" name="email" placeholder="you@company.com" autocomplete="email" required>
+          <input class="s7-hp" type="text" name="company_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <button class="s7-btn pri" type="submit">Notify me at launch</button>
           <div class="s7-err" role="alert"></div>
           <small>We only use your email to tell you about the launch.</small>
@@ -1673,7 +1674,7 @@ buy.addEventListener('click',function(){
 });
 
 /* Waitlist (same flow as the page's #wlForm) */
-var form=q('.s7-form'),ok=q('.s7-ok'),input=q('#s7-em'),err=q('.s7-err'),sub=form.querySelector('button[type=submit]');
+var T0=Date.now();var form=q('.s7-form'),ok=q('.s7-ok'),input=q('#s7-em'),err=q('.s7-err'),sub=form.querySelector('button[type=submit]');
 var EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function fail(t){err.textContent=t}
 function done(head){q('.s7-okh').textContent=head;q('.s7-okm').textContent='We will email you once, at launch.';form.reset();form.hidden=true;ok.hidden=false}
@@ -1684,7 +1685,7 @@ form.addEventListener('submit',function(e){
   err.textContent='';input.removeAttribute('aria-invalid');
   if(!C.waitlistEndpoint){fail('That did not save. Please try again in a moment.');return}
   sub.disabled=true;sub.textContent='Saving…';
-  fetch(C.waitlistEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,role:role,utm:U})})
+  fetch(C.waitlistEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,role:role,utm:U,hp:(form.querySelector('.s7-hp')||{}).value||'',t:Date.now()-T0})})
   .then(function(res){if(!res.ok)throw new Error(res.status);return res.json().catch(function(){return {}})})
   .then(function(d){
     if(d&&d.status==='already'){done('You are already on the list.');return}
@@ -1700,5 +1701,6 @@ ok.querySelector('button').addEventListener('click',function(){ok.hidden=true;fo
 var items=qa('.s7-faq details');
 items.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)items.forEach(function(o){if(o!==d)o.open=false})})});
 })();</script><!--/NATIVE-s7-->
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
