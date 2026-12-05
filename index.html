@@ -732,6 +732,15 @@ footer .ft-big img{filter:none!important}
 #s6 .reqs{display:grid;gap:6px}
 #s6 .reqs label{display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer}
 #s6 .reqs input{width:18px;height:18px;accent-color:var(--acc);flex:none}
+#s6 .bmode{margin-top:14px;display:grid;gap:6px}
+#s6 .bm-l{font-size:14px;font-weight:500;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#s6 .bm-l span{font-size:12.5px;font-weight:600;color:var(--acc)}
+#s6 .bm-o{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#s6 .bm-o button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;display:grid;gap:2px}
+#s6 .bm-o b{font-size:14px;font-weight:600}
+#s6 .bm-o small{font-size:12.5px;color:var(--mute);line-height:1.35}
+#s6 .bm-o button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset;background:var(--accs)}
+@media(max-width:520px){#s6 .bm-o{grid-template-columns:minmax(0,1fr)}}
 #s6 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
 #s6 .two .ctl:nth-child(2){margin-top:0}
 @media(max-width:520px){#s6 .two{grid-template-columns:minmax(0,1fr)}#s6 .two .ctl:nth-child(2){margin-top:14px}}
@@ -1066,7 +1075,7 @@ footer .ft-big img{filter:none!important}
       <section class="rsec"><span class="n">04</span><div><h4>Formats you want <span class="pen">tap to toggle</span></h4><div class="tog" data-ftog></div></div></section>
       <section class="rsec"><span class="n">05</span><div><h4>Requirements for creators</h4><div class="reqs" data-reqs></div></div></section>
       <section class="rsec"><span class="n">06</span><div><h4>Budget plan</h4>
-        <div data-ctl="budget"></div><div class="two"><div data-ctl="base"></div><div data-ctl="cpm"></div></div><div data-ctl="share"></div>
+        <div data-ctl="budget"></div><div class="two"><div data-ctl="base"></div><div data-ctl="cpm"></div></div><div class="bmode"><div class="bm-l">Bonus payout <span>required in every campaign</span></div><div class="bm-o" role="group" aria-label="Bonus payout rule"><button type="button" data-bm="once" aria-pressed="true"><b>One-time</b><small>Views counted once, 7 days after posting</small></button><button type="button" data-bm="weekly" aria-pressed="false"><b>Ongoing</b><small>Views counted every week, paid as the video grows</small></button></div><span class="hint">The bonus is not optional. Every approved video earns it on verified views, until the bonus pool is used up.</span></div><div data-ctl="share"></div>
         <div class="split mini-split"><div class="a" data-w="base"><span data-o="basePool"></span>&nbsp;base</div><div class="b" data-w="bonus"><span data-o="bonusPool"></span>&nbsp;bonus</div></div>
         <table class="rtab"><tbody>
           <tr><td>Funded videos<br><small><span data-o="videos"></span> approved × <span data-o="base"></span></small></td><td class="n" data-o="basePool"></td></tr>
@@ -1988,7 +1997,7 @@ function outs(st,m){
     date:TODAY,campaign:(st.cname&&st.cname.trim())||st.name+' launch campaign'};
 }
 function summaryHTML(st,m){
-  return 'With a <b>'+eur(st.budget)+'</b> budget, '+esc(st.name)+' could fund up to <b>'+num(m.videos)+' approved videos</b> at '+eur(st.base)+' base pay each ('+eur(m.basePool)+'). The remaining <b>'+eur(m.bonusPool)+'</b> becomes a bonus pool: at '+eur(st.cpm,2)+' per 1,000 verified views it can pay bonuses on up to <b>'+num(m.views)+' views</b>. Views beyond that earn no bonus. You only pay base pay for videos you approve.';
+  return 'With a <b>'+eur(st.budget)+'</b> budget, '+esc(st.name)+' could fund up to <b>'+num(m.videos)+' approved videos</b> at '+eur(st.base)+' base pay each ('+eur(m.basePool)+'). The remaining <b>'+eur(m.bonusPool)+'</b> becomes a bonus pool: at '+eur(st.cpm,2)+' per 1,000 verified views it can pay bonuses on up to <b>'+num(m.views)+' views</b>. Views beyond that earn no bonus. '+(st.bmode==='weekly'?'The bonus is paid every week as a video grows.':'The bonus is paid once, on the views a video has 7 days after posting.')+' You only pay base pay for videos you approve.';
 }
 function summaryText(st,m){
   var c=CATS[st.cat];
@@ -2091,6 +2100,8 @@ function gen(url){
   return true;
 }
 
+/* bonus payout rule */
+root.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-bm]');if(!b)return;st.bmode=b.getAttribute('data-bm');$$('[data-bm]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-bm')===st.bmode?'true':'false')});update()});
 /* app name search: suggestions from the App Store and Google Play via our own /api/search */
 var STORE={a:'App Store',p:'Google Play',ap:'App Store · Google Play'},STOREH={a:'the App Store',p:'Google Play',ap:'the App Store and Google Play'};
 var GENRE={'Health & Fitness':'fitness','Food & Drink':'fitness','Medical':'fitness','Finance':'finance','Education':'edu','Reference':'edu'};
