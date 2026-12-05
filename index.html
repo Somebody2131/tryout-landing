@@ -633,6 +633,18 @@ footer .ft-big img{filter:none!important}
 #s5 .s5q-ch span{font-size:13px;color:var(--mute);align-self:center;margin-right:4px}
 #s5 .s5q-ch button{font:500 13px Inter,sans-serif;border:1px solid #ecebf2;background:#fff;border-radius:99px;padding:6px 12px;cursor:pointer;color:var(--ink)}
 #s5 .s5q-ch button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#s5 .s5m{max-width:460px;margin:clamp(40px,6vw,64px) auto 0;text-align:center}
+#s5 .s5m h3{font:600 clamp(22px,2.6vw,28px)/1.15 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0;color:var(--ink)}
+#s5 .s5m>p{margin:8px auto 0;color:var(--mute);font-size:15px}
+#s5 .s5m-rows{display:grid;gap:6px;margin-top:20px;text-align:left}
+#s5 .s5m-rows div{display:flex;justify-content:space-between;align-items:center;border:1px solid #ecebf2;border-radius:14px;padding:11px 16px;font-size:14.5px;color:var(--mute);background:#fff;transition:background .15s,border-color .15s}
+#s5 .s5m-rows div b{font:600 17px "Space Grotesk",sans-serif;color:#14121f;font-variant-numeric:tabular-nums}
+#s5 .s5m-rows .done{background:#f1efff;border-color:#ddd8ff}
+#s5 .s5m-rows .on{background:#14121f;border-color:#14121f;color:#cfcbe0}
+#s5 .s5m-rows .on b{color:#fff}
+#s5 .s5m-sl{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px;align-items:center;margin-top:16px}
+#s5 .s5m-sl input{width:100%;margin:0;height:24px;accent-color:#6d5dfc}
+#s5 .s5m-sl b{font:600 15px "Space Grotesk",sans-serif;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 #s5 .s5q-sm{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:14px;color:var(--mute)}
 #s5 .s5q-sm b{color:var(--ink);font-weight:600}
 @media(max-width:600px){#s5 .s5q-eq{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}#s5 .s5q-op{text-align:center;font-size:20px;line-height:1}#s5 .s5q-t{min-width:0;padding:14px}}
@@ -967,7 +979,7 @@ footer .ft-big img{filter:none!important}
   <div class="s5q-eq" aria-live="polite">
     <div class="s5q-t"><span class="n">€10</span><small>approved video</small></div>
     <div class="s5q-op">+</div>
-    <div class="s5q-t bon"><span class="n" data-o="bonus">€24</span><small><span data-o="views">12,000</span> views × €2 / 1k</small></div>
+    <div class="s5q-t bon"><span class="n" data-o="bonus">€24</span><small>€2 per 1,000 views (CPM)</small></div>
     <div class="s5q-op">=</div>
     <div class="s5q-t tot"><span class="n" data-o="total">€34</span><small>paid to the creator</small></div>
   </div>
@@ -977,6 +989,19 @@ footer .ft-big img{filter:none!important}
     <button type="button" data-v="12000" aria-pressed="true">12k</button>
     <button type="button" data-v="50000" aria-pressed="false">50k</button>
     <button type="button" data-v="100000" aria-pressed="false">100k</button>
+  </div>
+  <div class="s5m">
+    <h3>Or pay per milestone.</h3>
+    <p>Nothing under 10k views. Then a fixed payout for each views milestone a video reaches.</p>
+    <div class="s5m-rows" aria-live="polite">
+      <div><span>0–10k views</span><b>€0</b></div>
+      <div><span>10k–100k views</span><b>€25</b></div>
+      <div><span>100k–350k views</span><b>€100</b></div>
+      <div><span>350k–500k views</span><b>€300</b></div>
+      <div><span>500k–750k views</span><b>€500</b></div>
+      <div><span>750k+ views</span><b>€700</b></div>
+    </div>
+    <div class="s5m-sl"><input type="range" min="0" max="1000000" step="5000" value="200000" aria-label="Verified views"><b>200k views</b></div>
   </div>
   <div class="s5q-sm"><span><b>No</b> applications</span><span><b>No</b> follower minimum</span><span><b>Clear</b> requirements</span><span>After €500: <b>spend, views, CPM, top formats</b></span></div>
 </div></section><!--/NATIVE-s5-->
@@ -1835,6 +1860,15 @@ Array.prototype.forEach.call(bs,function(b){b.addEventListener('click',function(
  if(oB)oB.textContent=eur(bonus);if(oV)oV.textContent=v.toLocaleString('en-US');if(oT)oT.textContent=eur(10+bonus);
 })});
 })();
+(function(){
+var r=document.querySelector('#s5 .s5m');if(!r)return;
+var F=[0,10000,100000,350000,500000,750000],rows=r.querySelectorAll('.s5m-rows div'),sl=r.querySelector('input'),out=r.querySelector('.s5m-sl b');
+function up(){var v=+sl.value,k=0;F.forEach(function(f,i){if(v>=f)k=i});
+ Array.prototype.forEach.call(rows,function(d,i){d.classList.toggle('on',i===k);d.classList.toggle('done',i<k)});
+ out.textContent=(v>=1e6?(v/1e6)+'M':v>=1000?(v/1000)+'k':v)+' views'}
+sl.addEventListener('input',up);up();
+})();
+
 </script><!--/NATIVE-s5-->
 <!--NATIVE-s6--><script>(function(){
 'use strict';
