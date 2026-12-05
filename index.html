@@ -808,6 +808,7 @@ footer .ft-big img{filter:none!important}
 #s6 .crow>div:nth-child(2){flex:1;min-width:0;display:grid;gap:1px}
 #s6 .crow b{font:700 14px/1.2 "Space Grotesk",sans-serif}
 #s6 .crow.cl{opacity:.55}
+#s6 .crow .cbar{display:block;height:5px;border-radius:99px;background:var(--line,#e7e5ef);overflow:hidden;margin-top:5px}#s6 .crow .cbar i{display:block;height:100%;border-radius:inherit;background:#1f9d6b}#s6 .crow.cl .cbar i{background:#14121f}
 #s6 .scr .chip.op{background:#e7f7ef;border-color:#bfe8d4;color:#0d7a54;font-weight:600}
 #s6 .copen{border:1px solid var(--line);border-radius:14px;padding:12px 10px;display:grid;gap:10px}
 #s6 .copen .head>div:nth-child(2){flex:1;min-width:0}
@@ -2115,8 +2116,8 @@ function copy(text){
 function fallbackCopy(text){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();say(ok?'Summary copied.':'Copy not available in this browser.')}
 function phoneHTML(st,m,o){
   var f=CATS[st.cat].formats;
-  return '<div class="crow cl"><div class="icon" style="background:#58cc02">D</div><div><b>Duolingo</b><small>€50,000 budget</small></div><span class="chip">Closed</span></div>'+
-    '<div class="crow"><div class="icon" style="background:#ff5a7a">L</div><div><b>Lovable</b><small>€120,000 of €180,000 budget</small></div><span class="chip op">Open</span></div>'+
+  return '<div class="crow cl"><div class="icon" style="background:#58cc02">D</div><div><b>Duolingo</b><small>€50,000 budget</small><span class="cbar" role="img" aria-label="Budget used up"><i style="width:100%"></i></span></div><span class="chip">Closed</span></div>'+
+    '<div class="crow"><div class="icon" style="background:#ff5a7a">L</div><div><b>Lovable</b><small>€120,000 of €180,000 budget</small><span class="cbar" role="img" aria-label="€120,000 of €180,000 budget used"><i style="width:67%"></i></span></div><span class="chip op">Running</span></div>'+
     '<div class="copen"><div class="head"><div class="icon" style="background:'+CATS[st.cat].color+'">'+esc(o.initial)+logoImg(st)+'</div><div><h4>'+esc(o.campaign)+'</h4><small>'+esc(o.catLabel)+'</small></div><span class="chip op">Open</span></div>'+
     '<div class="pay"><b>'+o.base+' + '+(st.btype==='ladder'?'milestones':o.cpm)+'</b><span>per approved video + '+(st.btype==='ladder'?'fixed payout per views milestone':'per 1,000 verified views')+', max '+eur(maxBonus(st))+' bonus per video</span></div>'+
     '<div><small>Formats</small><div class="chips" style="margin-top:4px">'+st.fsel.map(function(i){return '<span class="chip">'+esc(f[i])+'</span>'}).join('')+'</div></div>'+
