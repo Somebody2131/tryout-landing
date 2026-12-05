@@ -480,7 +480,7 @@ footer{border-top:none;padding:0;overflow:hidden}
 
 .rd-fw iframe{background:transparent}
 /* Footer black/white (Kevin 5.12.) */
-footer{background:#0b0b10;color:#fff;border-radius:18px 18px 0 0;margin-top:clamp(40px,6vw,80px)}
+footer{background:#0b0b10;color:#fff;border-radius:18px 18px 0 0;margin-top:-18px;position:relative;z-index:1}
 footer .ft-top{border-top-color:rgba(255,255,255,.14)}
 footer .ft-row,footer .ft-links a,footer .ft-ck,footer .ft-row a,footer .ft-note{color:rgba(255,255,255,.72)!important}
 footer .ft-links a:hover,footer .ft-row a:hover,footer .ft-ck:hover{color:#fff!important}
@@ -629,10 +629,17 @@ footer .ft-big img{filter:none!important}
 #s5 .s5q-t.tot .n{color:#fff}
 #s5 .s5q-t.tot small{color:#cfcbe0}
 #s5 .s5q-op{align-self:center;font:600 28px "Space Grotesk",sans-serif;color:var(--mute)}
-#s5 .s5q-ch{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:18px}
+#s5 .s5q-ch{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin-top:18px}
 #s5 .s5q-ch span{font-size:13px;color:var(--mute);align-self:center;margin-right:4px}
 #s5 .s5q-ch button{font:500 13px Inter,sans-serif;border:1px solid #ecebf2;background:#fff;border-radius:99px;padding:6px 12px;cursor:pointer;color:var(--ink)}
 #s5 .s5q-ch button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#s5 .s5q-ch+.s5q-ch{margin-top:10px}
+#s5 .s5q-ch[data-k]>span{min-width:128px;text-align:right}
+#s5 .s5q-cu{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--acc);border-radius:99px;padding:2px 12px;font:500 14px Inter,sans-serif;background:#fff;color:#14121f}
+#s5 .s5q-cu[hidden]{display:none}
+#s5 .s5q-cu input{width:74px;border:0;outline:0;background:transparent;font:500 16px Inter,sans-serif;color:#14121f;padding:2px 0;-moz-appearance:textfield;appearance:textfield}
+#s5 .s5q-cu input::-webkit-outer-spin-button,#s5 .s5q-cu input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+@media(max-width:600px){#s5 .s5q-ch[data-k]>span{min-width:0;width:100%;text-align:center;margin:0 0 2px}#s5 .s5q-ch+.s5q-ch{margin-top:14px}}
 #s5 .s5m{max-width:460px;margin:clamp(40px,6vw,64px) auto 0;text-align:center}
 #s5 .s5m h3{font:600 clamp(22px,2.6vw,28px)/1.15 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0;color:var(--ink)}
 #s5 .s5m>p{margin:8px auto 0;color:var(--mute);font-size:15px}
@@ -643,7 +650,7 @@ footer .ft-big img{filter:none!important}
 #s5 .s5m-rows .on{background:#14121f;border-color:#14121f;color:#cfcbe0}
 #s5 .s5m-rows .on b{color:#fff}
 #s5 .s5m-sl{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px;align-items:center;margin-top:16px}
-#s5 .s5m-sl input{width:100%;margin:0;height:24px;accent-color:#6d5dfc}
+#s5 .s5m-sl input{width:100%;margin:0}
 #s5 .s5m-sl b{font:600 15px "Space Grotesk",sans-serif;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 #s5 .s5q-sm{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:14px;color:var(--mute)}
 #s5 .s5q-sm b{color:var(--ink);font-weight:600}
@@ -676,6 +683,15 @@ footer .ft-big img{filter:none!important}
 #s6 .urlrow{display:flex;gap:8px;flex-wrap:wrap}
 #s6 .urlrow input{flex:1 1 200px;font:16px Inter,sans-serif;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
 #s6 .urlrow input:focus,#s6 select:focus,#s6 input[type=text]:focus{outline:2px solid var(--acc);outline-offset:0;border-color:transparent}
+#s6 .urlrow{position:relative}
+#s6 .sug{position:absolute;left:0;right:0;top:100%;margin-top:6px;z-index:30;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -18px rgba(20,18,31,.35);padding:6px;display:grid;gap:2px}
+#s6 .sug[hidden]{display:none}
+#s6 .sug button{display:flex;gap:10px;align-items:center;text-align:left;border:0;background:transparent;padding:8px;border-radius:10px;cursor:pointer;font:inherit;color:#14121f;min-width:0;width:100%}
+#s6 .sug button:hover,#s6 .sug button:focus-visible{background:#f1efff;outline:0}
+#s6 .sug img{width:38px;height:38px;border-radius:9px;flex:none;background:#f1efff}
+#s6 .sug span{min-width:0;display:grid}
+#s6 .sug b{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#s6 .sug small{font-size:12.5px;color:#5a5670;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #s6 .urlrow .btn{flex:none}
 @media(max-width:420px){#s6 .urlrow .btn{flex:1 1 100%}}
 #s6 select{font:15px Inter,sans-serif;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);max-width:100%}
@@ -787,7 +803,7 @@ footer .ft-big img{filter:none!important}
 @media(max-width:560px){#s6 .rsec{grid-template-columns:minmax(0,1fr)}#s6 .r4-meta{grid-template-columns:minmax(0,1fr)}}
 </style><!--/NATIVE-s6-->
 <!--NATIVE-s7--><style>
-#s7{--s7card:light-dark(#fff,#1a1924);--s7in:light-dark(#fff,#1a1924);--s7inl:light-dark(#dcdae6,#3a3848);--s7on:light-dark(#fff,#14121f);background:var(--aur)}
+#s7{--s7card:light-dark(#fff,#1a1924);--s7in:light-dark(#fff,#1a1924);--s7inl:light-dark(#dcdae6,#3a3848);--s7on:light-dark(#fff,#14121f);background:var(--aur);border-radius:18px 18px 0 0;padding-bottom:calc(clamp(56px,8vw,112px) + 18px)}
 #s7 .s7-col{max-width:720px;margin:0 auto}
 #s7 .s7-head{text-align:center}
 #s7 .s7-eye{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
@@ -852,6 +868,14 @@ footer .ft-big img{filter:none!important}
 /* faq */
 #s7 .s7-faqbox{margin-top:clamp(32px,5vw,52px);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,28px);background:var(--soft)}
 #s7 .s7-faqbox h3{font-size:22px;font-weight:600;margin-bottom:10px}
+@media(min-width:920px){
+#s7 .s7-col{max-width:1060px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 20px;align-items:stretch}
+#s7 .s7-head,#s7 .s7-faqbox{grid-column:1/-1}
+#s7 .s7-or{display:none}
+#s7 .s7-list{margin-top:clamp(28px,4vw,44px);display:flex;flex-direction:column;justify-content:center}
+#s7 .s7-faqbox{width:100%;max-width:880px;margin-left:auto;margin-right:auto}
+}
+
 #s7 .s7-faq details{border-bottom:1px solid var(--line)}
 #s7 .s7-faq details:first-child{border-top:1px solid var(--line)}
 #s7 .s7-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:44px;padding:14px 2px;font-weight:600;font-size:15.5px;color:var(--ink)}
@@ -887,6 +911,7 @@ footer .ft-big img{filter:none!important}
 .hw-art .n-stack{display:grid;gap:6px}
 .hw-art .n-stack .n-note{padding:7px 10px}
 .hw-art .n-stack .n-note:nth-child(2){opacity:.92}.hw-art .n-stack .n-note:nth-child(3){opacity:.8}
+.hw-art .n-ic.im{background:none;overflow:hidden}.hw-art .n-ic.im img{width:100%;height:100%;display:block;object-fit:cover}
 .hw-art .n-ic.rc{background:#f2545b;color:#fff;font:700 10px/1 "Space Grotesk",sans-serif;letter-spacing:.02em}
 .hw-art .n-stack.s3 .n-note{opacity:1}
 .hw-art .n-more{text-align:center;font-size:11px;font-weight:600;color:#4a4660;margin-top:2px}
@@ -937,11 +962,11 @@ footer .ft-big img{filter:none!important}
     <div class="hw-head"><h2 id="hwh">How does it work?</h2><p>Three simple steps. No creator hunting.</p></div>
     <div class="hw-grid">
       <article class="hw-card"><svg class="hw-ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><h3>1. Set up a campaign</h3><p>Set your budget, what creators should promote, and how much they earn per approved video and per 1,000 views.</p>
-        <div class="hw-art a1 n9" aria-hidden="true"><div class="n-lock"><div class="n-time">9:41</div><div class="n-note "><span class="n-ic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 6.5h10M10 6.5V15" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span><div class="n-tx"><div class="n-hd"><b>Campaign live</b><span>now</span></div><p>€500 budget · €10 per approved video<br>€2 per 1k views</p></div></div></div></div></article>
+        <div class="hw-art a1 n9" aria-hidden="true"><div class="n-lock"><div class="n-time">9:41</div><div class="n-note "><span class="n-ic im"><img src="/apple-touch-icon.png" alt="" width="26" height="26"></span><div class="n-tx"><div class="n-hd"><b>Campaign live</b><span>now</span></div><p>€500 budget · €10 per approved video<br>€2 per 1k views</p></div></div></div></div></article>
       <article class="hw-card"><svg class="hw-ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/></svg><h3>2. Get videos</h3><p>Creators start submitting videos for your product. No searching, no interviews, no approving creators upfront. You only review the videos.</p>
-        <div class="hw-art a2 n9" aria-hidden="true"><div class="n-stack"><div class="n-note "><span class="n-ic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 6.5h10M10 6.5V15" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span><div class="n-tx"><div class="n-hd"><b>New video from @mila.moves</b><span>now</span></div><p>Tap to review · 0:24</p></div></div><div class="n-note "><span class="n-ic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 6.5h10M10 6.5V15" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span><div class="n-tx"><div class="n-hd"><b>New video from @jonas.cooks</b><span>2m</span></div><p>Tap to review · 0:31</p></div></div><div class="n-note "><span class="n-ic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 6.5h10M10 6.5V15" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span><div class="n-tx"><div class="n-hd"><b>New video from @ana.fit</b><span>5m</span></div><p>Tap to review · 0:18</p></div></div><div class="n-more">+27 more · 30 videos</div></div></div></article>
+        <div class="hw-art a2 n9" aria-hidden="true"><div class="n-stack"><div class="n-note "><span class="n-ic im"><img src="/apple-touch-icon.png" alt="" width="26" height="26"></span><div class="n-tx"><div class="n-hd"><b>New video from @mila.moves</b><span>now</span></div><p>Tap to review · 0:24</p></div></div><div class="n-note "><span class="n-ic im"><img src="/apple-touch-icon.png" alt="" width="26" height="26"></span><div class="n-tx"><div class="n-hd"><b>New video from @jonas.cooks</b><span>2m</span></div><p>Tap to review · 0:31</p></div></div><div class="n-note "><span class="n-ic im"><img src="/apple-touch-icon.png" alt="" width="26" height="26"></span><div class="n-tx"><div class="n-hd"><b>New video from @ana.fit</b><span>5m</span></div><p>Tap to review · 0:18</p></div></div><div class="n-more">+27 more · 30 videos</div></div></div></article>
       <article class="hw-card"><svg class="hw-ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><h3>3. Scale the winners</h3><p>Approve the videos you like. Creators earn a base fee plus bonuses for verified views, so you quickly see who performs and work with them again.</p>
-        <div class="hw-art a3 n9" aria-hidden="true"><div class="n-stack s3"><div class="n-note "><span class="n-ic rc">RC</span><div class="n-tx"><div class="n-hd"><b>New subscriber</b><span>now</span></div><p>RevenueCat · €59.99 yearly</p></div></div><div class="n-note "><span class="n-ic rc">RC</span><div class="n-tx"><div class="n-hd"><b>New trial started</b><span>2m</span></div><p>RevenueCat · 7-day free trial</p></div></div><div class="n-note "><span class="n-ic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 6.5h10M10 6.5V15" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span><div class="n-tx"><div class="n-hd"><b>Creator paid</b><span>5m</span></div><p>€12 to @mila.moves</p></div></div></div></div></article>
+        <div class="hw-art a3 n9" aria-hidden="true"><div class="n-stack s3"><div class="n-note "><span class="n-ic im"><img src="/ex-stripe.png" alt="" width="26" height="26"></span><div class="n-tx"><div class="n-hd"><b>New subscriber</b><span>now</span></div><p>Stripe · €59.99 yearly</p></div></div><div class="n-note "><span class="n-ic im"><img src="/ex-revenuecat.png" alt="" width="26" height="26"></span><div class="n-tx"><div class="n-hd"><b>New trial started</b><span>2m</span></div><p>RevenueCat · 7-day free trial</p></div></div><div class="n-note "><span class="n-ic im"><img src="/apple-touch-icon.png" alt="" width="26" height="26"></span><div class="n-tx"><div class="n-hd"><b>Creator paid</b><span>5m</span></div><p>€12 to @mila.moves</p></div></div></div></div></article>
     </div>
   </div>
 </section>
@@ -977,18 +1002,42 @@ footer .ft-big img{filter:none!important}
 <!--NATIVE-s5--><section id="s5" class="band" aria-labelledby="s5h"><div class="wrap">
   <div class="s5q-sh"><h2 id="s5h">Built fair. Measured clearly.</h2><p>Creators submit to your one open campaign.<br>You approve videos, not people.</p></div>
   <div class="s5q-eq" aria-live="polite">
-    <div class="s5q-t"><span class="n">€10</span><small>approved video</small></div>
+    <div class="s5q-t"><span class="n" data-o="base">€10</span><small>approved video</small></div>
     <div class="s5q-op">+</div>
-    <div class="s5q-t bon"><span class="n" data-o="bonus">€24</span><small>€2 per 1,000 views (CPM)</small></div>
+    <div class="s5q-t bon"><span class="n" data-o="bonus">€24</span><small><span data-o="cpm">€2</span> per 1,000 views (CPM)</small></div>
     <div class="s5q-op">=</div>
     <div class="s5q-t tot"><span class="n" data-o="total">€34</span><small>paid to the creator</small></div>
   </div>
-  <div class="s5q-ch" role="group" aria-label="Verified views"><span>Verified views:</span>
+  <div class="s5q-ch" role="group" aria-label="Base per approved video" data-k="base"><span>Base per video:</span>
+    <button type="button" data-v="5" aria-pressed="false">€5</button>
+    <button type="button" data-v="7" aria-pressed="false">€7</button>
+    <button type="button" data-v="10" aria-pressed="true">€10</button>
+    <button type="button" data-v="12" aria-pressed="false">€12</button>
+    <button type="button" data-v="15" aria-pressed="false">€15</button>
+    <button type="button" data-v="17" aria-pressed="false">€17</button>
+    <button type="button" data-v="20" aria-pressed="false">€20</button>
+    <button type="button" data-custom aria-pressed="false">Custom</button>
+    <label class="s5q-cu" hidden>€<input type="number" min="1" max="500" step="1" inputmode="decimal" aria-label="Custom base per approved video"></label>
+  </div>
+  <div class="s5q-ch" role="group" aria-label="CPM per 1,000 views" data-k="cpm"><span>CPM per 1k views:</span>
+    <button type="button" data-v="0.5" aria-pressed="false">€0.50</button>
+    <button type="button" data-v="1" aria-pressed="false">€1</button>
+    <button type="button" data-v="1.5" aria-pressed="false">€1.50</button>
+    <button type="button" data-v="2" aria-pressed="true">€2</button>
+    <button type="button" data-v="2.5" aria-pressed="false">€2.50</button>
+    <button type="button" data-v="3" aria-pressed="false">€3</button>
+    <button type="button" data-v="3.5" aria-pressed="false">€3.50</button>
+    <button type="button" data-custom aria-pressed="false">Custom</button>
+    <label class="s5q-cu" hidden>€<input type="number" min="0.1" max="20" step="0.1" inputmode="decimal" aria-label="Custom cpm per 1,000 views"></label>
+  </div>
+  <div class="s5q-ch" role="group" aria-label="Verified views" data-k="views"><span>Verified views:</span>
     <button type="button" data-v="0" aria-pressed="false">0</button>
     <button type="button" data-v="5000" aria-pressed="false">5k</button>
     <button type="button" data-v="12000" aria-pressed="true">12k</button>
     <button type="button" data-v="50000" aria-pressed="false">50k</button>
     <button type="button" data-v="100000" aria-pressed="false">100k</button>
+    <button type="button" data-custom aria-pressed="false">Custom</button>
+    <label class="s5q-cu" hidden><input type="number" min="0" max="10000000" step="1000" inputmode="decimal" aria-label="Custom verified views"></label>
   </div>
   <div class="s5m">
     <h3>Or pay per milestone.</h3>
@@ -1389,7 +1438,6 @@ footer .ft-big img{filter:none!important}
 <footer>
   <div class="ft">
     <div class="ft-top">
-      <a class="ft-pill" href="#pricing" data-cta="footer_pill"><i aria-hidden="true"></i>Pre-launch · Founding spots open ↗</a>
       <div class="ft-links" role="navigation" aria-label="Footer">
         <a href="#how">How it works</a><a href="#simulator">Simulator</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><button class="ft-ck" type="button" onclick="openCookies()">Cookie settings</button>
       </div>
@@ -1852,20 +1900,30 @@ render();
 <!--NATIVE-s5--><script>
 (function(){
 var r=document.getElementById('s5');if(!r)return;
-var bs=r.querySelectorAll('.s5q-ch button'),oB=r.querySelector('[data-o=bonus]'),oV=r.querySelector('[data-o=views]'),oT=r.querySelector('[data-o=total]');
-function eur(x){return '€'+(Math.round(x*100)/100).toLocaleString('en-US')}
-Array.prototype.forEach.call(bs,function(b){b.addEventListener('click',function(){
- var v=+b.getAttribute('data-v'),bonus=v/1000*2;
- Array.prototype.forEach.call(bs,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
- if(oB)oB.textContent=eur(bonus);if(oV)oV.textContent=v.toLocaleString('en-US');if(oT)oT.textContent=eur(10+bonus);
-})});
+var S={base:10,cpm:2,views:12000},LIM={base:[1,500],cpm:[0.1,20],views:[0,10000000]};
+var gs=r.querySelectorAll('.s5q-ch[data-k]');
+function eur(x){x=Math.round(x*100)/100;return '€'+(x%1===0?x.toLocaleString('en-US'):x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}))}
+function show(){var bonus=S.views/1000*S.cpm,T={base:eur(S.base),cpm:eur(S.cpm),bonus:eur(bonus),total:eur(S.base+bonus)};
+ Array.prototype.forEach.call(r.querySelectorAll('.s5q-eq [data-o]'),function(e){e.textContent=T[e.getAttribute('data-o')]})}
+Array.prototype.forEach.call(gs,function(g){
+ var k=g.getAttribute('data-k'),bs=g.querySelectorAll('button'),cu=g.querySelector('.s5q-cu'),inp=cu.querySelector('input');
+ function press(b){Array.prototype.forEach.call(bs,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})}
+ Array.prototype.forEach.call(bs,function(b){b.addEventListener('click',function(){
+  press(b);
+  if(b.hasAttribute('data-custom')){cu.hidden=false;inp.value=S[k];inp.focus();inp.select()}
+  else{cu.hidden=true;S[k]=+b.getAttribute('data-v');show()}
+ })});
+ inp.addEventListener('input',function(){var v=parseFloat(inp.value);if(isNaN(v))return;S[k]=Math.min(LIM[k][1],Math.max(LIM[k][0],v));show()});
+ inp.addEventListener('change',function(){inp.value=S[k]});
+});
+show();
 })();
 (function(){
 var r=document.querySelector('#s5 .s5m');if(!r)return;
 var F=[0,10000,100000,350000,500000,750000],rows=r.querySelectorAll('.s5m-rows div'),sl=r.querySelector('input'),out=r.querySelector('.s5m-sl b');
 function up(){var v=+sl.value,k=0;F.forEach(function(f,i){if(v>=f)k=i});
  Array.prototype.forEach.call(rows,function(d,i){d.classList.toggle('on',i===k);d.classList.toggle('done',i<k)});
- out.textContent=(v>=1e6?(v/1e6)+'M':v>=1000?(v/1000)+'k':v)+' views'}
+ sl.style.setProperty('--p',(v/1e6*100)+'%');out.textContent=(v>=1e6?(v/1e6)+'M':v>=1000?(v/1000)+'k':v)+' views'}
 sl.addEventListener('input',up);up();
 })();
 
@@ -1903,8 +1961,8 @@ var DEF={budget:500,base:10,cpm:2,share:60,ir:1.5,cr:5,arpu:40,geo:'dach'};
 var DEF_URL='calai.app';
 var KNOWN={'calai.app':{name:'Cal AI',cat:'fitness',logo:'/ex-calai.jpg'}};
 var LOGO_BAD={};
-window.__tryLogo=function(img,ok){if(!ok||img.naturalWidth<32){LOGO_BAD[img.getAttribute('data-h')]=1;img.remove()}};
-function logoImg(host){if(!host||host.indexOf(' ')>-1||host.indexOf('.')<0||LOGO_BAD[host])return '';var src=KNOWN[host]&&KNOWN[host].logo||'https://www.google.com/s2/favicons?sz=128&domain='+encodeURIComponent(host);return '<img alt="" data-h="'+esc(host)+'" src="'+esc(src)+'" onload="__tryLogo(this,1)" onerror="__tryLogo(this,0)">'}
+window.__tryLogo=function(img,ok){if(!ok||img.naturalWidth<30){LOGO_BAD[img.getAttribute('data-h')]=1;img.remove()}};
+function logoImg(st){var key=String(st.url||'').trim();if(!key||LOGO_BAD[key])return '';var src=KNOWN[st.host]&&KNOWN[st.host].logo||'/api/icon?u='+encodeURIComponent(st.icon||key);return '<img alt="" data-h="'+esc(key)+'" src="'+esc(src)+'" onload="__tryLogo(this,1)" onerror="__tryLogo(this,0)">'}
 var REQS=['Show the app in the first 5 seconds','Vertical video, 15–45 s','Captions on','Mention the free plan or trial','Disclose #ad where required'];
 
 function guess(url){
@@ -1967,7 +2025,7 @@ function copy(text){
 function fallbackCopy(text){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();say(ok?'Summary copied.':'Copy not available in this browser.')}
 function phoneHTML(st,m,o){
   var f=CATS[st.cat].formats;
-  return '<div class="head"><div class="icon" style="background:'+CATS[st.cat].color+'">'+esc(o.initial)+logoImg(st.host)+'</div><div><h4>'+esc(o.campaign)+'</h4><small>'+esc(o.catLabel)+'</small></div></div>'+
+  return '<div class="head"><div class="icon" style="background:'+CATS[st.cat].color+'">'+esc(o.initial)+logoImg(st)+'</div><div><h4>'+esc(o.campaign)+'</h4><small>'+esc(o.catLabel)+'</small></div></div>'+
     '<div class="pay"><b>'+o.base+' + '+o.cpm+'</b><span>per approved video + per 1,000 verified views</span></div>'+
     '<div class="mini"><div><small>Funded videos</small><b>'+o.videos+'</b></div><div><small>Bonus pool</small><b>'+o.bonusPool+'</b></div></div>'+
     '<div><small>Formats</small><div class="chips" style="margin-top:4px">'+st.fsel.map(function(i){return '<span class="chip">'+esc(f[i])+'</span>'}).join('')+'</div></div>'+
@@ -1995,7 +2053,7 @@ $$('[data-adv]').forEach(function(el,i){
 });
 $$('[data-urlform]').forEach(function(el){
   var btn=el.getAttribute('data-btn')||'Update report';
-  el.innerHTML='<form class="urlrow" data-form autocomplete="off" novalidate><input type="text" inputmode="url" data-url placeholder="https://yourapp.com" aria-label="App Store link or website"><button class="btn pri" type="submit">'+esc(btn)+'</button></form>';
+  el.innerHTML='<form class="urlrow" data-form autocomplete="off" novalidate><input type="text" inputmode="url" data-url placeholder="App name, store link or website" aria-label="App name, App Store or Play Store link, or website"><button class="btn pri" type="submit">'+esc(btn)+'</button></form>';
 });
 $$('select[data-k="cat"]').forEach(function(s){s.innerHTML=Object.keys(CATS).map(function(k){return '<option value="'+k+'">'+CATS[k].label+'</option>'}).join('')});
 $$('select[data-k="geo"]').forEach(function(s){s.innerHTML=Object.keys(GEO).map(function(k){return '<option value="'+k+'">'+GEO[k].label+'</option>'}).join('')});
@@ -2003,7 +2061,7 @@ $$('[data-reqs]').forEach(function(rq){rq.innerHTML=REQS.map(function(x,i){retur
 
 function syncAll(){
   $$('[data-k]').forEach(function(i){var k=i.getAttribute('data-k');if(i===document.activeElement&&i.type!=='range')return;if(st[k]!==undefined)i.value=st[k]});
-  $$('[data-url]').forEach(function(i){if(i!==document.activeElement)i.value=st.url});
+  $$('[data-url]').forEach(function(i){if(i!==document.activeElement)i.value=st.show||st.url});
 }
 function update(){
   var m=calc(st),o=outs(st,m),c=CATS[st.cat],f=c.formats;
@@ -2037,15 +2095,41 @@ function onIn(e){
 }
 function gen(url){
   url=String(url||'').trim();if(!url)return false;
-  st.url=url;var g=guess(url);st.name=g.name;st.cat=g.cat;st.host=g.host;st.fsel=[0,1];st.cname='';
+  st.url=url;st.show='';st.icon='';sugHide();var g=guess(url);st.name=g.name;st.cat=g.cat;st.host=g.host;st.fsel=[0,1];st.cname='';
   syncAll();update();
   var f=$('[data-form]');if(f){f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash')}
   return true;
 }
+
+/* app name search: suggestions from the App Store via our own /api/search */
+var GENRE={'Health & Fitness':'fitness','Food & Drink':'fitness','Medical':'fitness','Finance':'finance','Education':'edu','Reference':'edu'};
+var SUGC={},sugT=0,sugList=[];
+function isName(v){v=String(v||'').trim();return v.length>=2&&!/[.\/:]/.test(v)}
+function searchApps(q,cb){q=q.trim().toLowerCase();if(SUGC[q])return cb(SUGC[q]);
+  fetch('/api/search?q='+encodeURIComponent(q)).then(function(r){return r.ok?r.json():[]}).then(function(l){if(!Array.isArray(l))l=[];SUGC[q]=l;cb(l)}).catch(function(){cb([])})}
+function sugBox(){var f=$('[data-form]');if(!f)return null;var b=$('.sug',f);if(!b){b=document.createElement('div');b.className='sug';b.hidden=true;b.setAttribute('role','listbox');f.appendChild(b)}return b}
+function sugHide(){var b=sugBox();if(b)b.hidden=true}
+function sugShow(l){var b=sugBox();if(!b)return;sugList=l;if(!l.length){b.hidden=true;return}
+  b.innerHTML=l.map(function(a,i){return '<button type="button" role="option" data-sug="'+i+'"><img alt="" loading="lazy" src="/api/icon?u='+encodeURIComponent(a.i)+'" onerror="this.style.visibility=\'hidden\'"><span><b>'+esc(a.n)+'</b><small>'+esc(a.d)+' · App Store</small></span></button>'}).join('');b.hidden=false}
+function pick(a){
+  var nm=a.n.split(/\s*[:|–—]\s*|\s+-\s+/)[0].trim()||a.n;
+  st.url=a.u;st.show=nm;st.icon=a.i;st.name=nm;st.host='the App Store';st.cat=GENRE[a.g]||guess(nm+'.app').cat;st.fsel=[0,1];st.cname='';
+  sugHide();$$('[data-url]').forEach(function(i){i.value=nm});syncAll();update();
+  var f=$('[data-form]');if(f){f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash')}
+}
+root.addEventListener('input',function(e){var t=e.target;if(!t.hasAttribute||!t.hasAttribute('data-url'))return;
+  clearTimeout(sugT);var v=t.value;if(!isName(v)){sugHide();return}
+  sugT=setTimeout(function(){searchApps(v,function(l){if(t.value===v&&document.activeElement===t)sugShow(l)})},280)});
+root.addEventListener('keydown',function(e){if(e.key==='Escape')sugHide()});
+root.addEventListener('focusout',function(e){if(e.target.hasAttribute&&e.target.hasAttribute('data-url'))setTimeout(sugHide,200)});
+root.addEventListener('mousedown',function(e){var b=e.target.closest&&e.target.closest('[data-sug]');if(b){e.preventDefault();var a=sugList[+b.getAttribute('data-sug')];if(a)pick(a)}});
 root.addEventListener('input',onIn);root.addEventListener('change',onIn);
 root.addEventListener('submit',function(e){
   var f=e.target.closest&&e.target.closest('[data-form]');if(!f)return;e.preventDefault();
-  var i=$('[data-url]',f);if(!gen(i?i.value:'')&&i)i.focus();
+  var i=$('[data-url]',f),v=i?i.value:'';
+  if(st.show&&v.trim()===st.show){sugHide();return}
+  if(isName(v)){searchApps(v,function(l){if(l[0])pick(l[0]);else gen(v)});return}
+  if(!gen(v)&&i)i.focus();
 });
 root.addEventListener('click',function(e){
   var t=e.target;if(!t.closest)return;
