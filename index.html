@@ -709,7 +709,8 @@ footer .ft-big img{filter:none!important}
 #s6 .chip{font-size:13px;padding:5px 11px;border-radius:99px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
 #s6 .icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font:700 22px "Space Grotesk",sans-serif;color:#fff;flex:none;box-shadow:0 8px 18px -10px rgba(20,18,31,.4)}
 #s6 .split{display:flex;height:40px;border-radius:10px;overflow:hidden;font-size:12.5px;font-weight:600}
-#s6 .split>div{display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden;flex:0 0 var(--w,50%);transition:flex-basis .25s}
+#s6 .split>div{display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden;flex:1 1 var(--w,50%);min-width:max-content;transition:flex-basis .25s}
+#s6 .split>div>span{flex:none}
 #s6 .split .a{background:var(--ink);color:#fff}
 #s6 .split .b{background:var(--acc);color:#fff}
 #s6 details.adv{border-top:1px solid var(--line);padding-top:12px}
@@ -1938,8 +1939,8 @@ var CATS={
 };
 var GEO={t1:{cpm:2.5,label:'US, UK, CA, AU'},dach:{cpm:2.0,label:'DACH (DE, AT, CH)'},eu:{cpm:1.5,label:'EU-wide'},glob:{cpm:0.8,label:'Global English'}};
 var RANGES={
-  budget:{min:100,max:10000,step:50,label:'Campaign budget'},
-  base:{min:5,max:100,step:5,label:'Base pay per approved video'},
+  budget:{min:100,max:10000,step:10,label:'Campaign budget'},
+  base:{min:5,max:100,step:1,label:'Base pay per approved video'},
   cpm:{min:0.5,max:6,step:0.1,label:'CPM bonus',hint:'Per 1,000 verified views'},
   share:{min:20,max:90,step:5,label:'Budget allocation'},
   ir:{min:0.2,max:10,step:0.1,label:'Installs per 1,000 views'},
