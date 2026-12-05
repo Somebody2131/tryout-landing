@@ -1234,8 +1234,8 @@ footer .ft-big img{filter:none!important}
           <details name="s7faq"><summary>Are creator budgets included?</summary><p>No. Creator campaign budgets are separate and paid into each campaign you run. The €99 covers platform access.</p></details>
           <details name="s7faq"><summary>How is this different from UGC marketplaces?</summary><p>Most marketplaces start with creator profiles and negotiation. Here you post one open brief with fixed pay rules and only review finished videos.</p></details>
           <details name="s7faq"><summary>Do I need to hire creators?</summary><p>No. Any creator who meets your audience rules can submit. No applications, contracts or calls.</p></details>
-          <details name="s7faq"><summary>How are creators paid?</summary><p>Each approved video earns your base payment. On top, every campaign pays a views bonus, it is not optional: either a rate per 1,000 verified views (CPM) or fixed payouts at views milestones. With milestones, a video earns the payout of the highest milestone it reaches, milestones do not add up. You choose whether views are counted once, 7 days after posting, or every week as a video grows. Every campaign has a max bonus per video, so one video can never earn more than you planned.</p></details>
-          <details name="s7faq"><summary>What happens when the campaign budget is used up?</summary><p>You never spend more than your budget. When you approve a video, its base payment plus the max bonus is reserved from your budget, so every approved video is always paid in full. When the rest of the budget can no longer cover one more video, the campaign closes to new submissions. Once a video's views are final, any reserve it did not use goes back to your budget. Creators see the max bonus and the budget left before they submit.</p></details>
+          <details name="s7faq"><summary>How are creators paid?</summary><p>Each approved video earns your base payment. On top, every campaign pays a views bonus, it is not optional: either a rate per 1,000 verified views (CPM) or fixed payouts at views milestones. With milestones, a video earns the payout of the highest milestone it reaches, milestones do not add up. For example, at 10k views it gets €25, and if it later reaches 100k it gets €75 more, €100 in total. You choose whether views are counted once, 7 days after posting, or every week for as long as the video grows. With weekly counting, if a video reaches a new milestone months later, the creator still gets the difference. Every campaign has a max bonus per video, so one video can never earn more than you planned.</p></details>
+          <details name="s7faq"><summary>What happens when the campaign budget is used up?</summary><p>20% of your budget is held back as a reserve for views bonuses. You approve videos with the other 80%, and when that is used up, the campaign closes to new submissions. Bonuses are paid from the reserve. Every approved video is always paid in full, up to the max bonus per video: if bonuses ever need more than the reserve, you pay the difference. Reserve you do not use goes back to you when the campaign ends. Creators see the max bonus and the budget left before they submit.</p></details>
         </div>
         <p class="s7-mail">Something else? <a href="mailto:hello@tryem.app">hello@tryem.app</a></p>
       </div>
@@ -2058,7 +2058,7 @@ function calc(s){
 function calcHTML(st,m){
   return 'With a <b>'+eur(st.budget)+'</b> budget, <b>'+eur(st.base)+'</b> base pay per approved video and '+(st.btype==='ladder'?'your <b>views milestones</b>':'<b>'+eur(st.cpm,2)+'</b> per 1,000 verified views')+
     ', at an average of <b>'+num(st.avgv)+' views</b> per video, you get on average about <b>'+num(m.videos)+' approved videos</b> and <b>'+num(m.views)+' views</b>. '+
-    'One video then costs about '+eur(m.per)+' ('+eur(st.base)+' base + '+eur(m.bonus)+' bonus). Each approval reserves <b>'+eur(st.base+maxBonus(st))+'</b> ('+eur(st.base)+' base + '+eur(maxBonus(st))+' max bonus), so you never spend more than your budget and every approved video is paid in full. Reserve a video does not use goes back to your budget.';
+    'One video then costs about '+eur(m.per)+' ('+eur(st.base)+' base + '+eur(m.bonus)+' bonus). No video earns more than <b>'+eur(maxBonus(st))+'</b> bonus. <b>20%</b> of your budget (<b>'+eur(st.budget*0.2)+'</b>) is held back as a reserve for views bonuses, you approve videos with the other 80%. Reserve you do not use goes back to you when the campaign ends. Approved videos are always paid in full.';
 }
 function hooksFor(st){return ['I tried '+st.name+' for 7 days. Honest thoughts.'].concat(CATS[st.cat].hooks)}
 function outs(st,m){
@@ -2077,7 +2077,8 @@ function summaryText(st,m){
   'Views bonus: '+(st.btype==='ladder'?'fixed payouts per views milestone ('+st.lad.map(function(r){return vshort(r[0])+' '+eur(r[1])}).join(', ')+')':eur(st.cpm,2)+' per 1,000 verified views')+', '+(st.bmode==='weekly'?'paid every week as a video grows':'paid once on the views 7 days after posting')+'\n'+
   'Average estimate: about '+num(m.videos)+' approved videos and '+num(m.views)+' views, at '+num(st.avgv)+' views per video\n'+
   'Formats: '+st.fsel.map(function(i){return c.formats[i]}).join(', ')+'\n'+
-  'Max bonus per video: '+eur(maxBonus(st))+' (each approval reserves '+eur(st.base+maxBonus(st))+' from the budget, unused reserve goes back)\n'+
+  'Max bonus per video: '+eur(maxBonus(st))+'\n'+
+  'Bonus reserve: 20% of the budget ('+eur(st.budget*0.2)+') held back for views bonuses, unused reserve goes back when the campaign ends\n'+
   'Regions: '+regList().join(', ');
 }
 function fmtOut(k,st){
