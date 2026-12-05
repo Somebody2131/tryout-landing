@@ -716,6 +716,18 @@ footer .ft-big img{filter:none!important}
 #s6 .split>div>span{flex:none}
 #s6 .split .a{background:var(--ink);color:#fff}
 #s6 .split .b{background:var(--acc);color:#fff}
+#s6 .advbody{display:grid;gap:4px}
+#s6 .roas{margin-top:16px;border-radius:18px;padding:18px 20px;background:var(--ink);color:#fff;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 22px;align-items:center;box-shadow:0 18px 40px -22px rgba(20,18,31,.7);position:relative;overflow:hidden}
+#s6 .roas::before{content:"";position:absolute;inset:auto -20% -70% 30%;height:140%;background:radial-gradient(closest-side,rgba(143,155,255,.55),transparent);pointer-events:none}
+#s6 .roas>*{position:relative}
+#s6 .roas-n small{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;color:#b9b4d6}
+#s6 .roas-n b{font:700 clamp(40px,7vw,56px)/1 "Space Grotesk",sans-serif;letter-spacing:-.03em;background:linear-gradient(135deg,#ffd9ea,#dfe6ff 50%,#d8fff0);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+#s6 .roas-t{display:grid;gap:6px;font-size:14px;color:#cfcbe0}
+#s6 .roas-t div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:6px}
+#s6 .roas-t div:last-child{border-bottom:0;padding-bottom:0}
+#s6 .roas-t b{color:#fff;font-variant-numeric:tabular-nums}
+#s6 .roas-s{grid-column:1/-1;font-size:12.5px;color:#a19db8}
+@media(max-width:480px){#s6 .roas{grid-template-columns:minmax(0,1fr)}}
 #s6 details.adv{border-top:1px solid var(--line);padding-top:12px}
 #s6 details.adv summary{cursor:pointer;font-weight:600;font-size:14px;min-height:30px;list-style:none;display:flex;align-items:center;gap:8px}
 #s6 details.adv summary::-webkit-details-marker{display:none}
@@ -1081,10 +1093,9 @@ footer .ft-big img{filter:none!important}
       </div>
       <section class="rsec" data-anchor><span class="n">01</span><div><h4>Your app</h4><div data-urlform data-btn="Analyze"></div><div class="catrow">Category <select data-k="cat" aria-label="Category"></select></div></div></section>
       <section class="rsec"><span class="n">02</span><div><h4>Campaign name <span class="pen">edit</span></h4><input class="inl title" type="text" data-k="cname" maxlength="60" aria-label="Campaign name"></div></section>
-      <section class="rsec"><span class="n">03</span><div><h4>Summary</h4><p class="rsum" data-sum></p></div></section>
-      <section class="rsec"><span class="n">04</span><div><h4>Formats you want <span class="pen">tap to toggle</span></h4><div class="tog" data-ftog></div></div></section>
-      <section class="rsec"><span class="n">05</span><div><h4>Requirements for creators</h4><div class="reqs" data-reqs></div></div></section>
-      <section class="rsec"><span class="n">06</span><div><h4>Budget plan</h4>
+      <section class="rsec"><span class="n">03</span><div><h4>Formats you want <span class="pen">tap to toggle</span></h4><div class="tog" data-ftog></div></div></section>
+      <section class="rsec"><span class="n">04</span><div><h4>Requirements for creators</h4><div class="reqs" data-reqs></div></div></section>
+      <section class="rsec"><span class="n">05</span><div><h4>Budget plan</h4>
         <div class="two"><div data-ctl="budget"></div><div data-ctl="base"></div></div><div class="bmode"><div class="bm-l">Bonus type <span>required in every campaign</span></div><div class="bm-o" role="group" aria-label="Bonus type"><button type="button" data-bt="cpm" aria-pressed="true"><b>CPM</b><small>Pay per 1,000 verified views</small></button><button type="button" data-bt="ladder" aria-pressed="false"><b>Milestones</b><small>Fixed payout per views milestone</small></button></div></div><div data-bp="cpm"><div data-ctl="cpm"></div></div><div data-bp="ladder" class="lad" hidden><div><span>10k+ views</span><b>€25</b></div><div><span>100k+ views</span><b>€100</b></div><div><span>350k+ views</span><b>€300</b></div><div><span>500k+ views</span><b>€500</b></div><div><span>750k+ views</span><b>€700</b></div></div><div class="bmode"><div class="bm-l">Bonus payout</div><div class="bm-o" role="group" aria-label="Bonus payout rule"><button type="button" data-bm="once" aria-pressed="true"><b>One-time</b><small>Views counted once, 7 days after posting</small></button><button type="button" data-bm="weekly" aria-pressed="false"><b>Ongoing</b><small>Views counted every week, paid as the video grows</small></button></div><span class="hint">The bonus is not optional. Every approved video earns it on verified views, until the bonus pool is used up.</span></div>
         <div class="split mini-split"><div class="a" data-w="base"><span data-o="basePool"></span>&nbsp;base</div><div class="b" data-w="bonus"><span data-o="bonusPool"></span>&nbsp;bonus</div></div>
         <table class="rtab"><tbody>
@@ -1093,8 +1104,9 @@ footer .ft-big img{filter:none!important}
           <tr data-caprow><td>Bonus capacity<br><small>verified views the pool can pay for</small></td><td class="n" data-o="viewsFull"></td></tr>
           <tr class="tot"><td>Campaign budget</td><td class="n" data-o="budget"></td></tr>
         </tbody></table></div></section>
-      <section class="rsec"><span class="n">07</span><div><h4>Hooks and audience</h4><div class="qs" data-list="hooks" data-max="3"></div><p style="margin-top:14px" data-o="aud"></p><div class="catrow">Audience region <select data-k="geo" aria-label="Audience region"></select></div></div></section>
-      <section class="rsec"><span class="n">08</span><div><h4>Your own assumptions</h4><div data-adv></div></div></section>
+      <section class="rsec"><span class="n">06</span><div><h4>Hooks and audience</h4><div class="qs" data-list="hooks" data-max="3"></div><p style="margin-top:14px" data-o="aud"></p><div class="catrow">Audience region <select data-k="geo" aria-label="Audience region"></select></div></div></section>
+      <section class="rsec"><span class="n">07</span><div><h4>Your own assumptions</h4><div data-adv></div></div></section>
+      <section class="rsec"><span class="n">08</span><div><h4>Summary</h4><p class="rsum" data-sum></p></div></section>
       <section class="rsec"><span class="n">09</span><div><h4>Next step</h4><p>Run this brief when Tryem launches. Creators submit, you approve the videos you like.</p><div class="r4-actions"><a class="btn pri" href="#s7">Run this campaign at launch</a><button class="btn sec" type="button" data-copy>Copy summary</button></div></div></section>
     </article>
     <aside class="ma-side glass">
@@ -2003,7 +2015,7 @@ function outs(st,m){
   return{name:st.name,initial:(st.name[0]||'A').toUpperCase(),host:st.host,catLabel:c.label,aud:c.aud,
     budget:eur(st.budget),base:eur(st.base),cpm:eur(st.cpm,2),
     videos:num(m.videos),views:short(m.views),viewsFull:num(m.views),basePool:eur(m.basePool),bonusPool:eur(m.bonusPool),
-    inst:num(m.inst),pay:num(m.pay),rev:eur(m.rev),cpi:m.inst>=1?eur(st.budget/m.inst,2):'–',
+    inst:num(m.inst),pay:num(m.pay),rev:eur(m.rev),cpi:m.inst>=1?eur(st.budget/m.inst,2):'–',roas:st.budget>0?(m.rev/st.budget).toFixed(1)+'x':'–',cpp:m.pay>=1?eur(st.budget/m.pay,2):'–',
     date:TODAY,campaign:(st.cname&&st.cname.trim())||st.name+' launch campaign'};
 }
 function summaryHTML(st,m){
@@ -2056,9 +2068,10 @@ $$('[data-ctl]').forEach(function(el){
 });
 $$('[data-adv]').forEach(function(el,i){
   var p='s6-a'+i+'-';
-  el.innerHTML='<details class="adv"><summary>Advanced: conversion assumptions</summary><div class="advbody">'+
+  el.innerHTML='<div class="advbody">'+
     ['ir','cr','arpu'].map(function(k){var r=RANGES[k];return '<div class="ctl"><label for="'+p+k+'">'+r.label+' <output data-o-ctl="'+k+'"></output></label><input type="range" id="'+p+k+'" data-k="'+k+'" min="'+r.min+'" max="'+r.max+'" step="'+r.step+'"></div>'}).join('')+
-    '<div class="hyp"><div><small>Installs</small><b data-o="inst"></b></div><div><small>Paying users</small><b data-o="pay"></b></div><div><small>Revenue</small><b data-o="rev"></b></div><div><small>Cost per install</small><b data-o="cpi"></b></div></div></div></details>';
+    '<div class="hyp"><div><small>Installs</small><b data-o="inst"></b></div><div><small>Paying users</small><b data-o="pay"></b></div><div><small>Revenue</small><b data-o="rev"></b></div><div><small>Cost per install</small><b data-o="cpi"></b></div></div></div>'+
+    '<div class="roas"><div class="roas-n"><small>ROAS</small><b data-o="roas"></b></div><div class="roas-t"><div><span>Campaign spend</span><b data-o="budget"></b></div><div><span>Revenue</span><b data-o="rev"></b></div><div><span>Cost per paying user</span><b data-o="cpp"></b></div></div><small class="roas-s">Revenue divided by campaign spend, from your numbers above.</small></div>';
 });
 $$('[data-urlform]').forEach(function(el){
   var btn=el.getAttribute('data-btn')||'Update report';
