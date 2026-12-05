@@ -383,6 +383,11 @@ footer{border-top:none;padding:0;overflow:hidden}
 .ft-big img{display:block;width:100%;height:auto}
 :root[data-theme=dark] .ft-big img{filter:invert(1) hue-rotate(180deg)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ft-big img{filter:invert(1) hue-rotate(180deg)}}
+.sky::before{content:"";position:absolute;inset:-20%;pointer-events:none;z-index:0;background:radial-gradient(38% 42% at 20% 30%,light-dark(rgba(255,170,215,.55),rgba(160,60,130,.35)),transparent 70%),radial-gradient(40% 45% at 80% 25%,light-dark(rgba(170,180,255,.55),rgba(70,80,190,.35)),transparent 70%),radial-gradient(42% 40% at 60% 80%,light-dark(rgba(160,245,215,.5),rgba(30,130,100,.3)),transparent 70%);filter:blur(40px);animation:aurmove 18s ease-in-out infinite alternate}
+.sky>*{position:relative;z-index:1}.sky::after{z-index:0}
+@keyframes aurmove{0%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}50%{transform:translate3d(4%,-3%,0) rotate(8deg) scale(1.08)}100%{transform:translate3d(-4%,3%,0) rotate(-6deg) scale(1.03)}}
+@media(prefers-reduced-motion:reduce){.sky::before{animation:none}}
+.hero h1{font-weight:700;letter-spacing:-.045em;line-height:1.04;font-size:clamp(34px,4.4vw,58px)}
 </style>
 </head>
 <body>
