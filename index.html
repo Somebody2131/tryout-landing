@@ -481,7 +481,10 @@ footer{border-top:none;padding:0;overflow:hidden}
 .rd-fw iframe{background:transparent}
 /* Footer black/white (Kevin 5.12.) */
 footer{background:#0b0b10;color:#fff;border-radius:18px 18px 0 0;margin-top:-18px;position:relative;z-index:1}
-footer .ft-top{border-top-color:rgba(255,255,255,.14)}
+footer .ft-top{border-top:0;padding-top:0;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.14)}
+footer .ft-row{margin-top:18px;font-size:13px}
+.ft-cta{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:12px;font:600 15px Inter,sans-serif;background:#fff;color:#14121f;text-decoration:none;transition:opacity .15s}
+.ft-cta:hover{opacity:.88}
 footer .ft-row,footer .ft-links a,footer .ft-ck,footer .ft-row a,footer .ft-note{color:rgba(255,255,255,.72)!important}
 footer .ft-links a:hover,footer .ft-row a:hover,footer .ft-ck:hover{color:#fff!important}
 footer .ft-note{display:none}
@@ -1441,12 +1444,12 @@ footer .ft-big img{filter:none!important}
       <div class="ft-links" role="navigation" aria-label="Footer">
         <a href="#how">How it works</a><a href="#simulator">Simulator</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><button class="ft-ck" type="button" onclick="openCookies()">Cookie settings</button>
       </div>
+      <a class="ft-cta" href="#pricing" data-cta="footer_join">Join early access →</a>
     </div>
     <div class="ft-row">
       <span>© 2026 Tryem.app. All rights reserved.</span>
       <span><a href="/legal#imprint" style="color:inherit">Imprint</a> · <a href="/legal#terms" style="color:inherit">Terms</a> · <a href="/legal#refunds" style="color:inherit">Refunds</a> · <a href="/legal#privacy" style="color:inherit">Privacy</a> · <a href="mailto:hello@tryem.app" style="color:inherit">hello@tryem.app</a></span>
     </div>
-    <p class="ft-note">All dashboards, campaigns and creators on this page are illustrative examples.</p>
     <div class="ft-big" aria-hidden="true"><img src="/logo-tryem-footer.png" alt=""></div>
   </div>
 </footer>
