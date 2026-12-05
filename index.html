@@ -357,13 +357,10 @@ nav{color:var(--ink)}
 #wlForm .tag{color:var(--ink)!important}
 .pcard{box-shadow:0 30px 60px -36px rgba(109,93,252,.35)}
 .st.now{background:var(--accs);color:var(--acc)}
-.navcta.btn.pri{position:relative;background:light-dark(#14121f,#fff)!important;color:light-dark(#fff,#14121f)!important;border:0!important;border-radius:99px!important;padding:0 16px 0 14px!important;gap:8px;font-weight:600!important;box-shadow:0 0 0 3px rgba(255,255,255,.6),0 8px 24px -8px rgba(109,93,252,.55);transition:transform .2s,box-shadow .2s}
-.navcta.btn.pri::before{content:"";position:absolute;inset:-3px;border-radius:99px;background:linear-gradient(135deg,#ff8fc0,#8f8bff,#5fe3b4);z-index:-1;opacity:.9}
-.navcta.btn.pri:hover{transform:translateY(-1px);box-shadow:0 0 0 3px rgba(255,255,255,.6),0 12px 30px -8px rgba(109,93,252,.7)}
-.navcta i{width:7px;height:7px;border-radius:50%;background:#5fe3b4;box-shadow:0 0 0 3px rgba(95,227,180,.25);animation:pulse 2s ease-in-out infinite}
-.navcta svg{transition:transform .2s}.navcta:hover svg{transform:translateX(2px)}
-@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(95,227,180,0)}}
-nav .wrap{isolation:isolate}
+.navjoin{justify-self:end;display:inline-flex;align-items:center;gap:10px;height:50px;padding:5px 5px 5px 18px;border-radius:18px;background:light-dark(#fff,#1a1924);color:var(--ink);text-decoration:none;font:600 14px Inter,sans-serif;white-space:nowrap;box-shadow:0 20px 44px -24px rgba(60,40,120,.35),0 0 0 1px rgba(20,18,31,.06);transition:transform .2s}
+.navjoin:hover{transform:translateY(-1px)}
+.navjoin em{font-style:normal;height:40px;padding:0 14px;border-radius:13px;background:light-dark(#000,#fff);color:light-dark(#fff,#000);display:inline-flex;align-items:center;gap:6px;font-weight:500}
+.navjoin svg{transition:transform .2s}.navjoin:hover svg{transform:translateX(2px)}
 </style>
 </head>
 <body>
@@ -376,7 +373,7 @@ nav .wrap{isolation:isolate}
     <div class="links">
       <a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
     </div>
-    <a class="btn pri navcta" href="#pricing" data-cta="nav_early_access"><i aria-hidden="true"></i>Secure Early Access<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="navjoin" href="#pricing" data-cta="nav_early_access">Early access <em>Join <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></em></a>
   </div>
 </nav>
 
@@ -393,7 +390,7 @@ nav .wrap{isolation:isolate}
       <button type="submit">Try it now <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </form>
   </div>
-  <p class="hmeta"><span>Test from <b>€500</b></span><span><b>0</b> applications to read</span><span>Pay per <b>approved video</b></span></p>
+  <p class="hmeta"><span>Pay per <b>approved video</b></span><span><b>No applications</b> to review</span><span>Test from <b>€500</b></span></p>
 </section>
 </div>
 <div class="stage plain" aria-label="Product preview">
