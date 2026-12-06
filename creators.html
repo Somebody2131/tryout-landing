@@ -715,10 +715,10 @@ footer .ft-big img{filter:none!important}
     <div class="hw-head"><h2 id="calch">What could you earn?</h2><p>Move the sliders. Every campaign sets its own rates, you always see them before you post.</p></div>
     <div class="cr-calc">
       <div class="cr-ctl">
-        <div class="cr-sl"><label for="c-v">Approved videos per month <output data-o="v"></output></label><input id="c-v" type="range" min="1" max="60" step="1" value="8" data-k="v"></div>
+        <div class="cr-sl"><label for="c-v">Approved videos per month <output data-o="v"></output></label><input id="c-v" type="range" min="1" max="60" step="1" value="30" data-k="v"></div>
         <div class="cr-sl"><label for="c-b">Base pay per video <output data-o="b"></output></label><input id="c-b" type="range" min="3" max="50" step="1" value="10" data-k="b"></div>
-        <div class="cr-sl"><label for="c-w">Average views per video <output data-o="w"></output></label><input id="c-w" type="range" min="1000" max="300000" step="1000" value="15000" data-k="w"></div>
-        <div class="cr-sl"><label for="c-c">Bonus per 1,000 views <output data-o="c"></output></label><input id="c-c" type="range" min="0.5" max="5" step="0.1" value="1.5" data-k="c"></div>
+        <div class="cr-sl"><label for="c-w">Average views per video <output data-o="w"></output></label><input id="c-w" type="range" min="1000" max="300000" step="1000" value="30000" data-k="w"></div>
+        <div class="cr-sl"><label for="c-c">Bonus per 1,000 views <output data-o="c"></output></label><input id="c-c" type="range" min="0.5" max="5" step="0.1" value="2" data-k="c"></div>
       </div>
       <div class="cr-res" aria-live="polite">
         <small>You could earn per month</small>
@@ -833,7 +833,7 @@ var nav=$('#nav');function onS(){nav.classList.toggle('solid',scrollY>40)}addEve
 /* hero counter */
 var cnt=$('[data-count]');if(cnt){var to=+cnt.getAttribute('data-count');if(reduce)cnt.textContent=eur(to);else{var t0=null;var step=function(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1600);cnt.textContent=eur(Math.round(to*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(step)};setTimeout(function(){requestAnimationFrame(step)},500)}}
 /* calculator */
-var S={v:8,b:10,w:15000,c:1.5},MAXB=1000;
+var S={v:30,b:10,w:30000,c:2},MAXB=1000;
 function vshort(n){return n>=1e6?(n/1e6).toFixed(1)+'M':n>=1000?Math.round(n/1000)+'k':String(n)}
 function calc(){
   var bonus=Math.min(MAXB,S.w/1000*S.c),base=S.v*S.b,bon=S.v*bonus,tot=base+bon;
