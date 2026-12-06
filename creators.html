@@ -671,19 +671,13 @@ footer .ft-big img{filter:none!important}
 .cr-hcard p{font-size:16px;color:var(--ink)}
 @media(max-width:520px){.cr-cta{width:100%}.cr-hcards{gap:10px}.cr-hcard{padding:18px 16px 20px}.cr-hcard p{font-size:14.5px}}
 /* Hero lockscreen (Kevin 6.12.) */
-.cr-lock{display:none}
-@media(min-width:961px){
-.cr-hc{max-width:1120px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:clamp(48px,6vw,96px);align-items:center;text-align:left}
-.cr-htxt{display:flex;flex-direction:column;align-items:flex-start}
-.cr-hero h1{font-size:clamp(46px,5vw,68px);margin:0}
-.cr-hero .lede{margin:22px 0 0}
-.cr-lock{display:block;width:340px;height:700px;border-radius:56px;background:#111;padding:12px;box-shadow:0 60px 100px -50px rgba(60,40,140,.55),0 0 0 2px #2a2a2e inset}
-.cr-lock .scr{position:relative;height:100%;border-radius:45px;overflow:hidden;background:radial-gradient(120% 70% at 20% 0%,#c9b8ff 0%,transparent 60%),radial-gradient(90% 60% at 100% 40%,#ffc2e4 0%,transparent 60%),radial-gradient(100% 70% at 30% 100%,#9ff0cf 0%,transparent 65%),#d9d3ff}
-.cr-lock .isl{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:28px;border-radius:20px;background:#000}
-.lk-top{text-align:center;padding-top:52px;color:#fff;text-shadow:0 2px 14px rgba(40,20,90,.25)}
-.lk-top small{display:block;font:600 15px Inter,sans-serif}
-.lk-top b{display:block;font:700 78px/1 "Space Grotesk",sans-serif;letter-spacing:-.04em;margin-top:2px}
-.nts{position:absolute;left:10px;right:10px;bottom:22px;display:flex;flex-direction:column;gap:7px}
+.cr-lock{order:2;width:min(300px,84vw);height:430px;margin:44px auto 0;border-radius:52px 52px 0 0;background:#111;padding:11px 11px 0;overflow:hidden;box-shadow:0 0 0 2px #2a2a2e inset;-webkit-mask-image:linear-gradient(#000 50%,transparent 96%);mask-image:linear-gradient(#000 50%,transparent 96%)}
+.cr-lock .scr{position:relative;height:640px;border-radius:42px;overflow:hidden;background:radial-gradient(120% 70% at 20% 0%,#c9b8ff 0%,transparent 60%),radial-gradient(90% 60% at 100% 40%,#ffc2e4 0%,transparent 60%),radial-gradient(100% 70% at 30% 100%,#9ff0cf 0%,transparent 65%),#d9d3ff}
+.cr-lock .isl{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:88px;height:26px;border-radius:20px;background:#000}
+.lk-top{text-align:center;padding-top:48px;color:#fff;text-shadow:0 2px 14px rgba(40,20,90,.25)}
+.lk-top small{display:block;font:600 14px Inter,sans-serif}
+.lk-top b{display:block;font:700 70px/1 "Space Grotesk",sans-serif;letter-spacing:-.04em;margin-top:2px}
+.nts{position:absolute;left:9px;right:9px;top:172px;display:flex;flex-direction:column;gap:7px;text-align:left}
 .nt{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:20px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 20px -14px rgba(20,18,31,.35);animation:ntin .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.25s + var(--d)*.12s)}
 .nt .ni{flex:none;width:34px;height:34px;border-radius:9px;background:var(--lg) center/cover,#fff;box-shadow:0 0 0 1px rgba(20,18,31,.06)}
 .nt .nb{flex:1;min-width:0}
@@ -692,9 +686,20 @@ footer .ft-big img{filter:none!important}
 .nt p{font-size:12px;line-height:1.3;color:#14121f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nt p.t{font-weight:600}
 .nt .th{flex:none;width:34px;height:34px;border-radius:8px;object-fit:cover}
-.nts .stk{height:9px;margin:-12px 12px 0;border-radius:0 0 18px 18px;background:rgba(255,255,255,.5);position:relative;z-index:-1;box-shadow:0 7px 0 -2px rgba(255,255,255,.3)}
+.nts .stk{display:none}
 @keyframes ntin{from{opacity:0;transform:translateY(-14px) scale(.97)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.nt{animation:none}}
+@media(max-width:960px){.cr-hero{padding-bottom:0}.sky{min-height:0}}
+@media(min-width:961px){
+.cr-hc{max-width:1120px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:clamp(48px,6vw,96px);align-items:center;text-align:left}
+.cr-htxt{display:flex;flex-direction:column;align-items:flex-start}
+.cr-hero h1{font-size:clamp(46px,5vw,68px);margin:0}
+.cr-hero .lede{margin:22px 0 0}
+.cr-lock{order:0;width:340px;height:700px;margin:0;border-radius:56px;padding:12px;box-shadow:0 60px 100px -50px rgba(60,40,140,.55),0 0 0 2px #2a2a2e inset;-webkit-mask-image:none;mask-image:none}
+.cr-lock .scr{height:100%;border-radius:45px}
+.cr-lock .isl{top:11px;width:96px;height:28px}
+.lk-top{padding-top:52px}.lk-top small{font-size:15px}.lk-top b{font-size:78px}
+.nts{top:auto;bottom:22px;left:10px;right:10px}
 }
 </style>
 </head>
