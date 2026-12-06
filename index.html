@@ -504,6 +504,8 @@ footer .ft-links a:hover,footer .ft-row a:hover,footer .ft-ck:hover{color:#fff!i
 footer .ft-note{display:none}
 footer .ft-big{opacity:1;margin-top:14px}
 footer .ft-big img{filter:none!important}
+
+#s6 .pay2{display:grid;gap:6px}#s6 .pay2 .pr{display:flex;align-items:baseline;gap:8px}#s6 .pay2 .pr b{display:inline;font-size:20px}#s6 .pay2 .pr span{font-size:12.5px}#s6 .pay2 .mx{display:block;margin-top:2px;font-size:12px}
 </style>
 <!--NATIVE-s3--><style>
 /* Section 3 native (Kevin 5.12.: variant A, no example labels, real video tiles) */
@@ -1683,13 +1685,13 @@ function copy(text){
 function fallbackCopy(text){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();say(ok?'Summary copied.':'Copy not available in this browser.')}
 function phoneHTML(st,m,o){
   var f=CATS[st.cat].formats;
-  return '<div class="crow cl"><div class="icon" style="background:#58cc02">D</div><div><b>Duolingo</b><small>€50,000 budget</small><span class="cbar" role="img" aria-label="Budget used up"><i style="width:100%"></i></span></div><span class="chip">Closed</span></div>'+
-    '<div class="crow"><div class="icon" style="background:#ff5a7a">L</div><div><b>Lovable</b><small>€120,000 of €180,000 budget</small><span class="cbar" role="img" aria-label="€120,000 of €180,000 budget used"><i style="width:67%"></i></span></div><span class="chip op">Running</span></div>'+
+  return '<div class="crow cl"><div class="icon" style="background:#58cc02"><img src="/ci/duolingo.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div><div><b>Duolingo</b><small>€50,000 budget</small><span class="cbar" role="img" aria-label="Budget used up"><i style="width:100%"></i></span></div><span class="chip">Closed</span></div>'+
+    '<div class="crow"><div class="icon" style="background:#ff5a7a"><img src="/ci/lovable.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div><div><b>Lovable</b><small>€120,000 of €180,000 budget</small><span class="cbar" role="img" aria-label="€120,000 of €180,000 budget used"><i style="width:67%"></i></span></div><span class="chip op">Running</span></div>'+
     '<div class="copen"><div class="head"><div class="icon" style="background:'+CATS[st.cat].color+'">'+esc(o.initial)+logoImg(st)+'</div><div><h4>'+esc(o.campaign)+'</h4><small>'+esc(o.catLabel)+'</small></div><span class="chip op">Open</span></div>'+
-    '<div class="pay"><b>'+o.base+' + '+(st.btype==='ladder'?'milestones':o.cpm)+'</b><span>per approved video + '+(st.btype==='ladder'?'fixed payout per views milestone':'per 1,000 verified views')+', max '+eur(maxBonus(st))+' bonus per video</span></div>'+
+    '<div class="pay pay2"><div class="pr"><b>'+o.base+'</b><span>per approved video</span></div><div class="pr"><b>'+(st.btype==='ladder'?'Milestones':o.cpm)+'</b><span>'+(st.btype==='ladder'?'fixed payout per views milestone':'per 1,000 verified views')+'</span></div><span class="mx">Max '+eur(maxBonus(st))+' bonus per video</span></div>'+
     '<div><small>Formats</small><div class="chips" style="margin-top:4px">'+st.fsel.map(function(i){return '<span class="chip">'+esc(f[i])+'</span>'}).join('')+'</div></div>'+
     '<div><small>Requirements</small><ul style="margin-top:4px">'+(st.rsel.length?st.rsel.map(function(i){return '<li>'+esc(REQS[i])+'</li>'}).join(''):'<li>No extra requirements</li>')+'</ul></div>'+
-    '<div><small>Hook idea</small><ul style="margin-top:4px"><li>'+esc(hooksFor(st)[0])+'</li></ul></div>'+
+    '<div><small>Region</small><div class="chips" style="margin-top:4px">'+regList().map(function(x){return '<span class="chip">'+esc(x)+'</span>'}).join('')+'</div></div>'+
     '<button class="btn pri full" type="button" data-demo>Submit a video</button><small style="text-align:center">No application. No follower minimum.</small></div>';
 }
 
