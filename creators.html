@@ -603,12 +603,13 @@ footer .ft-big img{filter:none!important}
 .btn.full{width:100%}
 @media(max-width:860px){.cr-calc{grid-template-columns:minmax(0,1fr)}}
 /* campaigns */
-.cr-camps{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cr-camps{max-width:860px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .cr-camp{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px;transition:transform .2s,box-shadow .2s}
 .cr-camp:hover{transform:translateY(-3px);box-shadow:0 24px 50px -30px rgba(60,40,120,.4)}
 .cr-camp .hd{display:flex;align-items:center;gap:12px}
 .cr-camp .ic{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:#fff;font:700 20px "Space Grotesk",sans-serif}
 .cr-camp .hd>div{flex:1;min-width:0}
+.cr-camp img.ic{object-fit:cover;box-shadow:0 0 0 1px rgba(20,18,31,.08)}
 .cr-camp h3{font:700 18px "Space Grotesk",sans-serif;letter-spacing:-.02em}
 .cr-camp small{color:var(--mute);font-size:13px}
 .cr-camp .open{font-size:12px;font-weight:600;color:var(--ok);background:#e6f6ee;border-radius:99px;padding:4px 10px}
@@ -622,7 +623,7 @@ footer .ft-big img{filter:none!important}
 .cr-camp .bud{margin-top:auto;font-size:12.5px;color:var(--mute)}
 .cr-camp .bud>div{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
 .cr-camp .bud i{display:block;height:6px;border-radius:99px;background:linear-gradient(90deg,#6d5dfc var(--w),#ebe9f5 var(--w))}
-@media(max-width:980px){.cr-camps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 @media(max-width:600px){.cr-camps{grid-template-columns:minmax(0,1fr)}}
 /* why */
 .cr-why{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;position:relative;z-index:1}
@@ -734,7 +735,7 @@ footer .ft-big img{filter:none!important}
 
 <section class="band" id="campaigns" aria-labelledby="camph">
   <div class="wrap">
-    <div class="hw-head"><h2 id="camph">Campaigns waiting for videos</h2><p>Pay, bonus, budget left and requirements are always visible before you post.</p></div>
+    <div class="hw-head"><h2 id="camph">Example campaigns</h2><p>Pay, bonus, budget left and requirements are always visible before you post.</p></div>
     <div class="cr-camps" data-camps></div>
   </div>
 </section>
@@ -845,15 +846,13 @@ function calc(){
 $$('.cr-sl input').forEach(function(i){i.addEventListener('input',function(){S[i.getAttribute('data-k')]=parseFloat(i.value);calc()})});calc();
 /* campaigns */
 var CAMPS=[
-  {n:'Runloop',cat:'Running app',col:'#ff6b4a',base:12,cpm:2,maxb:500,left:3200,bud:5000,pf:['TikTok','Reels'],fm:['30-day progress','Run with me'],reg:'US, UK, CA'},
-  {n:'Wordwave',cat:'Language learning app',col:'#5b6cff',base:10,cpm:1.5,maxb:400,left:6100,bud:8000,pf:['TikTok','Reels','Shorts'],fm:['Street test','Study with me'],reg:'Worldwide'},
-  {n:'Saveo',cat:'Budgeting app',col:'#1f9d6b',base:15,ms:'€25 at 10k, €100 at 100k views',maxb:300,left:1450,bud:4000,pf:['TikTok','Shorts'],fm:['Money diary','Paycheck breakdown'],reg:'US, DE'},
-  {n:'Deepwork',cat:'Focus & productivity app',col:'#3a6ff0',base:8,cpm:1.2,maxb:250,left:2600,bud:3000,pf:['TikTok','Reels'],fm:['Study with me','Desk setup tour'],reg:'Worldwide'},
-  {n:'Fridgechef',cat:'Recipe & cooking app',col:'#ef4444',base:9,cpm:1.5,maxb:300,left:900,bud:2500,pf:['Reels','Shorts'],fm:['Cook with me','Fridge clean-out'],reg:'UK, IE, AU'},
-  {n:'Glowlog',cat:'Skin care app',col:'#ec4899',base:11,cpm:1.8,maxb:600,left:4700,bud:6000,pf:['TikTok','Reels'],fm:['Get ready with me','Before / after'],reg:'US, CA, FR'}
+  {n:'Cal AI',cat:'Calorie tracking app',img:'/ci/calai.png',base:10,cpm:2,maxb:500,left:6400,bud:8000,pf:['TikTok','Reels','Shorts'],fm:['What I eat in a day','Snap my meal'],reg:'US, UK, CA'},
+  {n:'Duolingo',cat:'Language learning app',img:'/ci/duolingo.png',base:12,cpm:1.5,maxb:400,left:9200,bud:12000,pf:['TikTok','Reels'],fm:['Street test','Learn with me'],reg:'Worldwide'},
+  {n:'Airbnb',cat:'Travel & stays app',img:'/ci/airbnb.png',base:15,ms:'€25 at 10k, €100 at 100k views',maxb:300,left:4100,bud:10000,pf:['Reels','Shorts'],fm:['Room tour','Weekend trip vlog'],reg:'US, DE, FR'},
+  {n:'TikTok',cat:'Short video app',img:'/ci/tiktok.png',base:8,cpm:1.2,maxb:250,left:2600,bud:5000,pf:['Reels','Shorts'],fm:['Why I switched','Feature hack'],reg:'Worldwide'}
 ];
 $('[data-camps]').innerHTML=CAMPS.map(function(c){var p=Math.round(c.left/c.bud*100);
-  return '<article class="cr-camp"><div class="hd"><span class="ic" style="background:'+c.col+'">'+esc(c.n[0])+'</span><div><h3>'+esc(c.n)+'</h3><small>'+esc(c.cat)+'</small></div><span class="open">Open</span></div>'+
+  return '<article class="cr-camp"><div class="hd"><img class="ic" src="'+c.img+'" alt="" width="46" height="46" loading="lazy"><div><h3>'+esc(c.n)+'</h3><small>'+esc(c.cat)+'</small></div><span class="open">Open</span></div>'+
   '<div class="pay"><b>'+eur(c.base)+' <span>per approved video</span></b><p>+ '+(c.ms?esc(c.ms):eur(c.cpm,2)+' per 1,000 verified views')+' · max '+eur(c.maxb)+' bonus</p></div>'+
   '<div class="chips">'+c.pf.map(function(x){return '<span class="pf">'+esc(x)+'</span>'}).join('')+c.fm.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>'+
   '<div class="bud"><div><span>'+eur(c.left)+' of '+eur(c.bud)+' budget left</span><span>'+esc(c.reg)+'</span></div><i style="--w:'+p+'%"></i></div></article>'}).join('');
