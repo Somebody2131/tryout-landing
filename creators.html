@@ -650,6 +650,24 @@ footer .ft-big img{filter:none!important}
 .rv0{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
 .rv0.in{opacity:1;transform:none}
 .aband>.wrap{position:relative;z-index:1}
+
+/* Hero v2 (Kevin 6.12.) */
+.cr-hero{text-align:center}
+.cr-hc{max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.cr-hero h1{font-size:clamp(42px,6.4vw,76px);line-height:1.02;margin:20px 0 0}
+.cr-hero h1 span{background:linear-gradient(90deg,#6d5dfc,#d36bd8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cr-hero .lede{margin:22px auto 0;max-width:560px}
+.cr-cta{margin-top:30px;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 34px;border-radius:16px;background:#000;color:#fff!important;font:600 17px Inter,sans-serif;text-decoration:none;box-shadow:0 20px 40px -20px rgba(20,18,31,.6);transition:transform .15s,background .15s}
+.cr-cta:hover{background:#1a1a1f;transform:translateY(-1px)}
+.cr-tl{margin-top:16px;font-size:14px;color:var(--mute)}
+.cr-tl span{white-space:nowrap}
+.cr-hcards{margin-top:40px;width:100%;max-width:620px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left}
+.cr-hcard{background:#fff;border-radius:22px;padding:22px 22px 24px;box-shadow:0 30px 60px -36px rgba(109,93,252,.45),0 0 0 1px rgba(20,18,31,.05)}
+.cr-hcard.mint{background:#e3fbef}
+.cr-hcard small{display:block;font-size:14px;color:var(--mute)}
+.cr-hcard b{display:block;font:700 clamp(40px,5vw,52px)/1 "Space Grotesk",sans-serif;letter-spacing:-.035em;color:var(--ink);margin:14px 0 14px}
+.cr-hcard p{font-size:16px;color:var(--ink)}
+@media(max-width:520px){.cr-cta{width:100%}.cr-hcards{gap:10px}.cr-hcard{padding:18px 16px 20px}.cr-hcard p{font-size:14.5px}}
 </style>
 </head>
 <body>
@@ -666,31 +684,15 @@ footer .ft-big img{filter:none!important}
 <main id="top">
 <div class="sky">
 <section class="hero cr-hero" aria-labelledby="h1">
-  <div class="wrap cr-hgrid">
-    <div class="cr-htext">
-      <span class="cr-pill"><i></i>For creators · Free to join</span>
-      <h1 id="h1">Make videos for apps.<br>Get paid for every approved one.</h1>
-      <p class="lede">Pick a campaign, post on your own TikTok, Instagram Reels or YouTube Shorts and earn base pay per approved video plus a bonus for every 1,000 verified views.</p>
-      <form class="cr-form" data-wl="hero" novalidate>
-        <label class="vh" for="em-hero">Your email</label>
-        <input id="em-hero" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
-        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit">Join free <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <p class="cr-msg" role="status"></p>
-      </form>
-      <ul class="cr-trust">
-        <li><b>0%</b> creator fees</li><li><b>No</b> applications</li><li><b>No</b> follower minimum</li><li><b>Any</b> country</li>
-      </ul>
-    </div>
-    <div class="cr-phone" aria-hidden="true">
-      <div class="cr-screen">
-        <div class="cr-time">9:41</div>
-        <div class="cr-bal"><small>Earned this month</small><b data-count="486">€0</b><span>12 approved videos · 182k verified views</span></div>
-        <div class="cr-note n1"><span class="ic">✓</span><div><b>Video approved</b><p>Runloop · base pay</p></div><em>+€12</em></div>
-        <div class="cr-note n2"><span class="ic v">▶</span><div><b>Views bonus</b><p>24,800 verified views</p></div><em>+€37.20</em></div>
-        <div class="cr-note n3"><span class="ic">✓</span><div><b>Video approved</b><p>Wordwave · base pay</p></div><em>+€10</em></div>
-        <div class="cr-note n4"><span class="ic v">★</span><div><b>Milestone reached</b><p>100k views · Saveo</p></div><em>+€100</em></div>
-      </div>
+  <div class="wrap cr-hc">
+    <span class="cr-pill"><i></i>For creators · Free to join</span>
+    <h1 id="h1">Make videos.<br>Get paid.<br><span>No followers needed.</span></h1>
+    <p class="lede">Choose a campaign, create a video and earn money for approved content and verified views.</p>
+    <a class="cr-cta" href="#join" data-cta="hero_become">Become a creator <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <p class="cr-tl"><span>Free to join</span> · <span>No applications</span> · <span>0% platform fees for creators</span></p>
+    <div class="cr-hcards">
+      <div class="cr-hcard"><small>Base pay</small><b>€10</b><p>Per approved video</p></div>
+      <div class="cr-hcard mint"><small>Views bonus</small><b>€100</b><p>50k verified views at €2 CPM</p></div>
     </div>
   </div>
 </section>
