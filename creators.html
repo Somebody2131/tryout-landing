@@ -628,7 +628,8 @@ footer .ft-big img{filter:none!important}
 /* why */
 .cr-why{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;position:relative;z-index:1}
 .cr-why article{background:rgba(255,255,255,.88);border-radius:22px;padding:24px}
-.cr-why .em{font-size:26px;display:block;margin-bottom:12px}
+.cr-why .em{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--aur);color:#14121f;margin-bottom:16px;box-shadow:inset 0 0 0 1px rgba(20,18,31,.06)}
+.cr-ex{display:block;margin-top:10px;font-size:12.5px;color:var(--mute)}
 .cr-why h3{font:700 20px "Space Grotesk",sans-serif;letter-spacing:-.02em;margin-bottom:6px}
 .cr-why p{color:var(--mute);font-size:15px}
 @media(max-width:980px){.cr-why{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -735,7 +736,7 @@ footer .ft-big img{filter:none!important}
 
 <section class="band" id="campaigns" aria-labelledby="camph">
   <div class="wrap">
-    <div class="hw-head"><h2 id="camph">Example campaigns</h2><p>Pay, bonus, budget left and requirements are always visible before you post.</p></div>
+    <div class="hw-head"><h2 id="camph">Campaigns waiting for videos</h2><p>Pay, bonus, budget left and requirements are always visible before you post.</p><small class="cr-ex">*Example campaigns</small></div>
     <div class="cr-camps" data-camps></div>
   </div>
 </section>
@@ -744,12 +745,12 @@ footer .ft-big img{filter:none!important}
   <div class="wrap">
     <div class="hw-head"><h2 id="whyh">Why creators choose Tryem</h2><p>Judged on your video, not your follower count.</p></div>
     <div class="cr-why">
-      <article><span class="em">🚪</span><h3>No applications</h3><p>No pitching, no interviews, no waiting to be picked. If a campaign is open, you can submit.</p></article>
-      <article><span class="em">🌱</span><h3>No follower minimum</h3><p>A new account can win too. Apps approve the video, not your profile.</p></article>
-      <article><span class="em">💸</span><h3>0% creator fees</h3><p>Free to join and nothing taken from your earnings. Apps pay for the platform, not you.</p></article>
-      <article><span class="em">📈</span><h3>Verified, fair views</h3><p>Views come straight from TikTok, Instagram and YouTube through your connected account. No screenshots.</p></article>
-      <article><span class="em">⏱️</span><h3>Fast decisions</h3><p>Every video gets an answer within 5 days or is approved automatically. Disagree? Tryem support decides.</p></article>
-      <article><span class="em">🎬</span><h3>Your account, your content</h3><p>You post on your own account. If an app wants to run your file as its own ad, you get €50 per video on top.</p></article>
+      <article><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h12M12 6l6 6-6 6"/><path d="M20 4v16"/></svg></span><h3>No applications</h3><p>No pitching, no interviews, no waiting to be picked. If a campaign is open, you can submit.</p></article>
+      <article><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M17 8h4M19 6v4"/></svg></span><h3>No follower minimum</h3><p>A new account can win too. Apps approve the video, not your profile.</p></article>
+      <article><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/><path d="M7 9.5v5M17 9.5v5"/></svg></span><h3>0% creator fees</h3><p>Free to join and nothing taken from your earnings. Apps pay for the platform, not you.</p></article>
+      <article><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M7 15l4-4 3 3 5-6"/><path d="M15 8h4v4"/></svg></span><h3>Verified, fair views</h3><p>Views come straight from TikTok, Instagram and YouTube through your connected account.</p></article>
+      <article><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><h3>Fast decisions</h3><p>Every video gets an answer within 5 days or is approved automatically. Disagree? Tryem support decides.</p></article>
+      <article><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></span><h3>Your account, your content</h3><p>You post on your own account. If an app wants to run your file as its own ad, you get €50 per video on top.</p></article>
     </div>
   </div>
 </section>
@@ -781,7 +782,7 @@ footer .ft-big img{filter:none!important}
     <details name="crfaq"><summary>How much do I earn per video?</summary><p>Each campaign sets a base pay per approved video plus a views bonus: either a rate per 1,000 verified views or fixed payouts at views milestones. Every campaign also has a max bonus per video. You see all of it, and the budget left, before you post.</p></details>
     <details name="crfaq"><summary>When do I get paid?</summary><p>Base pay once your video is approved and live on your public account. The views bonus follows as your views are counted, depending on the campaign once after 7 days or every week until the campaign ends. Approved videos must stay public for at least 180 days to keep earning.</p></details>
     <details name="crfaq"><summary>How do I get my money?</summary><p>You withdraw your balance from your creator dashboard: to your bank account, crypto wallet or another local payout method, in 170+ countries. 0% creator fees, you keep what you earn.</p></details>
-    <details name="crfaq"><summary>How are views verified?</summary><p>Straight from TikTok, Instagram and YouTube through an API connection to your account. No screenshots. Only real, organic views count; bought or fake views earn no bonus.</p></details>
+    <details name="crfaq"><summary>How are views verified?</summary><p>Straight from TikTok, Instagram and YouTube through an API connection to your account.Only real, organic views count; bought or fake views earn no bonus.</p></details>
     <details name="crfaq"><summary>What if my video is not approved?</summary><p>The app gives a reason. If you disagree, you can object, talk it through, and either side can bring in Tryem support with one tap. We decide. Videos without an answer after 5 days are approved automatically.</p></details>
     <details name="crfaq"><summary>Who can use my video?</summary><p>You keep posting on your own account. The app can repost it and boost your post as a Spark or partnership ad for free. If it wants to run your video file as its own ad, it pays a one-time €50 license per video, 100% to you.</p></details>
     <details name="crfaq"><summary>Can I join from any country? Do I have to show my face?</summary><p>Yes, creators from every country can join, as long as the campaign targets your region. Showing your face is optional; voice-overs, screen recordings and hands-only videos work too.</p></details>
