@@ -20,10 +20,10 @@ new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tryem - Stop hiring creators. Start rewarding performance.</title>
-<meta name="description" content="PGC (Performance Generated Content), the alternative to UGC for apps. One open campaign any creator can join. Creators post on their own accounts, you pay per approved video plus bonuses for verified views.">
-<meta property="og:title" content="Tryem - Stop hiring creators. Start rewarding performance.">
-<meta property="og:description" content="UGC hires creators. PGC rewards winners. One open campaign any creator can join, a base per approved video plus bonuses for verified views.">
+<title>Tryem - UGC videos for your app, without recruiting creators</title>
+<meta name="description" content="Get real UGC videos for your app. No AI, no recruiting. Creators join your open campaign, you approve videos and pay per approved video plus a views bonus.">
+<meta property="og:title" content="Tryem - UGC videos for your app, without recruiting creators">
+<meta property="og:description" content="Get real UGC videos for your app. No AI, no recruiting. Creators join your open campaign, you approve videos and pay per approved video plus a views bonus.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#dfe6ff">
@@ -518,15 +518,6 @@ footer .ft-big img{filter:none!important}
 #s3 .ix,#s3 .ic{flex:none;display:inline-block;width:16px;height:16px;background-size:16px 16px;background-repeat:no-repeat}
 #s3 .ix{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7.5' fill='%23ececef'/%3E%3Cpath d='M5.5 5.5l5 5M10.5 5.5l-5 5' stroke='%238a8a94' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
 #s3 .ic{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7.5' fill='%2313a06f'/%3E%3Cpath d='M4.8 8.2l2.2 2.2 4.2-4.6' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-#s3 .pgc{background:#fff;border-radius:24px;padding:clamp(8px,1.6vw,14px) clamp(16px,3vw,32px);margin:0 auto clamp(18px,3vw,28px);box-shadow:0 18px 40px -28px rgba(20,18,31,.35)}
-#s3 .pgc-r{display:grid;grid-template-columns:minmax(120px,.8fr) 1fr 1fr;gap:clamp(10px,2vw,24px);padding:14px 0;border-top:1px solid #ecebf2;align-items:start}
-#s3 .pgc-r:first-child{border-top:0}
-#s3 .pgc-r>span{font-size:15px;line-height:1.4;min-width:0}
-#s3 .pgc-r .k{font-weight:600;color:var(--ink)}
-#s3 .pgc-r .u{color:#6b6b76}
-#s3 .pgc-r .p{color:var(--ink);font-weight:500}
-#s3 .pgc-h>span{align-self:center}
-@media(max-width:640px){#s3 .pgc-r{grid-template-columns:1fr 1fr;gap:6px 14px}#s3 .pgc-r .k{grid-column:1/-1}#s3 .pgc-r>span{font-size:14px}#s3 .pgc-h .k{display:none}}
 #s3 .v5g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
 #s3 .v5c{border-radius:24px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;box-shadow:0 18px 40px -28px rgba(20,18,31,.35)}
 #s3 .v5c.o{background:#f6f6f7;border:1px solid #e1e1e6}
@@ -986,8 +977,8 @@ footer .ft-big img{filter:none!important}
 <div class="sky">
 <section class="hero" aria-labelledby="h1">
   <div class="wrap">
-    <h1 id="h1">Stop hiring creators.<br>Start rewarding performance.</h1>
-    <p class="lede">This is PGC, Performance Generated Content. Run one open campaign any creator can join. They post on their own accounts. You pay a base for every approved video, plus bonuses for verified views.</p>
+    <h1 id="h1">Launch creator campaigns.<br>Approve videos, not creators.</h1>
+    <p class="lede">Set your rate, views bonus, requirements and countries. Creators everywhere submit, you only pay for approved videos.</p>
     <form class="prompt" id="heroForm" autocomplete="off">
       <label class="vh" for="heroUrl">Your app or SaaS link</label>
       <input id="heroUrl" type="text" inputmode="url" placeholder="Paste your App Store link or website…">
@@ -1011,18 +1002,10 @@ footer .ft-big img{filter:none!important}
 </section>
 
 <!--NATIVE-s3--><section class="band aband" id="s3" aria-labelledby="s3h"><div class="wrap">
-  <div class="sh"><h2 id="s3h">UGC hires creators.<br>PGC rewards winners.</h2><p>UGC starts with recruiting. PGC, Performance Generated Content, starts with videos.</p></div>
-  <div class="pgc" role="table" aria-label="UGC compared with PGC">
-    <div class="pgc-r pgc-h" role="row"><span class="k" role="columnheader">&nbsp;</span><span class="u" role="columnheader"><span class="tag o">UGC</span></span><span class="p" role="columnheader"><span class="tag n">PGC with Tryem</span></span></div>
-    <div class="pgc-r" role="row"><span class="k" role="rowheader">Who creates</span><span class="u" role="cell">Creators you find, vet and hire</span><span class="p" role="cell">Any creator who meets your rules</span></div>
-    <div class="pgc-r" role="row"><span class="k" role="rowheader">What you choose</span><span class="u" role="cell">People, before a video exists</span><span class="p" role="cell">Finished videos</span></div>
-    <div class="pgc-r" role="row"><span class="k" role="rowheader">How you pay</span><span class="u" role="cell">Usually a fixed fee per creator, agreed upfront</span><span class="p" role="cell">A base per approved video, plus a bonus for verified views</span></div>
-    <div class="pgc-r" role="row"><span class="k" role="rowheader">Where it is posted</span><span class="u" role="cell">Usually delivered as files for your own channels</span><span class="p" role="cell">Organically, on the creator's own account. Ad usage rights included.</span></div>
-    <div class="pgc-r" role="row"><span class="k" role="rowheader">Your risk</span><span class="u" role="cell">You pay before you see results</span><span class="p" role="cell">You only pay for videos you approve</span></div>
-  </div>
+  <div class="sh"><h2 id="s3h">Recruiting is the bottleneck. Remove it.</h2><p>A funnel filters people. An inbox shows you videos. Judge results, not profiles.</p></div>
   <div class="v5g">
     <article class="v5c o">
-      <span class="tag o">UGC: hiring creators</span>
+      <span class="tag o">Traditional creator hiring</span>
       <h3>The funnel</h3><p>Lots of work to end up with one bet.</p>
       <div class="v5fun" aria-label="Hiring funnel">
         <div data-w="100"><span>Applications</span><b>60</b></div>
@@ -1035,7 +1018,7 @@ footer .ft-big img{filter:none!important}
       <ul class="v5list"><li><span class="ix"></span>Review applications</li><li><span class="ix"></span>Interview creators</li><li><span class="ix"></span>Negotiate pricing</li><li><span class="ix"></span>Guess who will perform</li><li><span class="ix"></span>Commit before seeing results</li><li class="b"><span class="ix"></span><span>You pay before you see a single video.</span></li></ul>
     </article>
     <article class="v5c n">
-      <span class="tag n">PGC: one open campaign</span>
+      <span class="tag n">Our way</span>
       <h3>The inbox</h3><p>Videos arrive. You decide. Tap ✓ or ✕ to try it.</p>
       <div class="v5in">
         <div class="v5bar"><span>Campaign inbox*</span><span>Approved <b class="v5a">0</b> · base <b class="v5p">€0</b> · views bonus <b class="v5b">€0</b></span></div>
@@ -1191,7 +1174,7 @@ footer .ft-big img{filter:none!important}
           <details name="s7faq"><summary>What happens after six months?</summary><p>Your plan continues as Starter at €99 per month, charged monthly from the day your 6 months end. You can cancel anytime with one click, before or after that, and nothing is charged after the period you already paid for.</p></details>
           <details name="s7faq"><summary>Are creator budgets included?</summary><p>No. Creator campaign budgets are separate and paid in as credit for the campaigns you run. The €99 covers platform access.</p></details>
           <details name="s7faq"><summary>How do I fund a campaign?</summary><p>You pay in the campaign budget before the campaign starts, plus a 3% deposit fee. The budget becomes credit in your account. Tryem takes no fee on what creators earn. Budget left after a campaign stays as credit for your next one. Want it paid out instead? Write to support and we pay it out minus a 10% fee. The 3% deposit fee is not refunded.</p></details>
-          <details name="s7faq"><summary>What is PGC?</summary><p>Performance Generated Content. With classic UGC you find, vet and pay creators before you see a single video. With PGC you post one open campaign with fixed pay rules. Any creator who meets your rules submits and posts on their own account. You pay a base for every approved video, plus bonuses for verified views.</p></details>
+          <details name="s7faq"><summary>How is this different from UGC marketplaces?</summary><p>Most marketplaces start with creator profiles and negotiation. Here you post one open brief with fixed pay rules and only review finished videos.</p></details>
           <details name="s7faq"><summary>Do I need to hire creators?</summary><p>No. Any creator who meets your audience rules can submit. No applications, contracts or calls.</p></details>
           <details name="s7faq"><summary>How are creators paid?</summary><p>Each approved video earns your base pay. On top, every campaign pays a views bonus; it is not optional: either a rate per 1,000 verified views (CPM) or fixed payouts at views milestones. With milestones, a video earns the payout of the highest milestone it reaches; milestones do not add up. For example, at 10k views it gets €25, and if it later reaches 100k it gets €75 more, €100 in total. You choose whether views are counted once, 7 days after posting, or every week until the campaign ends. With weekly counting, if a video reaches a new milestone later in the campaign, the creator gets the difference. Every campaign has a max bonus per video, so one video can never earn more than you planned.</p></details>
           <details name="s7faq"><summary>When is a video paid?</summary><p>Base pay is paid once you approve the video (or it is approved automatically after 5 days) and it is live on the creator's public account. The views bonus follows as views are counted. Views come straight from TikTok, Instagram and YouTube through an API connection to the creator's account, not from screenshots. Every approved video must stay public for at least 180 days; if it is taken down earlier, it earns no further bonus.</p></details>
