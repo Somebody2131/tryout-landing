@@ -401,6 +401,7 @@ footer{border-top:none;padding:0;overflow:hidden}
 @keyframes aurmove{0%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}50%{transform:translate3d(4%,-3%,0) rotate(8deg) scale(1.08)}100%{transform:translate3d(-4%,3%,0) rotate(-6deg) scale(1.03)}}
 @media(prefers-reduced-motion:reduce){.sky::before{animation:none}}
 .hero h1{font-weight:700;letter-spacing:-.045em;line-height:.96;font-size:clamp(34px,4.4vw,58px)}
+.hero .hlab{display:inline-block;margin:0 auto 18px;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.6);border:1px solid rgba(20,18,31,.08);font-size:13px;font-weight:600;line-height:1.2;color:var(--ink)}
 .ck{position:fixed;left:16px;bottom:16px;z-index:60;max-width:380px;background:#fff;color:var(--ink);border-radius:18px;padding:18px 18px 16px;box-shadow:0 24px 50px -24px rgba(60,40,120,.45),0 0 0 1px rgba(20,18,31,.08);font-size:14px;line-height:1.5;display:none}
 .ck.on{display:block;animation:in .3s ease}
 .ck b{display:block;font-size:15px;margin-bottom:4px}
@@ -977,6 +978,7 @@ footer .ft-big img{filter:none!important}
 <div class="sky">
 <section class="hero" aria-labelledby="h1">
   <div class="wrap">
+    <p class="hlab">PGC — Performance Generated Content</p>
     <h1 id="h1">Launch creator campaigns.<br>Approve videos, not creators.</h1>
     <p class="lede">Set your rate, views bonus, requirements and countries. Creators everywhere submit, you only pay for approved videos.</p>
     <form class="prompt" id="heroForm" autocomplete="off">
